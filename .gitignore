@@ -1,0 +1,13 @@
+# older versions and run logs
+out/
+out2/
+out3/
+out4/
+*.log
+bricio_cad.py
+bricio2_cad.py
+bricio3_cad.py
+bricio4_cad.py
+v3_*.py
+v4_*
+__pycache__/
