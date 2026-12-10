@@ -33,7 +33,9 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 
 ## Vedere la pagina
 
-Scarica [`web/index.html`](web/index.html) e aprilo con un doppio clic: contiene tutto (modello 3D, verifiche, distinta, montaggio passo per passo). Serve solo la connessione a internet per la libreria three.js. Il file pesa circa 19 MB.
+**Online:** https://jellero.github.io/bricio/web/
+
+Oppure scarica [`web/index.html`](web/index.html) e aprilo con un doppio clic: contiene tutto (modello 3D, verifiche, distinta, montaggio passo per passo). Serve solo la connessione a internet per la libreria three.js. Il file pesa circa 19 MB.
 
 ## Come rigenerarlo
 
