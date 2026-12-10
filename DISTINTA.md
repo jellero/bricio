@@ -44,7 +44,7 @@ Generato da `out5/report.json` (output di `bricio5_cad.py`). Prezzi indicativi d
 
 ## Da stampare
 
-48 file STL in `out5/`, 183 pezzi, circa 427 g di filamento. `_sx` / `_dx` = lato sinistro / destro.
+46 file STL in `out5/`, 181 pezzi, circa 418 g di filamento. `_sx` / `_dx` = lato sinistro / destro.
 
 | File | Q.tà | Materiale | g | Come stamparlo |
 |---|---:|---|---:|---|
@@ -82,8 +82,6 @@ Generato da `out5/report.json` (output di `bricio5_cad.py`). Prezzi indicativi d
 | `pan_deck.stl` | 1 | PETG | 1.6 | PETG |
 | `shoulder_bracket_dx.stl` | 1 | PETG | 3.9 | PETG 50% |
 | `shoulder_bracket_sx.stl` | 1 | PETG | 3.9 | PETG 50% |
-| `shoulder_hood_dx.stl` | 1 | PLA | 4.3 | PLA corallo, supporti |
-| `shoulder_hood_sx.stl` | 1 | PLA | 4.3 | PLA corallo, supporti |
 | `spacer.stl` | 6 | PETG | 0.1 | PETG 100% |
 | `sprocket.stl` | 2 | PETG | 9.2 | PETG 50%, di fianco |
 | `tilt_post.stl` | 2 | PLA | 0.2 | PLA |
@@ -167,7 +165,7 @@ Ogni servo nel braccio si avvita con 2 viti M2 sulle sue linguette. Quelle del g
 
 ### 12. Spalle e montaggio braccia
 
-Centra il servo spalla, monta la sua squadretta e avvita la staffa sulla squadretta con 2 viti M2 (il foro centrale serve per la vite della squadretta). Davanti prende la squadretta del servo di apertura, dietro il perno M3 nella boccola. Lascia un'asola di cavo di 40 mm sotto la spallina, poi incolla la spallina sulla staffa.
+Centra il servo spalla, monta la sua squadretta e avvita la staffa sulla squadretta con 2 viti M2 (il foro centrale serve per la vite della squadretta). Davanti prende la squadretta del servo di apertura, dietro il perno M3 nella boccola. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.
 
 *Viteria:* per lato: 4 viti M2×8, 1 vite a spalla M3
 

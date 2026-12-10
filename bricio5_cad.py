@@ -456,9 +456,6 @@ for s, nm in ((1, "L"), (-1, "R")):
         pts = [(s * X_AB, SH['z'])] + [(s * X_AB + s * 40 * math.cos(math.radians(a)), SH['z'] + 40 * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 10)]
         wedge = cq.Workplane("XZ").polyline(pts).close().extrude(-(y1 - y0)).translate((0, y0, 0))
         return cylY(r1, y0, y1, s * X_AB, SH['z']).cut(cylY(r0, y0 - 1, y1 + 1, s * X_AB, SH['z'])).intersect(wedge)
-    hood = sector(R_AB + 1.0, R_AB + 3.5, 50, 150, yre0, yfe1)
-    hood = hood.union(sector(0, R_AB + 3.5, 50, 150, yfe1 - 2.0, yfe1)).union(sector(0, R_AB + 3.5, 50, 150, yre0, yre0 + 2.0))
-    add(f"shoulder_hood_{nm}", hood, C_CORAL, group=G['sh'], kind="print", mat="PLA", export="shoulder_hood" if s > 0 else None)
     add(f"shoulder_bracket_{nm}", br, C_FRAME, group=G['sh'], kind="print", mat="PETG", export="shoulder_bracket" if s > 0 else None)
     add(f"abd_horn_{nm}", cylY(7.0, ytip - 1.45, yfe0 - 0.05, s * X_AB, SH['z']), C_WHITE, group=G['sh'], mass=0.3, check=False)
     add(f"abd_pin_{nm}", cylY(1.5, yre0, SH['y'] - YH + 2.0, s * X_AB, SH['z']).union(cylY(2.8, yre0 - 2.0, yre0, s * X_AB, SH['z'])), C_METAL, group=G['sh'], mass=0.8, check=False)
@@ -638,7 +635,7 @@ for nm, s in (("L", 1), ("R", -1)):                          # hand: body + remo
 for nm in ("L", "R"):
     for base in ("upper_arm", "forearm", "wrist_block", "hand"):
         split_part(f"{base}_{nm}", SH['y'], ("hb", "hf")) if base != "hand" else None     # clamshell halves, servo axes lie in the split plane
-CHIRAL = ("shoulder_bracket", "shoulder_hood", "upper_arm", "forearm", "wrist_block", "hand")
+CHIRAL = ("shoulder_bracket", "upper_arm", "forearm", "wrist_block", "hand")
 def stl_key(p):
     n = p['name']; t = n.split('_')
     side = 'L' if 'L' in t else ('R' if 'R' in t else '')
@@ -952,8 +949,8 @@ STEPS = [
   "Pinza: il servo pinza entra nel corpo mano dal lato aperto e si avvita con 2 viti M2 sulle due linguette (alto e barra sotto). Centra il servo, chiudi le dita, poi infila il dito A sull'albero: la squadretta a un braccio sta incassata nel dito, fissala con la vite centrale. Il dito B gira sulla vite M2×30 con il distanziale; i settori dentati devono ingranare con le dita chiuse. Chiudi il coperchio interno (il perno corto entra nel foro del dito A) con le due viti M2×30. Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due metà). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo della pinza esce di lato dalla mano e rientra nel polso: lascia un'asola che permetta ±90°.", "per lato: 2 viti M2×30 + dadi, 6 viti M2×6, squadrette dei servo"),
  ("Avambracci e braccia", ["forearm_", "servo_wrist", "elbow_horn", "upper_arm_", "servo_elbow", "servo_abd", "pivot_", "bolt_m2_ua", "cable_arm_fore", "cable_arm_wrist", "cable_arm_upper"],
   "Ogni servo nel braccio si avvita con 2 viti M2 sulle sue linguette. Quelle del gomito e del polso stanno sulla giunzione tra le due metà, quindi le chiudono. Avambraccio: servo polso, poi la forcella del polso: la gamba esterna si avvita sulla squadretta (2 viti M2), la gamba interna gira sul perno stampato Ø5 ed è trattenuta da vite M2×6 e rondella larga. Braccio: MG90S del gomito in basso, MG90S dell'apertura in alto con l'uscita in avanti, chiudi le metà con la vite M2×25 (testa e dado incassati). La forcella del gomito si monta come quella del polso. Centra i servo prima di avvitare le squadrette. Il fascio di cavi corre lungo il lato interno.", "per lato: 8 viti M2×6, 4 viti M2 per le squadrette, 2 viti M2×6 + rondelle, 1 vite M2×25 + dado"),
- ("Spalle e montaggio braccia", ["shoulder_horn", "shoulder_bracket", "shoulder_hood", "abd_", "cable_arm_loop"],
-  "Centra il servo spalla, monta la sua squadretta e avvita la staffa sulla squadretta con 2 viti M2 (il foro centrale serve per la vite della squadretta). Davanti prende la squadretta del servo di apertura, dietro il perno M3 nella boccola. Lascia un'asola di cavo di 40 mm sotto la spallina, poi incolla la spallina sulla staffa.", "per lato: 4 viti M2×8, 1 vite a spalla M3"),
+ ("Spalle e montaggio braccia", ["shoulder_horn", "shoulder_bracket", "abd_", "cable_arm_loop"],
+  "Centra il servo spalla, monta la sua squadretta e avvita la staffa sulla squadretta con 2 viti M2 (il foro centrale serve per la vite della squadretta). Davanti prende la squadretta del servo di apertura, dietro il perno M3 nella boccola. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.", "per lato: 4 viti M2×8, 1 vite a spalla M3"),
  ("Cablaggio e prima accensione", [],
   "Canali PCA9685: 0–5 braccio sinistro (spalla, apertura, gomito, polso, rotazione, pinza), 6–11 braccio destro, 12 collo, 13 testa. Prima accensione con alimentatore da banco limitato a 1 A, senza servo collegati: controlla 5.0 V e 6.0 V. Poi un servo alla volta. Nel firmware muovi al massimo 3–4 servo insieme: due MP1584 danno circa 3.6 A continui.", ""),
 ]

@@ -14,7 +14,7 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 | Testa | display 2" con occhi animati, XIAO ESP32S3 Sense (camera + microfono), collo pan/tilt su cuscinetti e tubo in alluminio |
 | Sensori | 2 ToF anti-caduta, IMU MPU6050, altoparlante con ampli I2S |
 | Energia | 2S2P 18650 (43 Wh), circa 6–7 ore di uso normale |
-| Costo | circa 125 € di componenti, 48 file STL (183 pezzi) |
+| Costo | circa 125 € di componenti, 46 file STL (181 pezzi) |
 
 ## Contenuto
 

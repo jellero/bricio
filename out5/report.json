@@ -3436,7 +3436,7 @@
   "track_gauge": 85.0,
   "pivot_turn_torque_per_motor_kgcm": 0.199,
   "n20_rated_torque_kgcm": 0.6,
-  "motor": "N20 1:150 HP 6 V con encoder (stallo ≈2.4 kg·cm)",
+  "motor": "N20 1:150 HP 6 V con encoder (stallo \u22482.4 kg\u00b7cm)",
   "track_width": 36.0,
   "track_height": 62.2,
   "track_length": 132.2,
@@ -3453,7 +3453,7 @@
   "hours": 6.7,
   "rails": {
    "logic": "MP1584 a 5 V",
-   "servo": "2× MP1584 a 6 V (≈3.6 A continui, 6 A di picco)",
+   "servo": "2\u00d7 MP1584 a 6 V (\u22483.6 A continui, 6 A di picco)",
    "motors": "TB6612 da batteria diretta (7.4 V)"
   },
   "loads": {
@@ -3505,14 +3505,14 @@
   {
    "name": "cable_power_rails",
    "length_mm": 62,
-   "conductors": "interruttore -> 3× MP1584, TB6612 VM",
+   "conductors": "interruttore -> 3\u00d7 MP1584, TB6612 VM",
    "awg": 20,
    "group": "base"
   },
   {
    "name": "cable_servo_rail",
    "length_mm": 20,
-   "conductors": "6 V (2× MP1584) -> V+ PCA9685",
+   "conductors": "6 V (2\u00d7 MP1584) -> V+ PCA9685",
    "awg": 20,
    "group": "base"
   },
@@ -3575,7 +3575,7 @@
   {
    "name": "cable_hand_loop_L",
    "length_mm": 11,
-   "conductors": "anello servo pinza (rotazione ±90°)",
+   "conductors": "anello servo pinza (rotazione \u00b190\u00b0)",
    "awg": 30,
    "group": "wrL"
   },
@@ -3624,7 +3624,7 @@
   {
    "name": "cable_hand_loop_R",
    "length_mm": 11,
-   "conductors": "anello servo pinza (rotazione ±90°)",
+   "conductors": "anello servo pinza (rotazione \u00b190\u00b0)",
    "awg": 30,
    "group": "wrR"
   },
@@ -3645,7 +3645,7 @@
   {
    "name": "cable_neck_tube",
    "length_mm": 43,
-   "conductors": "7 fili Ø0.9 mm nel tubo Ø8",
+   "conductors": "7 fili \u00d80.9 mm nel tubo \u00d88",
    "awg": 28,
    "group": "pan"
   },
@@ -3670,7 +3670,7 @@
    4,
    "pacco 2S2P nel telaio",
    2.5,
-   "Ø18.4 × 65.2 mm, 47 g",
+   "\u00d818.4 \u00d7 65.2 mm, 47 g",
    "linguette a nichel saldate a punti",
    "standard",
    "cell_"
@@ -3680,7 +3680,7 @@
    1,
    "ripiano telaio",
    2.0,
-   "≈ 31 × 20 × 5 mm",
+   "\u2248 31 \u00d7 20 \u00d7 5 mm",
    "piazzole B+ BM B-, uscita",
    "dimensioni variano per venditore: misurare",
    "bms_"
@@ -3690,7 +3690,7 @@
    1,
    "retro telaio",
    0.2,
-   "≈ 10 × 6 × 5 mm",
+   "\u2248 10 \u00d7 6 \u00d7 5 mm",
    "2 fori M2 a 15 mm",
    "da misurare",
    "power_switch"
@@ -3700,7 +3700,7 @@
    3,
    "1 a 5 V (telaio), 2 a 6 V (pancia)",
    0.6,
-   "22 × 17 × 4 mm",
+   "22 \u00d7 17 \u00d7 4 mm",
    "piazzole IN+ IN- OUT+ OUT-; 3 A max, 1.8 A continui",
    "verificato",
    "buck_"
@@ -3710,7 +3710,7 @@
    2,
    "telaio",
    5.5,
-   "riduttore 10 × 12 × 9 mm, lungh. totale max 32.5 mm, albero D Ø3 × 10",
+   "riduttore 10 \u00d7 12 \u00d7 9 mm, lungh. totale max 32.5 mm, albero D \u00d83 \u00d7 10",
    "2 fori M1.6 a 9 mm sul frontale",
    "verificato (disegno Pololu)",
    "motor_L"
@@ -3720,17 +3720,17 @@
    1,
    "ripiano telaio",
    1.5,
-   "20.3 × 15.2 mm",
+   "20.3 \u00d7 15.2 mm",
    "passo 2.54",
    "verificato (Pololu)",
    "tb6612"
   ],
   [
-   "Giunto rigido 3 → 5 mm",
+   "Giunto rigido 3 \u2192 5 mm",
    2,
-   "albero motore → pignone",
+   "albero motore \u2192 pignone",
    0.8,
-   "Ø10 (taglio a Ø5 nel modello) × 15 mm",
+   "\u00d810 (taglio a \u00d85 nel modello) \u00d7 15 mm",
    "2 grani M3",
    "da scegliere: diametro esterno 5 mm",
    "coupler_"
@@ -3740,7 +3740,7 @@
    2,
    "parete telaio",
    0.4,
-   "5 × 10 × 4 mm",
+   "5 \u00d7 10 \u00d7 4 mm",
    "ISO",
    "standard",
    "bearing_mr105"
@@ -3750,13 +3750,13 @@
    12,
    "ruote folli",
    0.25,
-   "4 × 13 × 5 mm",
+   "4 \u00d7 13 \u00d7 5 mm",
    "ISO",
    "standard",
    "b624_"
   ],
   [
-   "Vite M4 × 50 + dado autobloccante",
+   "Vite M4 \u00d7 50 + dado autobloccante",
    6,
    "assi ruote folli",
    0.2,
@@ -3770,17 +3770,17 @@
    2,
    "collo",
    0.5,
-   "10 × 19 × 5 mm",
+   "10 \u00d7 19 \u00d7 5 mm",
    "ISO",
    "standard",
    "bearing_6800"
   ],
   [
-   "Tubo alluminio 10 × 8 mm",
+   "Tubo alluminio 10 \u00d7 8 mm",
    1,
    "collo, 55 mm",
    1.5,
-   "Ø10 / Ø8",
+   "\u00d810 / \u00d88",
    "",
    "standard",
    "neck_tube"
@@ -3790,7 +3790,7 @@
    1,
    "perno tilt",
    0.3,
-   "3 × 7 × 3 mm",
+   "3 \u00d7 7 \u00d7 3 mm",
    "ISO",
    "standard",
    "bearing_683"
@@ -3800,13 +3800,13 @@
    2,
    "pan e tilt",
    0.7,
-   "disco Ø18–20",
+   "disco \u00d818\u201320",
    "denti come il tuo servo",
    "da verificare sul servo",
    "pan_horn"
   ],
   [
-   "Vite a spalla M3 × 8 / spina Ø3",
+   "Vite a spalla M3 \u00d7 8 / spina \u00d83",
    2,
    "perni apertura spalla",
    0.2,
@@ -3816,7 +3816,7 @@
    "abd_pin"
   ],
   [
-   "Vite M3 × 14 + inserto a caldo M3",
+   "Vite M3 \u00d7 14 + inserto a caldo M3",
    1,
    "perno tilt (6 mm nel blocco a T)",
    0.15,
@@ -3826,7 +3826,7 @@
    "tilt_pin"
   ],
   [
-   "Grano M3 × 4",
+   "Grano M3 \u00d7 4",
    2,
    "tubo collo: flangia e blocco a T",
    0.05,
@@ -3836,17 +3836,17 @@
    "neck_tblock"
   ],
   [
-   "Vite M2 × 6 + rondella M2 larga",
+   "Vite M2 \u00d7 6 + rondella M2 larga",
    4,
    "perni interni gomito e polso",
    0.05,
-   "rondella Ø8",
-   "vite nel perno stampato Ø5 (la forcella gira sul perno)",
+   "rondella \u00d88",
+   "vite nel perno stampato \u00d85 (la forcella gira sul perno)",
    "standard",
    "pivot_"
   ],
   [
-   "Vite M2 × 30 + dado M2",
+   "Vite M2 \u00d7 30 + dado M2",
    4,
    "mano: perno dito B + chiusura coperchio",
    0.1,
@@ -3856,9 +3856,9 @@
    "bolt_m2x30"
   ],
   [
-   "Vite M2 × 25 + dado M2",
+   "Vite M2 \u00d7 25 + dado M2",
    2,
-   "chiusura delle due metà del braccio",
+   "chiusura delle due met\u00e0 del braccio",
    0.08,
    "testa e dado incassati",
    "",
@@ -3880,8 +3880,8 @@
    8,
    "collo, testa, 2 spalle, 2 aperture, 2 gomiti",
    2.3,
-   "22.8 × 12.2 × 28.5 mm (con albero), alette 32 mm, 13.4 g",
-   "2 fori M2 a ≈ 28 mm (cloni variabili: misurare)",
+   "22.8 \u00d7 12.2 \u00d7 28.5 mm (con albero), alette 32 mm, 13.4 g",
+   "2 fori M2 a \u2248 28 mm (cloni variabili: misurare)",
    "verificato",
    "servo_shoulder"
   ],
@@ -3890,8 +3890,8 @@
    6,
    "2 polsi, 2 rotazioni, 2 pinze",
    3.0,
-   "19.8 × 8.9 × 23.1 mm, 4.3 g, 0.8 kg·cm a 4.8 V",
-   "alimentazione max 5.5 V! Fori aletta ≈ 24 mm (modello: ±12): misurare",
+   "19.8 \u00d7 8.9 \u00d7 23.1 mm, 4.3 g, 0.8 kg\u00b7cm a 4.8 V",
+   "alimentazione max 5.5 V! Fori aletta \u2248 24 mm (modello: \u00b112): misurare",
    "misure verificate, fori da misurare",
    "servo_wrist"
   ],
@@ -3900,7 +3900,7 @@
    1,
    "coperchio pancia",
    2.5,
-   "62.5 × 25.4 × 3 mm",
+   "62.5 \u00d7 25.4 \u00d7 3 mm",
    "4 fori M2.5 negli angoli",
    "verificato (Adafruit); fori da misurare sul clone",
    "pca9685"
@@ -3910,7 +3910,7 @@
    1,
    "coperchio pancia",
    4.5,
-   "23.5 × 18 mm (24.8 con USB-C)",
+   "23.5 \u00d7 18 mm (24.8 con USB-C)",
    "bordi castellati, niente fori",
    "verificato",
    "esp32s3"
@@ -3920,17 +3920,17 @@
    1,
    "testa",
    14.0,
-   "21 × 17.8 × 15 mm con scheda camera",
+   "21 \u00d7 17.8 \u00d7 15 mm con scheda camera",
    "camera su flat",
    "verificato",
    "xiao"
   ],
   [
-   "Display 2.0\" ST7789 240×320",
+   "Display 2.0\" ST7789 240\u00d7320",
    1,
    "faccia",
    3.5,
-   "58 × 35 mm, area attiva 40.8 × 30.6",
+   "58 \u00d7 35 mm, area attiva 40.8 \u00d7 30.6",
    "SPI, connettore PH2.0; 4 fori M2 (da misurare)",
    "verificato",
    "display"
@@ -3940,8 +3940,8 @@
    1,
    "piastra collo",
    1.2,
-   "≈ 20.5 × 15.5 mm",
-   "2 fori Ø3",
+   "\u2248 20.5 \u00d7 15.5 mm",
+   "2 fori \u00d83",
    "verificato",
    "mpu6050"
   ],
@@ -3950,7 +3950,7 @@
    2,
    "frontale e anti-caduta",
    1.3,
-   "13 × 18 mm (formato Pololu) o 25 × 10.7 (CJMCU)",
+   "13 \u00d7 18 mm (formato Pololu) o 25 \u00d7 10.7 (CJMCU)",
    "2 fori M2",
    "verificato",
    "vl53l0x"
@@ -3960,17 +3960,17 @@
    1,
    "pancia",
    1.5,
-   "19.4 × 17.8 × 3 mm",
+   "19.4 \u00d7 17.8 \u00d7 3 mm",
    "",
    "verificato",
    "max98357a"
   ],
   [
-   "Altoparlante 28 mm 8 Ω 1 W",
+   "Altoparlante 28 mm 8 \u03a9 1 W",
    1,
    "pancia",
    0.8,
-   "Ø28 × 5 mm",
+   "\u00d828 \u00d7 5 mm",
    "",
    "standard",
    "speaker"
@@ -4281,22 +4281,6 @@
    "note": "PETG 50%"
   },
   {
-   "stl": "shoulder_hood_dx",
-   "qty": 1,
-   "mat": "PLA",
-   "g": 4.3,
-   "part": "shoulder_hood_R",
-   "note": "PLA corallo, supporti"
-  },
-  {
-   "stl": "shoulder_hood_sx",
-   "qty": 1,
-   "mat": "PLA",
-   "g": 4.3,
-   "part": "shoulder_hood_L",
-   "note": "PLA corallo, supporti"
-  },
-  {
    "stl": "spacer",
    "qty": 6,
    "mat": "PETG",
@@ -4405,7 +4389,7 @@
     "cable_battery",
     "cable_switch"
    ],
-   "text": "Inserti a caldo M3 nel telaio. Il pacco 2S2P va saldato a punti con nastro di nichel o comprato già fatto: mai saldare a stagno sulle celle. Isola con carta fish e termorestringente, appoggia sulla schiuma e blocca con la fascetta. Interruttore nella finestra posteriore.",
+   "text": "Inserti a caldo M3 nel telaio. Il pacco 2S2P va saldato a punti con nastro di nichel o comprato gi\u00e0 fatto: mai saldare a stagno sulle celle. Isola con carta fish e termorestringente, appoggia sulla schiuma e blocca con la fascetta. Interruttore nella finestra posteriore.",
    "hw": "4 inserti M3, fascetta, nastro nichel"
   },
   {
@@ -4418,8 +4402,8 @@
     "coupler_",
     "cable_motor"
    ],
-   "text": "Pressa gli MR105 nelle sedi della parete. Fissa ogni N20 con 2 viti M1.6 nei fori del frontale (interasse 9 mm), poi la staffa a ponte con 2 M2. Il giunto 3→5 mm entra nel cuscinetto: il grano va sul piatto dell'albero a D. Sinistro dietro, destro davanti.",
-   "hw": "4 viti M1.6×4, 4 viti M2×8"
+   "text": "Pressa gli MR105 nelle sedi della parete. Fissa ogni N20 con 2 viti M1.6 nei fori del frontale (interasse 9 mm), poi la staffa a ponte con 2 M2. Il giunto 3\u21925 mm entra nel cuscinetto: il grano va sul piatto dell'albero a D. Sinistro dietro, destro davanti.",
+   "hw": "4 viti M1.6\u00d74, 4 viti M2\u00d78"
   },
   {
    "title": "Ripiano schede del telaio",
@@ -4431,8 +4415,8 @@
     "vl53l0x_cliff",
     "cable_core"
    ],
-   "text": "Prima di collegare qualunque cosa regola l'MP1584 della logica a 5.0 V con il multimetro. BMS: B-, BM (punto centrale), B+. Batteria → BMS → interruttore → linee. TB6612 con VM dalla batteria. Il ToF anti-caduta guarda in basso dalla finestra davanti.",
-   "hw": "4 viti M2×6"
+   "text": "Prima di collegare qualunque cosa regola l'MP1584 della logica a 5.0 V con il multimetro. BMS: B-, BM (punto centrale), B+. Batteria \u2192 BMS \u2192 interruttore \u2192 linee. TB6612 con VM dalla batteria. Il ToF anti-caduta guarda in basso dalla finestra davanti.",
+   "hw": "4 viti M2\u00d76"
   },
   {
    "title": "Ruote e cingoli",
@@ -4444,8 +4428,8 @@
     "hubcap_",
     "link_"
    ],
-   "text": "Ogni ruota folle ha 2 cuscinetti 624: vite M4×50 da dentro il telaio, distanziale, ruota, dado autobloccante. Le ruote motrici vanno sul giunto da 5 mm con 2 grani. Unisci 54 maglie per lato con spezzoni di filamento da 36 mm (scalda le punte per ribattere). La ruota folle in basso davanti scorre nell'asola: tirala per tendere il cingolo. Coprimozzi a pressione.",
-   "hw": "6 viti M4×50, 6 dadi, 4 grani M3, 108 perni"
+   "text": "Ogni ruota folle ha 2 cuscinetti 624: vite M4\u00d750 da dentro il telaio, distanziale, ruota, dado autobloccante. Le ruote motrici vanno sul giunto da 5 mm con 2 grani. Unisci 54 maglie per lato con spezzoni di filamento da 36 mm (scalda le punte per ribattere). La ruota folle in basso davanti scorre nell'asola: tirala per tendere il cingolo. Coprimozzi a pressione.",
+   "hw": "6 viti M4\u00d750, 6 dadi, 4 grani M3, 108 perni"
   },
   {
    "title": "Coperchi del telaio",
@@ -4453,7 +4437,7 @@
     "core_lid"
    ],
    "text": "Coprono davanti e dietro le zone dei motori. Due viti M2 ciascuno.",
-   "hw": "4 viti M2×8"
+   "hw": "4 viti M2\u00d78"
   },
   {
    "title": "Pancia",
@@ -4475,7 +4459,7 @@
     "screws"
    ],
    "text": "Regola i due MP1584 dei servo a 6.0 V prima di collegarli. Servo spalle con 2 viti M2 nei pilastrini. Servo collo verticale sulla piastra, IMU sopra. I due 6800 entrano dall'alto nella torretta, uno sopra l'altro. Altoparlante con un filo di colla a caldo dietro la griglia. La pancia si avvita sul telaio con 4 M3.",
-   "hw": "8 viti M2×8, 4 viti M3×10"
+   "hw": "8 viti M2\u00d78, 4 viti M3\u00d710"
   },
   {
    "title": "Coperchio posteriore della pancia",
@@ -4485,7 +4469,7 @@
     "esp32s3",
     "cable_arm_base"
    ],
-   "text": "PCA9685 su 4 distanziali M2.5 dentro il coperchio, ESP32-S3 sopra su distanziali più alti. Collega l'I2C (SDA, SCL) e il V+ dei servo dalla linea a 6 V. Fai uscire i fasci delle braccia dai passacavi ai lati.",
+   "text": "PCA9685 su 4 distanziali M2.5 dentro il coperchio, ESP32-S3 sopra su distanziali pi\u00f9 alti. Collega l'I2C (SDA, SCL) e il V+ dei servo dalla linea a 6 V. Fai uscire i fasci delle braccia dai passacavi ai lati.",
    "hw": "4 distanziali M2.5, 4 viti M2.5"
   },
   {
@@ -4500,8 +4484,8 @@
     "tilt_pin",
     "cable_neck_tube"
    ],
-   "text": "Centra il servo collo (1500 µs) prima di montare la squadretta. Squadretta in alluminio sul servo, flangia sopra con 2 viti M2, tubo infilato dall'alto nei cuscinetti e bloccato nella flangia con un grano M3. I 7 fili passano dalla finestra in basso. Collare sopra la pancia, blocco a T in cima bloccato con l'altro grano M3; inserto a caldo M3 nel lato del blocco per il perno tilt.",
-   "hw": "2 viti M2×6, 2 grani M3×4, 1 inserto M3"
+   "text": "Centra il servo collo (1500 \u00b5s) prima di montare la squadretta. Squadretta in alluminio sul servo, flangia sopra con 2 viti M2, tubo infilato dall'alto nei cuscinetti e bloccato nella flangia con un grano M3. I 7 fili passano dalla finestra in basso. Collare sopra la pancia, blocco a T in cima bloccato con l'altro grano M3; inserto a caldo M3 nel lato del blocco per il perno tilt.",
+   "hw": "2 viti M2\u00d76, 2 grani M3\u00d74, 1 inserto M3"
   },
   {
    "title": "Testa",
@@ -4523,8 +4507,8 @@
     "cable_display",
     "head_shell_back"
    ],
-   "text": "Display e cornice dal davanti, XIAO dietro il display con la camera nel foro sopra. Servo tilt sui due pilastrini, squadretta sul blocco a T con 2 viti M2 nella parte piena in alto. Dal lato opposto la vite M3×14 passa nel 683 della torretta e si avvita per 6 mm nell'inserto del blocco a T. Orecchie e antennina incollate. Chiudi con il coperchio posteriore, 4 viti M2.",
-   "hw": "6 viti M2×8"
+   "text": "Display e cornice dal davanti, XIAO dietro il display con la camera nel foro sopra. Servo tilt sui due pilastrini, squadretta sul blocco a T con 2 viti M2 nella parte piena in alto. Dal lato opposto la vite M3\u00d714 passa nel 683 della torretta e si avvita per 6 mm nell'inserto del blocco a T. Orecchie e antennina incollate. Chiudi con il coperchio posteriore, 4 viti M2.",
+   "hw": "6 viti M2\u00d78"
   },
   {
    "title": "Pinze e polsi",
@@ -4540,8 +4524,8 @@
     "roll_horn",
     "wrist_horn"
    ],
-   "text": "Pinza: il servo pinza entra nel corpo mano dal lato aperto e si avvita con 2 viti M2 sulle due linguette (alto e barra sotto). Centra il servo, chiudi le dita, poi infila il dito A sull'albero: la squadretta a un braccio sta incassata nel dito, fissala con la vite centrale. Il dito B gira sulla vite M2×30 con il distanziale; i settori dentati devono ingranare con le dita chiuse. Chiudi il coperchio interno (il perno corto entra nel foro del dito A) con le due viti M2×30. Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due metà). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo della pinza esce di lato dalla mano e rientra nel polso: lascia un'asola che permetta ±90°.",
-   "hw": "per lato: 2 viti M2×30 + dadi, 6 viti M2×6, squadrette dei servo"
+   "text": "Pinza: il servo pinza entra nel corpo mano dal lato aperto e si avvita con 2 viti M2 sulle due linguette (alto e barra sotto). Centra il servo, chiudi le dita, poi infila il dito A sull'albero: la squadretta a un braccio sta incassata nel dito, fissala con la vite centrale. Il dito B gira sulla vite M2\u00d730 con il distanziale; i settori dentati devono ingranare con le dita chiuse. Chiudi il coperchio interno (il perno corto entra nel foro del dito A) con le due viti M2\u00d730. Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due met\u00e0). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo della pinza esce di lato dalla mano e rientra nel polso: lascia un'asola che permetta \u00b190\u00b0.",
+   "hw": "per lato: 2 viti M2\u00d730 + dadi, 6 viti M2\u00d76, squadrette dei servo"
   },
   {
    "title": "Avambracci e braccia",
@@ -4558,25 +4542,24 @@
     "cable_arm_wrist",
     "cable_arm_upper"
    ],
-   "text": "Ogni servo nel braccio si avvita con 2 viti M2 sulle sue linguette. Quelle del gomito e del polso stanno sulla giunzione tra le due metà, quindi le chiudono. Avambraccio: servo polso, poi la forcella del polso: la gamba esterna si avvita sulla squadretta (2 viti M2), la gamba interna gira sul perno stampato Ø5 ed è trattenuta da vite M2×6 e rondella larga. Braccio: MG90S del gomito in basso, MG90S dell'apertura in alto con l'uscita in avanti, chiudi le metà con la vite M2×25 (testa e dado incassati). La forcella del gomito si monta come quella del polso. Centra i servo prima di avvitare le squadrette. Il fascio di cavi corre lungo il lato interno.",
-   "hw": "per lato: 8 viti M2×6, 4 viti M2 per le squadrette, 2 viti M2×6 + rondelle, 1 vite M2×25 + dado"
+   "text": "Ogni servo nel braccio si avvita con 2 viti M2 sulle sue linguette. Quelle del gomito e del polso stanno sulla giunzione tra le due met\u00e0, quindi le chiudono. Avambraccio: servo polso, poi la forcella del polso: la gamba esterna si avvita sulla squadretta (2 viti M2), la gamba interna gira sul perno stampato \u00d85 ed \u00e8 trattenuta da vite M2\u00d76 e rondella larga. Braccio: MG90S del gomito in basso, MG90S dell'apertura in alto con l'uscita in avanti, chiudi le met\u00e0 con la vite M2\u00d725 (testa e dado incassati). La forcella del gomito si monta come quella del polso. Centra i servo prima di avvitare le squadrette. Il fascio di cavi corre lungo il lato interno.",
+   "hw": "per lato: 8 viti M2\u00d76, 4 viti M2 per le squadrette, 2 viti M2\u00d76 + rondelle, 1 vite M2\u00d725 + dado"
   },
   {
    "title": "Spalle e montaggio braccia",
    "parts": [
     "shoulder_horn",
     "shoulder_bracket",
-    "shoulder_hood",
     "abd_",
     "cable_arm_loop"
    ],
-   "text": "Centra il servo spalla, monta la sua squadretta e avvita la staffa sulla squadretta con 2 viti M2 (il foro centrale serve per la vite della squadretta). Davanti prende la squadretta del servo di apertura, dietro il perno M3 nella boccola. Lascia un'asola di cavo di 40 mm sotto la spallina, poi incolla la spallina sulla staffa.",
-   "hw": "per lato: 4 viti M2×8, 1 vite a spalla M3"
+   "text": "Centra il servo spalla, monta la sua squadretta e avvita la staffa sulla squadretta con 2 viti M2 (il foro centrale serve per la vite della squadretta). Davanti prende la squadretta del servo di apertura, dietro il perno M3 nella boccola. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.",
+   "hw": "per lato: 4 viti M2\u00d78, 1 vite a spalla M3"
   },
   {
    "title": "Cablaggio e prima accensione",
    "parts": [],
-   "text": "Canali PCA9685: 0–5 braccio sinistro (spalla, apertura, gomito, polso, rotazione, pinza), 6–11 braccio destro, 12 collo, 13 testa. Prima accensione con alimentatore da banco limitato a 1 A, senza servo collegati: controlla 5.0 V e 6.0 V. Poi un servo alla volta. Nel firmware muovi al massimo 3–4 servo insieme: due MP1584 danno circa 3.6 A continui.",
+   "text": "Canali PCA9685: 0\u20135 braccio sinistro (spalla, apertura, gomito, polso, rotazione, pinza), 6\u201311 braccio destro, 12 collo, 13 testa. Prima accensione con alimentatore da banco limitato a 1 A, senza servo collegati: controlla 5.0 V e 6.0 V. Poi un servo alla volta. Nel firmware muovi al massimo 3\u20134 servo insieme: due MP1584 danno circa 3.6 A continui.",
    "hw": ""
   }
  ],

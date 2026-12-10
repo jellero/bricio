@@ -66,7 +66,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <section class="band">
 <h1>Bricio v5: economico e bello da vedere</h1>
-<p class="lead">Stessa struttura di v4, rifinita nell'aspetto e fatta con i pezzi più economici che reggono il lavoro: servo da 2–3 €, moduli MP1584, perni dei cingoli in filamento. Spalline corallo sui giunti, faccia nera con gli occhi sul display, ruote con coprimozzi. Baricentro e ribaltamento si aggiornano mentre muovi i giunti.</p>
+<p class="lead">Stessa struttura di v4, rifinita nell'aspetto e fatta con i pezzi più economici che reggono il lavoro: servo da 2–3 €, moduli MP1584, perni dei cingoli in filamento. Faccia nera con gli occhi sul display, ruote con coprimozzi. Baricentro e ribaltamento si aggiornano mentre muovi i giunti.</p>
 </section>
 <section class="band" style="padding-top:0">
 <div class="stage">
@@ -213,10 +213,7 @@ const CHANGES=[
 ['✓','Ogni giunto ha il suo fissaggio','Revisione di tutti i movimenti. Pinza rifatta: il dito A è sulla squadretta del servo, il dito B su una vite M2×30, settori dentati in presa, coperchio laterale avvitato. Gomito e polso girano su perni stampati Ø5 con vite e rondella. I servo delle braccia sono avvitati su linguette, le squadrette di spalla e polso hanno il loro spazio. Nel collo il perno della testa entra per 6 mm in un inserto e due grani bloccano il tubo.'],
 ['10','Collo rinforzato','Tubo in alluminio 10×8 su due cuscinetti 6800 impilati nella pancia: il servo dà solo la rotazione, la flessione la prendono i cuscinetti. Squadrette in alluminio su pan e tilt, perno M3 con cuscinetto sul lato opposto della testa.'],
 ['€','Pezzi al prezzo più basso','Servo MG90S ed ES9051, tre moduli MP1584 al posto dei buck grandi, IMU MPU6050, quattro ToF VL53L0X uguali e perni dei cingoli fatti con spezzoni di filamento da 1.75 mm.'],
-['◠','Spalline sui giunti delle spalle','Un guscio corallo, solidale con la staffa, copre il giunto doppio e l\'asola dei cavi. Lascia libero il braccio fino a 95° di apertura.'],
-['◉','Faccia nera e occhi sul display','Cornice in PLA nero attorno al display. Occhi e sorriso sono disegnati dal firmware, quindi cambiano espressione gratis.'],
-['○','Forme più morbide','Pancia e testa con raggi più ampi, orecchie e antennina corallo, anello sull\'altoparlante, collare sul collo, coprimozzi sulle ruote. Il telaio ha i musi arrotondati.'],
-['8','Schede alle misure vere','Il PCA9685 è largo 62 mm: sta sulla parete dietro, con l\'ESP32 sopra su distanziali. Il regolatore della logica va nel telaio, accanto al BMS.']];
+['◠','Spalle a vista','Niente guscio sulle spalle: staffa e servo restano a vista, un pezzo in meno da stampare. L\'asola dei cavi va protetta con una guaina a spirale.']];
 $('#changes').innerHTML=CHANGES.map(([n,t,d])=>`<li><span class="num">${esc(n)}</span><div><b>${esc(t)}</b>${esc(d)}</div></li>`).join('');
 function loop(t){requestAnimationFrame(loop);
  if(anim){const k=Math.min(1,(t-anim.t0)/anim.ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;Object.keys(anim.t).forEach(j=>setV(j,anim.from[j]+(anim.t[j]-anim.from[j])*e));live();if(k>=1)anim=null}

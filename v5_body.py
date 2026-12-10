@@ -328,9 +328,6 @@ for s, nm in ((1, "L"), (-1, "R")):
         pts = [(s * X_AB, SH['z'])] + [(s * X_AB + s * 40 * math.cos(math.radians(a)), SH['z'] + 40 * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 10)]
         wedge = cq.Workplane("XZ").polyline(pts).close().extrude(-(y1 - y0)).translate((0, y0, 0))
         return cylY(r1, y0, y1, s * X_AB, SH['z']).cut(cylY(r0, y0 - 1, y1 + 1, s * X_AB, SH['z'])).intersect(wedge)
-    hood = sector(R_AB + 1.0, R_AB + 3.5, 50, 150, yre0, yfe1)
-    hood = hood.union(sector(0, R_AB + 3.5, 50, 150, yfe1 - 2.0, yfe1)).union(sector(0, R_AB + 3.5, 50, 150, yre0, yre0 + 2.0))
-    add(f"shoulder_hood_{nm}", hood, C_CORAL, group=G['sh'], kind="print", mat="PLA", export="shoulder_hood" if s > 0 else None)
     add(f"shoulder_bracket_{nm}", br, C_FRAME, group=G['sh'], kind="print", mat="PETG", export="shoulder_bracket" if s > 0 else None)
     add(f"abd_horn_{nm}", cylY(7.0, ytip - 1.45, yfe0 - 0.05, s * X_AB, SH['z']), C_WHITE, group=G['sh'], mass=0.3, check=False)
     add(f"abd_pin_{nm}", cylY(1.5, yre0, SH['y'] - YH + 2.0, s * X_AB, SH['z']).union(cylY(2.8, yre0 - 2.0, yre0, s * X_AB, SH['z'])), C_METAL, group=G['sh'], mass=0.8, check=False)
@@ -510,7 +507,7 @@ for nm, s in (("L", 1), ("R", -1)):                          # hand: body + remo
 for nm in ("L", "R"):
     for base in ("upper_arm", "forearm", "wrist_block", "hand"):
         split_part(f"{base}_{nm}", SH['y'], ("hb", "hf")) if base != "hand" else None     # clamshell halves, servo axes lie in the split plane
-CHIRAL = ("shoulder_bracket", "shoulder_hood", "upper_arm", "forearm", "wrist_block", "hand")
+CHIRAL = ("shoulder_bracket", "upper_arm", "forearm", "wrist_block", "hand")
 def stl_key(p):
     n = p['name']; t = n.split('_')
     side = 'L' if 'L' in t else ('R' if 'R' in t else '')
