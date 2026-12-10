@@ -125,10 +125,15 @@ BOM = [
  ("Tubo alluminio 10 × 8 mm", 1, "collo, 55 mm", 1.5, "Ø10 / Ø8", "", "standard", "neck_tube"),
  ("Cuscinetto 683ZZ", 1, "perno tilt", 0.3, "3 × 7 × 3 mm", "ISO", "standard", "bearing_683"),
  ("Squadretta in alluminio per MG90S", 2, "pan e tilt", 0.7, "disco Ø18–20", "denti come il tuo servo", "da verificare sul servo", "pan_horn"),
- ("Vite a spalla M3 × 8 / spina Ø3", 3, "perno tilt + 2 perni apertura spalla", 0.2, "", "", "standard", "tilt_pin"),
+ ("Vite a spalla M3 × 8 / spina Ø3", 2, "perni apertura spalla", 0.2, "", "", "standard", "abd_pin"),
+ ("Vite M3 × 14 + inserto a caldo M3", 1, "perno tilt (6 mm nel blocco a T)", 0.15, "", "gira nel 683ZZ", "standard", "tilt_pin"),
+ ("Grano M3 × 4", 2, "tubo collo: flangia e blocco a T", 0.05, "", "", "standard", "neck_tblock"),
+ ("Vite M2 × 6 + rondella M2 larga", 4, "perni interni gomito e polso", 0.05, "rondella Ø8", "vite nel perno stampato Ø5 (la forcella gira sul perno)", "standard", "pivot_"),
+ ("Vite M2 × 30 + dado M2", 4, "mano: perno dito B + chiusura coperchio", 0.1, "", "", "standard", "bolt_m2x30"),
+ ("Vite M2 × 25 + dado M2", 2, "chiusura delle due metà del braccio", 0.08, "testa e dado incassati", "", "standard", "bolt_m2_ua"),
  ("Filamento 1.75 mm (spezzoni da 36 mm)", 2 * NL, "perni dei cingoli", 0.0, "", "", "standard", "link_"),
  ("Servo MG90S", 8, "collo, testa, 2 spalle, 2 aperture, 2 gomiti", 2.3, "22.8 × 12.2 × 28.5 mm (con albero), alette 32 mm, 13.4 g", "2 fori M2 a ≈ 28 mm (cloni variabili: misurare)", "verificato", "servo_shoulder"),
- ("Servo ES9051", 6, "2 polsi, 2 rotazioni, 2 pinze", 3.0, "19.8 × 8.9 × 23.1 mm, 4.3 g, 0.8 kg·cm a 4.8 V", "alimentazione max 5.5 V!", "verificato", "servo_wrist"),
+ ("Servo ES9051", 6, "2 polsi, 2 rotazioni, 2 pinze", 3.0, "19.8 × 8.9 × 23.1 mm, 4.3 g, 0.8 kg·cm a 4.8 V", "alimentazione max 5.5 V! Fori aletta ≈ 24 mm (modello: ±12): misurare", "misure verificate, fori da misurare", "servo_wrist"),
  ("Driver servo PCA9685", 1, "coperchio pancia", 2.5, "62.5 × 25.4 × 3 mm", "4 fori M2.5 negli angoli", "verificato (Adafruit); fori da misurare sul clone", "pca9685"),
  ("ESP32-S3 Zero (Waveshare)", 1, "coperchio pancia", 4.5, "23.5 × 18 mm (24.8 con USB-C)", "bordi castellati, niente fori", "verificato", "esp32s3"),
  ("XIAO ESP32S3 Sense", 1, "testa", 14.0, "21 × 17.8 × 15 mm con scheda camera", "camera su flat", "verificato", "xiao"),
@@ -148,9 +153,11 @@ PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "P
          "hubcap": "PLA corallo", "belly_main": "PLA crema, apertura dietro sul piatto, supporti", "belly_back": "PLA crema, faccia esterna sul piatto",
          "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "pan_deck": "PETG", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
          "head_shell_main": "PLA crema, apertura dietro sul piatto, supporti", "head_shell_back": "PLA crema", "face_bezel": "PLA nero, piatto", "ear": "PLA corallo",
-         "antenna": "PLA corallo", "tilt_post": "PLA", "finger_a": "PETG 100% (ingranaggio)", "finger_b": "PETG 100% (ingranaggio)", "finger_pad_a": "TPU", "finger_pad_b": "TPU"}
+         "antenna": "PLA corallo", "tilt_post": "PLA", "finger_a": "PETG 100%, di piatto (ingranaggio a settore)", "finger_b": "PETG 100%, di piatto (ingranaggio a settore)", "finger_pad_a": "TPU", "finger_pad_b": "TPU"}
 def pnote(k):
     for c in CHIRAL:
+        if k.startswith("hand_spacer"): return "PLA 100%, in piedi"
+        if k.startswith("hand_cover"): return "PLA, faccia esterna sul piatto"
         if k.startswith(c): return ("PETG 50%" if c == "shoulder_bracket" else "PLA, piano di taglio sul piatto, 4 pareti 25%" if c not in ("shoulder_hood",) else "PLA corallo, supporti") 
     return PNOTE.get(k, "")
 cat = {}
@@ -174,15 +181,15 @@ STEPS = [
  ("Coperchio posteriore della pancia", ["belly_back", "pca9685", "esp32s3", "cable_arm_base"],
   "PCA9685 su 4 distanziali M2.5 dentro il coperchio, ESP32-S3 sopra su distanziali più alti. Collega l'I2C (SDA, SCL) e il V+ dei servo dalla linea a 6 V. Fai uscire i fasci delle braccia dai passacavi ai lati.", "4 distanziali M2.5, 4 viti M2.5"),
  ("Collo", ["pan_horn", "neck_coupler", "neck_tube", "neck_collar", "neck_tblock", "tilt_horn", "tilt_pin", "cable_neck_tube"],
-  "Centra il servo collo (1500 µs) prima di montare la squadretta. Squadretta in alluminio sul servo, flangia sopra con 2 viti M2, tubo infilato dall'alto nei cuscinetti e incollato nella flangia. I 7 fili passano dalla finestra in basso. Collare sopra la pancia, blocco a T in cima con vite M3 trasversale.", "2 viti M2×6, 1 vite M3×12"),
+  "Centra il servo collo (1500 µs) prima di montare la squadretta. Squadretta in alluminio sul servo, flangia sopra con 2 viti M2, tubo infilato dall'alto nei cuscinetti e bloccato nella flangia con un grano M3. I 7 fili passano dalla finestra in basso. Collare sopra la pancia, blocco a T in cima bloccato con l'altro grano M3; inserto a caldo M3 nel lato del blocco per il perno tilt.", "2 viti M2×6, 2 grani M3×4, 1 inserto M3"),
  ("Testa", ["head_shell_main", "servo_tilt", "tilt_post", "display", "face_bezel", "eye_", "smile", "xiao", "camera", "antenna_ufl", "bearing_683", "ear_", "antenna", "cable_head", "cable_display", "head_shell_back"],
-  "Display e cornice dal davanti, XIAO dietro il display con la camera nel foro sopra. Servo tilt sui due pilastrini, squadretta sul blocco a T. Dal lato opposto il perno M3 entra nel 683 della torretta. Orecchie e antennina incollate. Chiudi con il coperchio posteriore, 4 viti M2.", "6 viti M2×8"),
- ("Pinze e polsi", ["hand_", "servo_grip", "finger_", "wrist_block", "servo_roll", "roll_horn", "wrist_ring"],
-  "Le dita hanno ingranaggi da 14 denti sui perni: monta il servo pinza nella mano, poi le due metà della mano. Il servo di rotazione sta nel blocco polso con l'uscita verso il basso, la mano è avvitata sulla sua squadretta. Centra ogni servo prima di montare le squadrette.", "per lato: 4 viti M2×8, 2 perni Ø2"),
- ("Avambracci e braccia", ["forearm_", "servo_wrist", "elbow_ring", "upper_arm_", "servo_elbow", "servo_abd", "cable_arm_fore", "cable_arm_wrist", "cable_arm_upper"],
-  "Servo polso nell'avambraccio, forcella del polso sulla sua squadretta. Nel braccio vanno due MG90S: quello del gomito in basso, quello dell'apertura in alto con l'uscita in avanti. Chiudi le due metà con 3 viti M2 per pezzo, lasciando passare il fascio di cavi lungo il lato interno.", "per lato: 8 viti M2×8"),
- ("Spalle e montaggio braccia", ["shoulder_bracket", "shoulder_hood", "abd_", "cable_arm_loop"],
-  "La staffa si avvita sulla squadretta del servo spalla. Davanti prende la squadretta del servo di apertura, dietro il perno M3 nella boccola. Lascia un'asola di cavo di 40 mm sotto la spallina, poi incolla la spallina sulla staffa.", "per lato: 4 viti M2×8, 1 vite a spalla M3"),
+  "Display e cornice dal davanti, XIAO dietro il display con la camera nel foro sopra. Servo tilt sui due pilastrini, squadretta sul blocco a T con 2 viti M2 nella parte piena in alto. Dal lato opposto la vite M3×14 passa nel 683 della torretta e si avvita per 6 mm nell'inserto del blocco a T. Orecchie e antennina incollate. Chiudi con il coperchio posteriore, 4 viti M2.", "6 viti M2×8"),
+ ("Pinze e polsi", ["hand_", "servo_grip", "grip_horn", "finger_", "bolt_m2x30", "cable_hand", "wrist_block", "servo_roll", "roll_horn", "wrist_horn"],
+  "Pinza: il servo pinza entra nel corpo mano dal lato aperto e si avvita con 2 viti M2 sulle due linguette (alto e barra sotto). Centra il servo, chiudi le dita, poi infila il dito A sull'albero: la squadretta a un braccio sta incassata nel dito, fissala con la vite centrale. Il dito B gira sulla vite M2×30 con il distanziale; i settori dentati devono ingranare con le dita chiuse. Chiudi il coperchio interno (il perno corto entra nel foro del dito A) con le due viti M2×30. Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due metà). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo della pinza esce di lato dalla mano e rientra nel polso: lascia un'asola che permetta ±90°.", "per lato: 2 viti M2×30 + dadi, 6 viti M2×6, squadrette dei servo"),
+ ("Avambracci e braccia", ["forearm_", "servo_wrist", "elbow_horn", "upper_arm_", "servo_elbow", "servo_abd", "pivot_", "bolt_m2_ua", "cable_arm_fore", "cable_arm_wrist", "cable_arm_upper"],
+  "Ogni servo nel braccio si avvita con 2 viti M2 sulle sue linguette. Quelle del gomito e del polso stanno sulla giunzione tra le due metà, quindi le chiudono. Avambraccio: servo polso, poi la forcella del polso: la gamba esterna si avvita sulla squadretta (2 viti M2), la gamba interna gira sul perno stampato Ø5 ed è trattenuta da vite M2×6 e rondella larga. Braccio: MG90S del gomito in basso, MG90S dell'apertura in alto con l'uscita in avanti, chiudi le metà con la vite M2×25 (testa e dado incassati). La forcella del gomito si monta come quella del polso. Centra i servo prima di avvitare le squadrette. Il fascio di cavi corre lungo il lato interno.", "per lato: 8 viti M2×6, 4 viti M2 per le squadrette, 2 viti M2×6 + rondelle, 1 vite M2×25 + dado"),
+ ("Spalle e montaggio braccia", ["shoulder_horn", "shoulder_bracket", "shoulder_hood", "abd_", "cable_arm_loop"],
+  "Centra il servo spalla, monta la sua squadretta e avvita la staffa sulla squadretta con 2 viti M2 (il foro centrale serve per la vite della squadretta). Davanti prende la squadretta del servo di apertura, dietro il perno M3 nella boccola. Lascia un'asola di cavo di 40 mm sotto la spallina, poi incolla la spallina sulla staffa.", "per lato: 4 viti M2×8, 1 vite a spalla M3"),
  ("Cablaggio e prima accensione", [],
   "Canali PCA9685: 0–5 braccio sinistro (spalla, apertura, gomito, polso, rotazione, pinza), 6–11 braccio destro, 12 collo, 13 testa. Prima accensione con alimentatore da banco limitato a 1 A, senza servo collegati: controlla 5.0 V e 6.0 V. Poi un servo alla volta. Nel firmware muovi al massimo 3–4 servo insieme: due MP1584 danno circa 3.6 A continui.", ""),
 ]

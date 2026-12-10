@@ -8,13 +8,13 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 
 | | |
 |---|---|
-| Dimensioni | circa 20 cm di altezza, 915 g con cavi |
+| Dimensioni | circa 20 cm di altezza, 935 g con cavi |
 | Trazione | 2 cingoli larghi 36 mm, 2 motoriduttori N20 1:150 con encoder, circa 25 cm/s, gradini fino a 34 mm |
-| Braccia | 2 × 6 assi (spalla su/giù, apertura laterale, gomito, polso, rotazione, pinza a due dita), portata 154 mm, circa 45 g per mano con margine 2× |
+| Braccia | 2 × 6 assi (spalla su/giù, apertura laterale, gomito, polso, rotazione, pinza a due dita), portata 157 mm, circa 38 g per mano con margine 2× |
 | Testa | display 2" con occhi animati, XIAO ESP32S3 Sense (camera + microfono), collo pan/tilt su cuscinetti e tubo in alluminio |
 | Sensori | 2 ToF anti-caduta, IMU MPU6050, altoparlante con ampli I2S |
 | Energia | 2S2P 18650 (43 Wh), circa 6–7 ore di uso normale |
-| Costo | circa 124 € di componenti, 46 file STL (179 pezzi, circa 415 g di filamento) |
+| Costo | circa 125 € di componenti, 48 file STL (183 pezzi) |
 
 ## Contenuto
 
@@ -58,8 +58,9 @@ cd out5 && python -m http.server 8765
 ## Verifiche (ultima esecuzione)
 
 - **Collisioni:** 0 in tutte le 11 pose (riposo, presa, presa ruotata, mostra, saluta ×2, braccia su, braccia aperte, abbraccio, testa su, testa giù).
-- **Stabilità:** a riposo ribalta a 22° avanti, 31° indietro, 38° di lato. Caso peggiore, 50 g per mano all'altezza della camera: 15° avanti.
-- **Coppie:** spalla e apertura margine 1,8–1,9× con 50 g in mano, gomito 3×, polso 1,9×.
+- **Stabilità:** a riposo ribalta a 21° avanti, 31° indietro, 38° di lato. Caso peggiore, 50 g per mano all'altezza della camera: 14° avanti.
+- **Fissaggi:** ogni giunto ha perno, squadretta e viti modellati (pinza a presa diretta con settori dentati, perni stampati con vite su gomito e polso, linguette per tutti i servo).
+- **Coppie:** spalla, apertura e polso margine 1,7× con 50 g in mano, gomito 2,8×.
 
 ## Da sapere prima di costruirlo
 

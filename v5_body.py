@@ -201,10 +201,11 @@ add("pan_horn_alu", cylZ(9.0, Z_PAN_OUT, Z_PAN_OUT + 2.0, 0, 0).union(cylZ(4.0, 
 coupler = cylZ(7.5, Z_PAN_OUT + 2.05, Z_BRG - 0.3, 0, 0).cut(cylZ(5.05, Z_PAN_OUT + 2.5, Z_BRG, 0, 0))
 coupler = coupler.cut(box(-2.6, 2.6, 3, 9, Z_PAN_OUT + 3.0, Z_BRG - 1.0))
 for hx in (-6.0, 6.0): coupler = coupler.cut(cylZ(1.0, Z_PAN_OUT, Z_PAN_OUT + 4, hx, 0))
+coupler = coupler.cut(cylY(1.25, -9, -4, 0, Z_PAN_OUT + 8.0))                            # M3 grub screw on the tube
 add("neck_coupler", coupler, C_FRAME, group="pan", kind="print", mat="PETG", export="neck_coupler")
 TUBE_TOP = Z_TILT + 1.0
 add("neck_tube_al10x8", cylZ(5.0, Z_PAN_OUT + 2.5, TUBE_TOP, 0, 0).cut(cylZ(4.0, 0, 300, 0, 0)).cut(box(-2.5, 2.5, 3, 6, Z_PAN_OUT + 3.5, Z_BRG - 1.5)), C_METAL, group="pan", mass=6.0)
-add("neck_tblock", box(-7, 7, -7.5, 7.5, Z_TILT - 5, Z_TILT + 5).cut(cylZ(5.05, Z_TILT - 6, TUBE_TOP, 0, 0)).cut(cylX(1.55, -8, 8, 0, Z_TILT)), C_FRAME, group="pan", kind="print", mat="PETG", export="neck_tblock")
+add("neck_tblock", box(-7, 7, -7.5, 7.5, Z_TILT - 5, Z_TILT + 5).cut(cylZ(5.05, Z_TILT - 6, TUBE_TOP, 0, 0)).cut(cylX(1.55, -8, 8, 0, Z_TILT)).cut(cylY(1.25, -8, -4, 0, Z_TILT - 3.5)).cut(cylX(0.8, 0.5, 8, -2.0, Z_TILT + 2.6)).cut(cylX(0.8, 0.5, 8, 2.0, Z_TILT + 2.6)), C_FRAME, group="pan", kind="print", mat="PETG", export="neck_tblock")
 
 # ---------------------------------------------------------------- HEAD (tilt) - structure only
 YF = HE['yc'] + HE['d'] / 2
@@ -227,9 +228,9 @@ flx = x0t + mg['H'] - mg['fl_z'] - mg['fl_t']; ext = (mg['fl_span'] - mg['L']) /
 tilt = tilt.union(box(flx, flx + mg['fl_t'], by0 - ext, by1 + ext, Z_TILT - mg['W'] / 2, Z_TILT + mg['W'] / 2))
 tilt = tilt.union(cylX(5.9, 9.5, x0t, 0, Z_TILT)).union(cylX(2.4, 7.5, 9.5, 0, Z_TILT))
 add("servo_tilt_mg90s", tilt, C_SERVO, group="tilt", mass=13.4)
-add("tilt_horn", box(6.0, 7.5, -3.5, 3.5, Z_TILT - 9, Z_TILT + 3), (0.75, 0.2, 0.2), group="pan", mass=1.5, check=False)
+add("tilt_horn", box(7.05, 8.5, -3.5, 3.5, Z_TILT - 9, Z_TILT + 3), (0.75, 0.2, 0.2), group="pan", mass=1.5, check=False)
 add("bearing_683", cylX(3.5, -11.45, -8.55, 0, Z_TILT).cut(cylX(1.5, -99, 99, 0, Z_TILT)), C_METAL, group="tilt", mass=0.5)
-add("tilt_pin_m3", cylX(1.5, -12.5, -6.0, 0, Z_TILT).union(cylX(2.8, -14.5, -12.5, 0, Z_TILT)), C_METAL, group="pan", mass=0.8, check=False)
+add("tilt_pin_m3", cylX(1.5, -12.5, -1.0, 0, Z_TILT).union(cylX(2.8, -14.5, -12.5, 0, Z_TILT)), C_METAL, group="pan", mass=0.8, check=False)
 for py in (by0 - ext + 2.3, by1 + ext - 2.3):
     add(f"tilt_post_{'r' if py < 0 else 'f'}", box(flx - 3.5, flx - 0.05, py - 2.2, py + 2.2, HE['z0'] + 3.0, Z_TILT + 3), C_BODY, group="tilt", kind="print", mat="PLA")
 yd1 = YF - P['head_wall'] - 0.2; yd0 = yd1 - P['disp'][2]
@@ -252,12 +253,21 @@ add("antenna", cylZ(1.5, HE['z0'] + HE['h'] - 3, HE['z0'] + HE['h'] + 12, 0, -4)
 # ---------------------------------------------------------------- ARMS: shoulder pitch, shoulder abduction, elbow, wrist pitch, wrist roll, gripper
 E_Z = SH['z'] - L1; W_Z = E_Z - L2
 FA_OUT = 64.3                                 # forearm outer face |X| (narrower than the upper arm)
-LEGW_IN = LEG_IN; LEGW_OUT = (65.2, 67.8)    # wrist fork legs
+LEGW_IN = LEG_IN; LEGW_OUT = (65.7, 68.3)    # wrist fork legs (outer leg clears the ES9051 horn)
 XR = 48.0 + DX                                     # wrist-roll axis |X| and gripper centre
 Z_RO = W_Z - 38.6                             # roll output face
-F_Z = W_Z - 57.8                              # finger pivots
-LG = W_Z - (F_Z - 12.0)
 es = P['es']
+# gripper: ES9051 with its shaft ON the pivot of finger A (direct drive), finger B on an M2 through-pin, sector gears
+HX_O, HX_I = 14.4, 13.0                       # hand outer / inner half-width (X, around XR)
+HY_O, HY_I = 12.2, 10.8                       # hand outer / inner half-depth (Y)
+FY = 6.0                                      # finger pivots at SH.y +- FY (gear pitch radius 6, module 1, 12 teeth)
+F_Z = Z_RO - 2.8 - 0.2 - (es['L'] - es['out_off'] + 3.75)   # pivot height: servo flange touches the hand roof
+FP = (HX_I - 0.3, HX_I - 3.3)                 # finger plane |X - XR| (on the inner side of the hand)
+LG = W_Z - (F_Z - 12.0)
+H_BOT = F_Z - 9.5                             # bottom of the hand side cheeks
+PIV_R = 2.5                                   # printed pivot stubs (elbow, wrist inner side)
+es = P['es']
+ES_HOLE = 12.0                                # ES9051 flange holes +- from the flange centre (clones: measure)
 def es_servo_x(s, x0, yc, zc_out, along, L_axis='z'):
     """ES9051, output axis along X at (yc, zc_out); body |X| from x0; length along Z ('along' = +1 body above output)."""
     xa, xb = s * x0, s * (x0 + es['H'])
@@ -270,12 +280,26 @@ def capsule(s, x0, x1, ztop, zbot, r, hollow=1.4):
     o = fil(slotX(s * x0, s * x1, (SH['y'], ztop), (SH['y'], zbot), r), 2.5, "|Y or |Z")
     if hollow: o = o.cut(slotX(s * (x0 + hollow), s * (x1 - hollow), (SH['y'], ztop), (SH['y'], zbot), r - hollow))
     return o
-def legs(s, zc, z_to, r, inner, outer):
+def legs(s, zc, z_to, r, inner, outer, r_in=PIV_R + 0.2):
+    """fork legs; the inner leg turns on a printed stub (hole r_in), the outer leg is screwed to the servo horn."""
     l = None
     for (a, b) in (inner, outer):
         x = slotX(s * a, s * b, (SH['y'], zc), (SH['y'], z_to), r)
         l = x if l is None else l.union(x)
-    return l.cut(cylX(1.1, -99, 99, SH['y'], zc))
+    l = l.cut(cylX(r_in, s * (inner[0] - 1), s * (inner[1] + 1), SH['y'], zc))
+    l = l.cut(cylX(1.1, s * (outer[0] - 1), s * (outer[1] + 1), SH['y'], zc))
+    for dy in (-5.0, 5.0): l = l.cut(cylX(0.8, s * (outer[0] - 1), s * (outer[1] + 1), SH['y'] + dy, zc))   # 2 horn screws
+    return l
+def pivot_hw(nm, s, x_face, x_leg_out, zc, group):
+    """printed stub on the parent's inner face + M2 screw with a washer that bears on the stub (the leg turns on the stub)."""
+    add(f"pivot_washer_{nm}", cylX(4.0, s * (x_leg_out - 0.1), s * (x_leg_out - 0.6), SH['y'], zc).cut(cylX(1.1, -99, 99, SH['y'], zc)), C_METAL, group=group, mass=0.1, check=False)
+    add(f"pivot_screw_m2_{nm}", cylX(1.9, s * (x_leg_out - 0.65), s * (x_leg_out - 2.0), SH['y'], zc).union(cylX(1.0, s * (x_leg_out - 0.6), s * (x_face + 2.2), SH['y'], zc)), C_METAL, group=group, mass=0.3, check=False)
+def stub(s, x_face, x_leg_out, zc):
+    return cylX(PIV_R, s * (x_face + 1.0), s * (x_leg_out - 0.1), SH['y'], zc).cut(cylX(0.8, s * (x_face + 2.2), s * (x_leg_out - 1), SH['y'], zc))
+def tab_x(x0, x1, y0, y1, z0, z1, hy, hz, env):
+    """servo mounting tab (screw along X), clipped to the part envelope; returns (solid, hole)."""
+    t = box(x0, x1, y0, y1, z0, z1).intersect(env)
+    return t, cylX(0.8, x0 - 6 * (1 if x1 > x0 else -1), x1 + 0.5 * (1 if x1 > x0 else -1), hy, hz)
 ARM_JOINTS = {}
 for s, nm in ((1, "L"), (-1, "R")):
     G = {k: f"{k}{nm}" for k in ("sh", "ab", "el", "wr", "ro", "ga", "gb")}
@@ -287,16 +311,19 @@ for s, nm in ((1, "L"), (-1, "R")):
     sv = sv.union(cylX(5.9, xo - s * (mg['top'] - mg['H']), xo - s * 2.0, SH['y'], SH['z'])).union(cylX(2.4, xo - s * 2.0, xo, SH['y'], SH['z']))
     for hz in SH_HOLES: sv = sv.cut(cylX(1.0, -99, 99, SH['y'], hz))
     add(f"servo_shoulder_{nm}", sv, C_SERVO2, mass=13.4)
+    # MG90S horn on the shoulder spline: hub over the spline, disc outside the belly wall; the bracket is screwed on it
+    add(f"shoulder_horn_{nm}", cylX(3.6, s * (SH_OUT - 2.0), s * (SH_OUT + 1.1), SH['y'], SH['z']).union(cylX(7.0, s * (BE['w'] / 2 + 0.2), s * (SH_OUT + 1.1), SH['y'], SH['z'])), C_WHITE, group=G['sh'], mass=0.5, check=False)
     # shoulder bracket (sh): plate on the pitch horn + two ears carrying the abduction axis (along Y)
     YH = 13.5; ytip = SH['y'] + YH + 4.0; yb_ = ytip - mg['top']
     yfe0 = ytip + 1.5; yfe1 = yfe0 + 2.5; yre1 = SH['y'] - YH - 0.6; yre0 = yre1 - 2.5
-    xp0, xp1 = SH_OUT + 0.1, X_AB - R_AB - 0.3
+    xp0, xp1 = SH_OUT + 1.2, X_AB - R_AB - 0.3
     br = box(s * xp0, s * xp1, yre0, yfe1, SH['z'] - 9, SH['z'] + 9)
     for (y0, y1) in ((yre0, yre1), (yfe0, yfe1)):
         br = br.union(box(s * xp0, s * X_AB, y0, y1, SH['z'] - 9, SH['z'] + 9)).union(cylY(9.0, y0, y1, s * X_AB, SH['z']))
     br = br.cut(cylY(1.6, yre0 - 1, yre1 + 1, s * X_AB, SH['z']))
     for dz in (-5.5, 5.5): br = br.cut(cylY(1.0, yfe0 - 1, yfe1 + 1, s * X_AB, SH['z'] + dz))
     for hz in (-6.0, 6.0): br = br.cut(cylX(1.0, s * (xp0 - 1), s * (xp1 + 1), SH['y'], SH['z'] + hz))
+    br = br.cut(cylX(1.6, s * (xp0 - 1), s * (xp1 + 1), SH['y'], SH['z']))           # access to the horn centre screw
     def sector(r0, r1, a0, a1, y0, y1):
         pts = [(s * X_AB, SH['z'])] + [(s * X_AB + s * 40 * math.cos(math.radians(a)), SH['z'] + 40 * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 10)]
         wedge = cq.Workplane("XZ").polyline(pts).close().extrude(-(y1 - y0)).translate((0, y0, 0))
@@ -311,64 +338,133 @@ for s, nm in ((1, "L"), (-1, "R")):
     xa0, xa1 = s * (X_AB - mg['W'] / 2), s * (X_AB + mg['W'] / 2)
     za1 = SH['z'] + mg['out_off']; za0 = za1 - mg['L']; ext_ = (mg['fl_span'] - mg['L']) / 2
     asv = box(xa0, xa1, yb_, yb_ + mg['H'], za0, za1)
-    asv = asv.union(box(xa0, xa1, yb_ + mg['fl_z'], yb_ + mg['fl_z'] + mg['fl_t'], za0 - ext_, za1 + ext_))
+    yfl = yb_ + mg['fl_z']
+    asv = asv.union(box(xa0, xa1, yfl, yfl + mg['fl_t'], za0 - ext_, za1 + ext_))
     asv = asv.union(cylY(5.9, yb_ + mg['H'], ytip - 2.0, s * X_AB, SH['z'])).union(cylY(2.4, ytip - 2.0, ytip, s * X_AB, SH['z']))
+    zfc = (za0 + za1) / 2
+    for hz in (zfc - mg['hole_pitch'] / 2, zfc + mg['hole_pitch'] / 2): asv = asv.cut(cylY(1.0, yfl - 1, yfl + 4, s * X_AB, hz))
     add(f"servo_abd_mg90s_{nm}", asv, C_SERVO2, group=G['ab'], mass=13.4)
     # upper arm (ab): round head around the abduction axis + shell with the elbow MG90S
     def ua_solid(o):
         top = cylY(R_AB - o, SH['y'] - YH + o, SH['y'] + YH - o, s * X_AB, SH['z'])
         low = slotX(s * (AX_IN + o), s * (AX_OUT - o), (SH['y'], SH['z']), (SH['y'], E_Z), YH - o).intersect(box(-99, 99, -99, 99, -99, SH['z']))
         return top.union(low)
-    ua = fil(ua_solid(0), 1.2).cut(ua_solid(1.4))
+    ua_env = ua_solid(0)
+    ua = fil(ua_env, 1.2).cut(ua_solid(1.4))
     ua = ua.cut(cylY(6.2, SH['y'] + YH - 3, SH['y'] + YH + 1, s * X_AB, SH['z']))
     ua = ua.union(cylY(4.0, SH['y'] - YH + 0.5, SH['y'] - YH + 2.0, s * X_AB, SH['z'])).cut(cylY(1.6, SH['y'] - YH - 1, SH['y'] - YH + 2.5, s * X_AB, SH['z']))
     ua = ua.cut(cylX(6.2, s * (AX_OUT - 2), s * (AX_OUT + 1), SH['y'], E_Z))
-    ua = ua.union(cylX(4.5, s * AX_IN, s * (AX_IN - 0.25), SH['y'], E_Z))
-    add(f"upper_arm_{nm}", ua, C_BODY, group=G['ab'], kind="print", mat="PLA", export="upper_arm" if s > 0 else None)
+    holes = []
+    for hz in (zfc - mg['hole_pitch'] / 2, zfc + mg['hole_pitch'] / 2):            # abduction servo tabs (screws along Y, on its flange)
+        t = box(s * (AX_IN - 1), s * (AX_OUT + 1), yfl - 4.0, yfl, hz - 2.3, hz + 2.3).intersect(ua_env)
+        ua = ua.union(t); holes.append(cylY(0.8, yfl - 5, yfl + 0.5, s * X_AB, hz))
     x_in = AX_IN + 1.45
+    xfe = x_in + mg['fl_z']; zec = E_Z - mg['out_off'] + mg['L'] / 2
+    for hz in (zec - mg['hole_pitch'] / 2, zec + mg['hole_pitch'] / 2):            # elbow servo tabs: screw on the seam joins the halves
+        t, h = tab_x(s * (xfe - 4.5), s * xfe, SH['y'] - 13, SH['y'] + 13, hz - 2.3, hz + 2.3, SH['y'], hz, ua_env)
+        ua = ua.union(t); holes.append(h)
+    XB, ZB = s * (X_AB + 9.5), SH['z'] + 7.5                                       # through-bolt joining the halves (head and nut recessed)
+    ua = ua.union(cylY(3.2, SH['y'] - YH + 0.5, SH['y'] + YH - 0.5, XB, ZB).intersect(ua_env))
+    holes += [cylY(1.1, -99, 99, XB, ZB), cylY(2.1, SH['y'] - YH - 1, SH['y'] - YH + 1.6, XB, ZB), cylY(2.4, SH['y'] + YH - 1.6, SH['y'] + YH + 1, XB, ZB)]
+    ua = ua.union(stub(s, AX_IN - 1.0, LEG_IN[0], E_Z))                             # elbow inner pivot
+    for h in holes: ua = ua.cut(h)
+    add(f"upper_arm_{nm}", ua, C_BODY, group=G['ab'], kind="print", mat="PLA", export="upper_arm" if s > 0 else None)
+    add(f"bolt_m2_ua_{nm}", cylY(1.0, SH['y'] - YH + 1.6, SH['y'] + YH - 1.6, XB, ZB).union(cylY(1.9, SH['y'] - YH + 0.1, SH['y'] - YH + 1.6, XB, ZB)).union(cylY(2.2, SH['y'] + YH - 1.6, SH['y'] + YH - 0.1, XB, ZB)), C_METAL, group=G['ab'], mass=0.5, check=False)
+    pivot_hw(f"elbow_{nm}", s, AX_IN - 1.0, LEG_IN[0], E_Z, G['ab'])
     esv = box(s * x_in, s * (x_in + mg['H']), SH['y'] - mg['W'] / 2, SH['y'] + mg['W'] / 2, E_Z - mg['out_off'], E_Z - mg['out_off'] + mg['L'])
-    xfe = s * (x_in + mg['fl_z'])
-    esv = esv.union(box(xfe, xfe + s * mg['fl_t'], SH['y'] - mg['W'] / 2, SH['y'] + mg['W'] / 2, E_Z - mg['out_off'] - 4.0, E_Z - mg['out_off'] + mg['L'] + 4.0))
+    esv = esv.union(box(s * xfe, s * (xfe + mg['fl_t']), SH['y'] - mg['W'] / 2, SH['y'] + mg['W'] / 2, E_Z - mg['out_off'] - 4.0, E_Z - mg['out_off'] + mg['L'] + 4.0))
     esv = esv.union(cylX(5.9, s * (x_in + mg['H']), s * (x_in + mg['top'] - 2), SH['y'], E_Z)).union(cylX(2.4, s * (x_in + mg['top'] - 2), s * (x_in + mg['top']), SH['y'], E_Z))
+    for hz in (zec - mg['hole_pitch'] / 2, zec + mg['hole_pitch'] / 2): esv = esv.cut(cylX(1.0, s * (xfe - 1), s * (xfe + 4), SH['y'], hz))
     add(f"servo_elbow_mg90s_{nm}", esv, C_SERVO2, group=G['ab'], mass=13.4)
     # forearm (el): fork around the elbow + narrower shell with the wrist ES9051
+    fa_env = capsule(s, AX_IN, FA_OUT, E_Z - 16.0 - 11.0, W_Z, 11.0, hollow=0)
     fa = legs(s, E_Z, E_Z - 17.0, 8.0, LEG_IN, LEG_OUT).union(box(s * LEG_IN[0], s * LEG_OUT[1], SH['y'] - 8, SH['y'] + 8, E_Z - 16.0, E_Z - 18.6))
     fa = fa.union(capsule(s, AX_IN, FA_OUT, E_Z - 16.0 - 11.0, W_Z, 11.0))
-    fa = fa.cut(cylX(2.7, s * (FA_OUT - 2), s * (FA_OUT + 1), SH['y'], W_Z))
-    fa = fa.union(cylX(4.0, s * AX_IN, s * (AX_IN - 0.25), SH['y'], W_Z))
+    fa = fa.cut(cylX(3.8, s * (FA_OUT - 2), s * (FA_OUT + 1), SH['y'], W_Z))         # room for the ES9051 horn hub
+    x0w = AX_IN + 1.45; xfw = x0w + es['H'] - es['fl_z'] / 3; zwc = W_Z - es['out_off'] + es['L'] / 2
+    holes = []
+    for hz in (zwc - ES_HOLE, zwc + ES_HOLE):                                       # wrist servo tabs (seam screws)
+        t, h = tab_x(s * (xfw - 4.0), s * xfw, SH['y'] - 11, SH['y'] + 11, hz - 1.9, hz + 1.9, SH['y'], hz, fa_env)
+        fa = fa.union(t); holes.append(h)
+    fa = fa.union(stub(s, AX_IN - 1.0, LEGW_IN[0], W_Z))                            # wrist inner pivot
+    for h in holes: fa = fa.cut(h)
     add(f"forearm_{nm}", fa, C_BODY, group=G['el'], kind="print", mat="PLA", export="forearm" if s > 0 else None)
-    add(f"elbow_ring_{nm}", cylX(7.5, s * (x_in + mg['top'] + 0.05), s * (LEG_OUT[0] - 0.05), SH['y'], E_Z).cut(cylX(2.0, -99, 99, SH['y'], E_Z)), C_CORAL, group=G['el'], mass=0.4, check=False)
-    add(f"servo_wrist_{nm}", es_servo_x(s, AX_IN + 1.45, SH['y'], W_Z, +1), C_SERVO2, group=G['el'], mass=4.3)
+    pivot_hw(f"wrist_{nm}", s, AX_IN - 1.0, LEGW_IN[0], W_Z, G['el'])
+    add(f"elbow_horn_{nm}", cylX(7.5, s * (x_in + mg['top'] + 0.05), s * (LEG_OUT[0] - 0.05), SH['y'], E_Z).cut(cylX(2.0, -99, 99, SH['y'], E_Z)), C_WHITE, group=G['el'], mass=0.4, check=False)
+    wsv = es_servo_x(s, x0w, SH['y'], W_Z, +1)
+    for hz in (zwc - ES_HOLE, zwc + ES_HOLE): wsv = wsv.cut(cylX(0.9, s * (xfw - 1), s * (xfw + 3), SH['y'], hz))
+    add(f"servo_wrist_{nm}", wsv, C_SERVO2, group=G['el'], mass=4.3)
     # wrist block (wr): fork around the wrist + housing of the roll servo (axis along the hand)
     wb = legs(s, W_Z, W_Z - 12.0, 7.5, LEGW_IN, LEGW_OUT).union(box(s * LEGW_IN[0], s * LEGW_OUT[1], SH['y'] - 7.5, SH['y'] + 7.5, W_Z - 12.0, W_Z - 14.5))
-    hs = rbox(s * (38.4 + DX), s * (68.6 + DX), SH['y'] - 6.6, SH['y'] + 6.6, W_Z - 13.0, Z_RO + 0.2, 2.5)
-    hs = hs.cut(rbox(s * (39.8 + DX), s * (67.2 + DX), SH['y'] - 5.2, SH['y'] + 5.2, W_Z - 14.4, Z_RO + 1.6, 1.5)).cut(cylZ(2.8, Z_RO - 1, Z_RO + 2, s * XR, SH['y']))
-    wb = wb.union(hs).cut(rbox(s * (39.8 + DX), s * (67.2 + DX), SH['y'] - 5.2, SH['y'] + 5.2, W_Z - 14.4, Z_RO + 1.6, 1.5))   # leg must not enter the servo pocket
+    hs_env = rbox(s * (38.4 + DX), s * (68.6 + DX), SH['y'] - 6.6, SH['y'] + 6.6, W_Z - 13.0, Z_RO + 0.2, 2.5)
+    pocket = rbox(s * (39.8 + DX), s * (67.2 + DX), SH['y'] - 5.2, SH['y'] + 5.2, W_Z - 14.4, Z_RO + 1.6, 1.5)
+    hs = hs_env.cut(pocket).cut(cylZ(2.8, Z_RO - 1, Z_RO + 2, s * XR, SH['y']))
+    wb = wb.union(hs).cut(pocket)
+    zrf = Z_RO + es['spl'] + 12.0 + es['fl_t']; xrc = XR - es['out_off'] + es['L'] / 2
+    holes = []
+    for hx in (xrc - ES_HOLE, xrc + ES_HOLE):                                       # roll servo tabs (screws along Z, on the seam)
+        x0_, x1_ = (39.0 + DX, hx + 1.9) if hx < XR else (hx - 1.9, 68.0 + DX)
+        t = box(s * x0_, s * x1_, SH['y'] - 2.5, SH['y'] + 6.0, zrf, zrf + 4.0).intersect(hs_env)
+        wb = wb.union(t); holes.append(cylZ(0.8, zrf - 0.5, zrf + 6, s * hx, SH['y']))
+    wb = wb.cut(cylY(1.6, SH['y'] - 7, SH['y'] - 5, s * (XR + 8.0), Z_RO + 6.0))       # grip servo cable enters here
+    for h in holes: wb = wb.cut(h)
     add(f"wrist_block_{nm}", wb, C_BODY, group=G['wr'], kind="print", mat="PLA", export="wrist_block" if s > 0 else None)
-    add(f"wrist_ring_{nm}", cylX(5.0, s * (AX_IN + 1.45 + es['H'] + es['spl'] + 0.05), s * (LEGW_OUT[0] - 0.05), SH['y'], W_Z).cut(cylX(1.5, -99, 99, SH['y'], W_Z)), C_CORAL, group=G['wr'], mass=0.2, check=False)
+    add(f"wrist_horn_{nm}", cylX(5.0, s * (x0w + es['H'] + es['spl'] + 0.05), s * (LEGW_OUT[0] - 0.05), SH['y'], W_Z).union(cylX(3.4, s * (x0w + es['H'] + 0.1), s * (x0w + es['H'] + es['spl'] + 1.0), SH['y'], W_Z)).cut(cylX(1.0, -99, 99, SH['y'], W_Z)), C_WHITE, group=G['wr'], mass=0.2, check=False)
     rsv = box(s * (XR - es['out_off']), s * (XR - es['out_off'] + es['L']), SH['y'] - es['W'] / 2, SH['y'] + es['W'] / 2, Z_RO + es['spl'], Z_RO + es['spl'] + es['H'])
-    rsv = rsv.union(box(s * (XR - es['out_off'] - 3.4), s * (XR - es['out_off'] + es['L'] + 3.4), SH['y'] - es['W'] / 2, SH['y'] + es['W'] / 2, Z_RO + es['spl'] + 12.0, Z_RO + es['spl'] + 12.0 + es['fl_t']))
+    rsv = rsv.union(box(s * (XR - es['out_off'] - 3.4), s * (XR - es['out_off'] + es['L'] + 3.4), SH['y'] - es['W'] / 2, SH['y'] + es['W'] / 2, Z_RO + es['spl'] + 12.0, zrf))
     rsv = rsv.union(cylZ(2.4, Z_RO, Z_RO + es['spl'], s * XR, SH['y']))
+    for hx in (xrc - ES_HOLE, xrc + ES_HOLE): rsv = rsv.cut(cylZ(0.9, zrf - 2, zrf + 1, s * hx, SH['y']))
     add(f"servo_roll_{nm}", rsv, C_SERVO2, group=G['wr'], mass=4.3)
-    # gripper (ro): horn + box with the gripper ES9051 + palm ToF; two geared fingers (ga/gb)
+    # ---- gripper (ro): hand body + removable inner cheek (cover); finger A on the servo horn, finger B on an M2 through-pin
+    ya, yb = SH['y'] + FY, SH['y'] - FY
     add(f"roll_horn_{nm}", cylZ(6.0, Z_RO - 1.3, Z_RO - 0.05, s * XR, SH['y']), C_WHITE, group=G['ro'], mass=0.3, check=False)
-    gb_ = rbox(s * (XR - 12.4), s * (XR + 12.4), SH['y'] - 12, SH['y'] + 12, Z_RO - 1.4, F_Z + 3.6, 5.0)
-    gb_ = gb_.cut(rbox(s * (XR - 11.0), s * (XR + 11.0), SH['y'] - 10.6, SH['y'] + 10.6, Z_RO - 2.8, F_Z + 2.2, 0.5))
-    gb_ = gb_.cut(box(s * (XR - 6.5), s * (XR + 6.5), SH['y'] - 11.2, SH['y'] + 11.2, F_Z - 1, F_Z + 8.0))
-    add(f"hand_{nm}", gb_, C_BODY, group=G['ro'], kind="print", mat="PLA", export="hand" if s > 0 else None)
-    add(f"servo_grip_{nm}", box(s * (XR - es['H'] / 2), s * (XR + es['H'] / 2), SH['y'] - es['L'] / 2, SH['y'] + es['L'] / 2, Z_RO - 2.85 - es['W'], Z_RO - 2.85), C_SERVO2, group=G['ro'], mass=4.3)
-    for gk, sy in (("ga", +1), ("gb", -1)):
-        py = SH['y'] + sy * 7.5
-        fg = cylX(3.4, s * (XR - 6), s * (XR + 6), py, F_Z)
-        fg = fg.union(box(s * (XR - 6), s * (XR + 6), py - 2.6, py + 2.6, F_Z, F_Z - 19.0))
-        fg = fg.union(box(s * (XR - 6), s * (XR + 6), py - sy * 1.0, py - sy * 4.6, F_Z - 16.0, F_Z - 20.5))
-        fg = fil(fg, 1.0, "|X")
-        gear = cylX(6.6, s * (XR - 1.5), s * (XR + 1.5), py, F_Z)
-        for t in range(14):
-            gear = gear.union(box(s * (XR - 1.5), s * (XR + 1.5), py - 0.6, py + 0.6, F_Z + 6.4, F_Z + 7.4).rotate((0, py, F_Z), (1, py, F_Z), 360.0 / 14 * t))
-        fg = fg.union(gear.intersect(box(-99, 99, py - 8, py + 8, F_Z - 1.0, F_Z + 8)))
-        add(f"finger_{gk[1]}_{nm}", fg, C_BODY, group=G[gk], kind="print", mat="PLA", export=f"finger_{gk[1]}" if s > 0 else None)
-        add(f"finger_pad_{gk[1]}_{nm}", box(s * (XR - 5.4), s * (XR + 5.4), py - sy * 2.6, py - sy * 3.8, F_Z - 4.0, F_Z - 16.0), C_CORAL, group=G[gk], kind="print", mat="TPU", check=False)
+    h_env = rbox(s * (XR - HX_O), s * (XR + HX_O), SH['y'] - HY_O, SH['y'] + HY_O, H_BOT, Z_RO - 1.4, 3.0)
+    hand = h_env.cut(box(s * (XR - HX_I), s * (XR + HX_I), SH['y'] - HY_I, SH['y'] + HY_I, H_BOT - 1, Z_RO - 2.8))
+    hand = hand.cut(box(s * (XR - HX_I), s * (XR + HX_I), SH['y'] - HY_O - 1, SH['y'] + HY_O + 1, H_BOT - 1, F_Z + 0.5))   # open front/back below the pivots: fingers swing out
+    xg0 = XR - HX_I + 3.3 + es['spl'] - 0.3                                        # servo body face on the spline side (spline ends inside finger A)
+    xgfl = xg0 + es['fl_z'] / 3                                                    # flange plane, same offset as the other ES9051
+    zfc_g = F_Z - es['out_off'] + es['L'] / 2
+    for hz in (zfc_g - ES_HOLE, zfc_g + ES_HOLE):
+        if hz > F_Z:   # upper tab hangs from the roof towards the +Y wall
+            t = box(s * (xgfl + es['fl_t']), s * (xgfl + es['fl_t'] + 4.0), ya - 3.0, SH['y'] + HY_I + 0.5, hz - 1.9, Z_RO - 2.7)
+        else:          # lower tab: bar under the servo, to the outer cheek
+            t = box(s * (xgfl + es['fl_t']), s * (XR + HX_I + 0.5), ya - 3.0, ya + 3.0, hz - 1.9, F_Z - es['out_off'] - 0.2)
+        hand = hand.union(t).cut(cylX(0.8, s * (xgfl - 1), s * (xgfl + es['fl_t'] + 5.0), ya, hz))
+    hand = hand.cut(cylZ(1.6, Z_RO - 3.5, Z_RO - 1.0, s * XR, SH['y']))           # horn centre screw
+    for dx in (-5.0, 5.0): hand = hand.cut(cylZ(0.8, Z_RO - 3.5, Z_RO - 1.0, s * (XR + dx), SH['y']))   # 2 horn screws
+    hand = hand.cut(cylY(1.4, SH['y'] - HY_O - 1, SH['y'] - HY_I + 1, s * (XR + 8.0), Z_RO - 4.3))      # grip servo cable exit
+    for (py, pz) in ((yb, F_Z), (yb, Z_RO - 8.0)):                                  # 2 M2 through-bolts close the cover
+        hand = hand.union(cylX(3.0, s * (XR + HX_I - 0.5), s * (XR + HX_I - 4.0), py, pz).intersect(h_env)).cut(cylX(1.1, -99, 99, py, pz))
+    hand = hand.union(cylX(2.0, s * (XR - HX_I - 0.5), s * (XR - HX_I + 1.0), ya, F_Z))   # counter-bearing stub for finger A (on the cover)
+    hand = hand.cut(cylX(1.1, -99, 99, yb, F_Z))
+    add(f"hand_{nm}", hand, C_BODY, group=G['ro'], kind="print", mat="PLA", export="hand" if s > 0 else None)
+    for i, (py, pz, x_a) in enumerate(((yb, F_Z, XR - HX_I + 3.3 + 0.2), (yb, Z_RO - 8.0, XR - HX_I + 0.1))):   # spacer tubes on the bolts
+        add(f"hand_spacer_{i}_{nm}", cylX(2.5, s * x_a, s * (XR + HX_I - 4.05), py, pz).cut(cylX(1.15, -99, 99, py, pz)), C_BODY, group=G['ro'], kind="print", mat="PLA")
+        add(f"bolt_m2x30_hand_{i}_{nm}", cylX(1.0, s * (XR - HX_O - 0.5), s * (XR + HX_O + 1.6), py, pz).union(cylX(1.9, s * (XR - HX_O - 0.5), s * (XR - HX_O - 2.0), py, pz)).union(cylX(2.2, s * (XR + HX_O), s * (XR + HX_O + 1.6), py, pz)), C_METAL, group=G['ro'], mass=0.8, check=False)
+    gsv = box(s * xg0, s * (xg0 + es['H']), ya - es['W'] / 2, ya + es['W'] / 2, F_Z - es['out_off'], F_Z + es['L'] - es['out_off'])
+    gsv = gsv.union(box(s * xgfl, s * (xgfl + es['fl_t']), ya - es['W'] / 2, ya + es['W'] / 2, F_Z - es['out_off'] - 3.75, F_Z + es['L'] - es['out_off'] + 3.75))
+    gsv = gsv.union(cylX(2.4, s * xg0, s * (xg0 - es['spl']), ya, F_Z))
+    for hz in (zfc_g - ES_HOLE, zfc_g + ES_HOLE): gsv = gsv.cut(cylX(0.9, s * (xgfl - 1), s * (xgfl + 3), ya, hz))
+    add(f"servo_grip_{nm}", gsv, C_SERVO2, group=G['ro'], mass=4.3)
+    GHORN = cylX(3.4, s * (xg0 + 0.05), s * (xg0 - es['spl'] - 0.5), ya, F_Z).union(box(s * (xg0 - es['spl'] - 0.5), s * (xg0 - es['spl'] - 1.9), ya - 2.0, ya + 2.0, F_Z, F_Z - 9.0))
+    for gk, py, sy in (("ga", ya, +1), ("gb", yb, -1)):
+        xa_, xb_ = XR - FP[0], XR - FP[1]                                           # finger plane |X|
+        fg = cylX(4.5, s * xa_, s * xb_, py, F_Z)                                   # hub
+        fg = fg.union(box(s * xa_, s * xb_, py - 2.6, py + 2.6, F_Z, F_Z - 13.0))   # web
+        fg = fg.union(box(s * xa_, s * (XR + 10.0), py + sy * 2.6, py - sy * 3.6, F_Z - 13.0, F_Z - 20.5))   # wide jaw under the servo
+        for k in (-1, 0, 1):                                                        # sector gear facing the other finger
+            ang = (180 if sy > 0 else 0) + k * 30 + (0 if sy > 0 else 15)
+            tooth = box(s * xa_, s * xb_, py + 5.2, py + 7.0, F_Z - 0.7, F_Z + 0.7).rotate((0, py, F_Z), (1, py, F_Z), ang)
+            fg = fg.union(tooth)
+        fg = fg.union(cylX(5.6, s * xa_, s * xb_, py, F_Z).intersect(box(-99, 99, py - sy * 7, py - sy * 0.5, F_Z - 4.5, F_Z + 4.5)))
+        if sy > 0:   # finger A: horn pocket on the servo side, counter-bearing hole on the cover side
+            fg = fg.cut(cylX(2.15, s * (xa_ - 1), s * (xa_ + 1.0), py, F_Z)).cut(GHORN)
+        else:
+            fg = fg.cut(cylX(1.15, s * (xa_ - 1), s * (xb_ + 1), py, F_Z))
+        fg = fg.clean()
+        add(f"finger_{gk[1]}_{nm}", fg, C_BODY, group=G[gk], kind="print", mat="PETG", export=f"finger_{gk[1]}" if s > 0 else None)
+        add(f"finger_pad_{gk[1]}_{nm}", box(s * (xa_ + 1.0), s * (XR + 9.0), py - sy * 3.6, py - sy * 4.6, F_Z - 14.0, F_Z - 20.0), C_CORAL, group=G[gk], kind="print", mat="TPU", check=False)
+    add(f"grip_horn_{nm}", GHORN, C_WHITE, group=G['ga'], mass=0.2, check=False)
     ARM_JOINTS[nm] = G
 
 # ---------------------------------------------------------------- CABLES (bundles, waypoints in free space)
@@ -386,6 +482,8 @@ for s, nm in ((1, "L"), (-1, "R")):
           conductors="anello di servizio spalla", awg=26)
     cable(f"cable_arm_upper_{nm}", [(s * (AX_IN + 3.0), SH['y'] - 9.5, SH['z'] - 14), (s * (AX_IN + 3.0), SH['y'] - 9.5, E_Z + 23)], 1.3, "blu", group=f"ab{nm}", conductors="apertura, gomito + bus avambraccio", awg=26)
     cable(f"cable_arm_fore_{nm}", [(s * (39.6 + DX), SH['y'] - 7.6, E_Z - 20), (s * (39.6 + DX), SH['y'] - 7.6, W_Z + 17)], 1.1, "blu", group=f"el{nm}", conductors="polso, rotazione, pinza", awg=28)
+    cable(f"cable_hand_{nm}", [(s * (XR + 4.0), SH['y'] + FY, F_Z + 16.2), (s * (XR + 8.0), SH['y'] - 2.0, Z_RO - 4.3), (s * (XR + 8.0), SH['y'] - HY_O - 0.8, Z_RO - 4.3)], 0.6, "blu", group=f"ro{nm}", conductors="servo pinza", awg=30)
+    cable(f"cable_hand_loop_{nm}", [(s * (XR + 8.0), SH['y'] - 5.6, Z_RO + 6.0), (s * (XR + 8.0), SH['y'] - 8.0, Z_RO + 6.0), (s * (XR + 8.0), SH['y'] - 14.0, Z_RO + 3.0), (s * (XR + 8.0), SH['y'] - 14.0, Z_RO + 0.7)], 0.6, "blu", group=f"wr{nm}", conductors="anello servo pinza (rotazione ±90°)", awg=30)
     cable(f"cable_arm_wrist_{nm}", [(s * (42.5 + DX), SH['y'] - 4.7, W_Z - 16), (s * (42.5 + DX), SH['y'] - 4.7, Z_RO + 3)], 0.4, "blu", group=f"wr{nm}", conductors="rotazione", awg=30)
 cable("cable_neck_base", [(-12, -23, 105), (-6, -14, 103), (-1, 6.5, 73.5 + DZ)], 1.6, "wht", conductors="5V 6V GND GND TX RX PWM-tilt", awg=28)
 cable("cable_neck_tube", [(0, 0, Z_PAN_OUT + 7.5), (0, 0, TUBE_TOP - 0.5)], 1.7, "wht", group="pan", conductors="7 fili Ø0.9 mm nel tubo Ø8", awg=28)
@@ -394,21 +492,24 @@ cable("cable_display", [(-6, 8, ZV + 23.8), (-14, 20, ZV + 18), (-14, yd0 - 1.5,
 print(f"model built: {len(PARTS)} solids, {time.time() - t0:.1f}s", flush=True)
 
 # ---------------------------------------------------------------- split closed shells into assemblable pieces
-def split_part(name, val, tags):
-    """split a part by the plane Y = val into (Y < val, Y > val) pieces named <base>_<tag>[_side]."""
+def split_part(name, val, tags, axis="y"):
+    """split a part by the plane Y = val (or X = val) into (< val, > val) pieces named <base>_<tag>[_side]."""
     idx = next(i for i, p in enumerate(PARTS) if p['name'] == name)
     p = PARTS.pop(idx)
     base, side = (name[:-2], name[-1]) if name[-2:] in ("_L", "_R") else (name, "")
-    for tag, half in zip(tags, (box(-999, 999, -999, val, -999, 999), box(-999, 999, val, 999, -999, 999))):
+    halves = (box(-999, 999, -999, val, -999, 999), box(-999, 999, val, 999, -999, 999)) if axis == "y" else (box(-999, val, -999, 999, -999, 999), box(val, 999, -999, 999, -999, 999))
+    for tag, half in zip(tags, halves):
         vs = [v for v in cq.Workplane().add(p['shape']).intersect(half).vals() if isinstance(v, cq.Shape)]
         q = dict(p); q['shape'] = vs[0] if len(vs) == 1 else cq.Compound.makeCompound(vs)
         q['name'] = f"{base}_{tag}" + (f"_{side}" if side else "")
         PARTS.insert(idx, q); idx += 1
 split_part("belly", -24.0, ("back", "main"))                 # removable back cover carries PCA9685 + ESP32
 split_part("head_shell", -24.0, ("back", "main"))            # removable back cover of the head
+for nm, s in (("L", 1), ("R", -1)):                          # hand: body + removable inner cheek (cover)
+    split_part(f"hand_{nm}", s * (XR - HX_I + 1.05), ("cover", "body") if s > 0 else ("body", "cover"), axis="x")
 for nm in ("L", "R"):
     for base in ("upper_arm", "forearm", "wrist_block", "hand"):
-        split_part(f"{base}_{nm}", SH['y'], ("hb", "hf"))     # clamshell halves, servo axes lie in the split plane
+        split_part(f"{base}_{nm}", SH['y'], ("hb", "hf")) if base != "hand" else None     # clamshell halves, servo axes lie in the split plane
 CHIRAL = ("shoulder_bracket", "shoulder_hood", "upper_arm", "forearm", "wrist_block", "hand")
 def stl_key(p):
     n = p['name']; t = n.split('_')
@@ -437,8 +538,8 @@ for nm, s in (("L", 1), ("R", -1)):
     JOINTS[J['el']] = (J['ab'], (0, SH['y'], E_Z), (1, 0, 0))
     JOINTS[J['wr']] = (J['el'], (0, SH['y'], W_Z), (1, 0, 0))
     JOINTS[J['ro']] = (J['wr'], (s * XR, SH['y'], Z_RO), (0, 0, 1))
-    JOINTS[J['ga']] = (J['ro'], (0, SH['y'] + 7.5, F_Z), (1, 0, 0))
-    JOINTS[J['gb']] = (J['ro'], (0, SH['y'] - 7.5, F_Z), (1, 0, 0))
+    JOINTS[J['ga']] = (J['ro'], (0, SH['y'] + FY, F_Z), (1, 0, 0))
+    JOINTS[J['gb']] = (J['ro'], (0, SH['y'] - FY, F_Z), (1, 0, 0))
 def jloc(j, ang):
     par, p, ax = JOINTS[j]
     return Loc(V(*p)) * Loc(V(0, 0, 0), V(*ax), ang) * Loc(V(-p[0], -p[1], -p[2]))
@@ -497,8 +598,8 @@ def search(gz, gabs_list, y_from, y_to):
             r = solve(gy, gz, ga)
             if r: return gy, ga, r
     return None
-PAD_IN = 7.5 - 2.6 - 1.2
-GRIP_CUBE = math.degrees(math.asin((CUBE / 2 - PAD_IN + 0.3) / 10.0))
+PAD_IN = FY - 4.6
+GRIP_CUBE = math.degrees(math.asin((CUBE / 2 - PAD_IN + 0.3) / 17.0))
 pick = search(CUBE / 2 + 3.5, [0, 5, 10, 15, 20, 25, 30, 35, 40], 50, 170)
 show = search(ZV + 2, [180, 170, 160, 150], 55, 160)
 rest = None

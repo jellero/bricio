@@ -84,7 +84,7 @@ ZV = 142.0 + DZ                               # display centre height
 # arms
 SH = dict(y=14.1, z=62.0 + DZ)                # shoulder pitch axis (X)
 DX = 3.3                                      # arm moved out to make room for the abduction joint
-X_AB = 54.1                                   # abduction axis |X| (axis along Y through the shoulder point)
+X_AB = 55.6                                   # abduction axis |X| (axis along Y through the shoulder point)
 R_AB = 16.0                                   # upper-arm head radius around the abduction axis
 L1, L2, LG = 46.0, 38.0, 62.8                 # shoulder->elbow, elbow->wrist, wrist->grip centre
 AX_IN, AX_OUT = 37.6 + DX, 64.0 + DX          # upper-arm faces (|X|)

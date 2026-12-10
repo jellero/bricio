@@ -11,3 +11,5 @@ bricio4_cad.py
 v3_*.py
 v4_*
 __pycache__/
+*.bak
+v5_arms_new.txt
