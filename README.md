@@ -28,6 +28,12 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 | `out5/bricio.glb` | il robot completo, apribile in qualsiasi visualizzatore 3D |
 | `out5/report.json` | tutti i risultati: collisioni, stabilità, coppie, alimentazione, distinta, passi di montaggio |
 | `out5/index.html` | visualizzatore interattivo: giunti, pose, montaggio passo per passo, pezzi isolati |
+| `web/index.html` | **la pagina completa in un solo file**: modello 3D e dati incorporati, si apre con un doppio clic |
+| `mkweb.py` | rigenera `web/index.html` da `out5/` |
+
+## Vedere la pagina
+
+Scarica [`web/index.html`](web/index.html) e aprilo con un doppio clic: contiene tutto (modello 3D, verifiche, distinta, montaggio passo per passo). Serve solo la connessione a internet per la libreria three.js. Il file pesa circa 19 MB.
 
 ## Come rigenerarlo
 
@@ -37,6 +43,7 @@ cat v5_head.py v5_body.py v5_tail.py > bricio5_cad.py
 python bricio5_cad.py              # modello + tutte le verifiche (circa 30 minuti)
 GLB_ONLY=1 python bricio5_cad.py   # solo modello e STL, riusa report.json
 python glb2json.py out5
+python mkweb.py                    # pagina completa in web/index.html
 ```
 
 Per il visualizzatore serve un server locale (il browser non carica i file da `file://`):
