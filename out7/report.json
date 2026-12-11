@@ -2079,7 +2079,7 @@
    "g": "base",
    "m": 13.22,
    "c": [
-    0.0,
+    -0.0,
     -32.88,
     97.28
    ]
@@ -2089,7 +2089,7 @@
    "g": "base",
    "m": 29.46,
    "c": [
-    -0.0,
+    0.0,
     13.6,
     102.85
    ]
@@ -2197,10 +2197,10 @@
   {
    "n": "torso_plate",
    "g": "base",
-   "m": 13.44,
+   "m": 13.36,
    "c": [
-    0.0,
-    -0.67,
+    0.01,
+    -0.58,
     68.16
    ]
   },
@@ -2267,21 +2267,21 @@
   {
    "n": "shoulder_plate_L",
    "g": "base",
-   "m": 4.11,
+   "m": 3.89,
    "c": [
-    9.57,
+    9.52,
     -7.25,
-    89.66
+    90.25
    ]
   },
   {
    "n": "shoulder_plate_R",
    "g": "base",
-   "m": 4.11,
+   "m": 3.89,
    "c": [
-    -9.57,
+    -9.52,
     -7.25,
-    89.66
+    90.25
    ]
   },
   {
@@ -2487,10 +2487,10 @@
   {
    "n": "visor_acrylic",
    "g": "tilt",
-   "m": 8.51,
+   "m": 4.36,
    "c": [
-    0.0,
-    37.0,
+    -0.0,
+    36.6,
     179.5
    ]
   },
@@ -2557,11 +2557,11 @@
   {
    "n": "shoulder_bracket_L",
    "g": "shL",
-   "m": 19.79,
+   "m": 20.14,
    "c": [
-    56.53,
-    14.43,
-    117.39
+    55.38,
+    14.4,
+    115.09
    ]
   },
   {
@@ -2897,11 +2897,11 @@
   {
    "n": "shoulder_bracket_R",
    "g": "shR",
-   "m": 19.79,
+   "m": 20.14,
    "c": [
-    -56.53,
-    14.43,
-    117.39
+    -55.46,
+    14.4,
+    115.09
    ]
   },
   {
@@ -3456,11 +3456,11 @@
   }
  ],
  "mass": {
-  "total": 1559.8,
+  "total": 1555.9,
   "breakdown": [
    [
     "arms",
-    686.2
+    686.9
    ],
    [
     "cell",
@@ -3531,12 +3531,8 @@
     9.7
    ],
    [
-    "visor",
-    8.5
-   ],
-   [
     "shoulder",
-    8.2
+    7.8
    ],
    [
     "xiao",
@@ -3553,6 +3549,10 @@
    [
     "bus",
     5.0
+   ],
+   [
+    "visor",
+    4.4
    ],
    [
     "ear",
@@ -3639,29 +3639,29 @@
     "cog": [
      0.2,
      13.0,
-     96.0
+     95.8
     ],
     "forward": 26.1,
     "backward": 37.3,
-    "side": 32.1
+    "side": 32.2
    },
    "presa": {
     "cog": [
      0.2,
      22.6,
-     80.5
+     80.4
     ],
-    "forward": 24.9,
-    "backward": 45.7,
-    "side": 36.8
+    "forward": 25.0,
+    "backward": 45.8,
+    "side": 36.9
    },
    "presa_2x50g": {
     "cog": [
      0.2,
      28.5,
-     76.4
+     76.3
     ],
-    "forward": 22.4,
+    "forward": 22.5,
     "backward": 49.2,
     "side": 38.3
    },
@@ -3669,41 +3669,41 @@
     "cog": [
      0.2,
      22.5,
-     83.0
+     82.8
     ],
-    "forward": 24.3,
-    "backward": 44.8,
-    "side": 36.0
+    "forward": 24.4,
+    "backward": 44.9,
+    "side": 36.1
    },
    "mostra_2x50g": {
     "cog": [
      0.2,
      28.7,
-     89.0
+     88.7
     ],
     "forward": 19.4,
-    "backward": 44.9,
-    "side": 34.1
+    "backward": 45.0,
+    "side": 34.2
    },
    "braccia_su": {
     "cog": [
      0.2,
-     19.4,
-     96.7
+     19.5,
+     96.5
     ],
-    "forward": 22.7,
-    "backward": 39.4,
-    "side": 31.9
+    "forward": 22.8,
+    "backward": 39.5,
+    "side": 32.0
    },
    "braccia_aperte": {
     "cog": [
      0.2,
-     2.7,
-     81.6
+     2.6,
+     81.3
     ],
-    "forward": 35.1,
-    "backward": 37.5,
-    "side": 36.4
+    "forward": 35.2,
+    "backward": 37.6,
+    "side": 36.5
    }
   }
  },
@@ -3713,14 +3713,14 @@
   "L2": 56.0,
   "LG": 97.2,
   "reach": 209.2,
-  "arm_mass_g": 289.5,
+  "arm_mass_g": 289.9,
   "torques": {
    "sh": {
-    "empty": 1.844,
-    "g50": 2.89,
+    "empty": 1.848,
+    "g50": 2.894,
     "servo": 16.5,
     "spring": 1.36,
-    "margin50": 10.8,
+    "margin50": 10.7,
     "max_obj_2x": 371.0,
     "max_obj_cont": 287.0
    },
@@ -3812,7 +3812,7 @@
   "track_links": 69,
   "wheelbase": 120.0,
   "track_gauge": 85.0,
-  "pivot_turn_torque_per_motor_kgcm": 0.494,
+  "pivot_turn_torque_per_motor_kgcm": 0.492,
   "n20_rated_torque_kgcm": 0.6,
   "motor": "N20 1:150 HP 6 V con encoder (stallo \u22482.4 kg\u00b7cm)",
   "track_width": 36.0,
@@ -4224,26 +4224,6 @@
    "spring_pin"
   ],
   [
-   "Lamiera di alluminio 5052 spessore 2 mm",
-   1,
-   "2 staffe spalla, tagliate al CNC e piegate a U",
-   4.0,
-   "2 sagome \u2248 70 \u00d7 120 mm",
-   "",
-   "standard",
-   "shoulder_bracket"
-  ],
-  [
-   "Acrilico fum\u00e9 2 mm",
-   1,
-   "visiera, tagliata al CNC",
-   2.0,
-   "72 \u00d7 52 mm, raggio 14",
-   "biadesivo trasparente sul piano della faccia",
-   "standard",
-   "visor"
-  ],
-  [
    "Vite M3 \u00d7 14 + inserto a caldo M3",
    1,
    "perno tilt (6 mm nel blocco a T)",
@@ -4434,7 +4414,7 @@
    ""
   ]
  ],
- "cost_eur": 390.0,
+ "cost_eur": 384.0,
  "print_parts": [
   {
    "stl": "antenna",
@@ -4711,24 +4691,24 @@
   {
    "stl": "shoulder_bracket_dx",
    "qty": 1,
-   "mat": "Al",
-   "g": 19.8,
+   "mat": "PETG",
+   "g": 20.1,
    "part": "shoulder_bracket_R",
-   "note": "alluminio 5052 2 mm: taglio CNC della sagoma piana (shoulder_bracket_piano.dxf), poi piega a U"
+   "note": "PETG, piastra sul piatto, 5 perimetri, 40% gyroid"
   },
   {
    "stl": "shoulder_bracket_sx",
    "qty": 1,
-   "mat": "Al",
-   "g": 19.8,
+   "mat": "PETG",
+   "g": 20.1,
    "part": "shoulder_bracket_L",
-   "note": "alluminio 5052 2 mm: taglio CNC della sagoma piana (shoulder_bracket_piano.dxf), poi piega a U"
+   "note": "PETG, piastra sul piatto, 5 perimetri, 40% gyroid"
   },
   {
    "stl": "shoulder_plate",
    "qty": 2,
    "mat": "PETG",
-   "g": 4.1,
+   "g": 3.9,
    "part": "shoulder_plate_L",
    "note": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid"
   },
@@ -4807,8 +4787,8 @@
   {
    "stl": "visor_acrylic",
    "qty": 1,
-   "mat": "acrylic",
-   "g": 8.5,
+   "mat": "PETG",
+   "g": 4.4,
    "part": "visor_acrylic",
    "note": ""
   },
@@ -5035,8 +5015,8 @@
     "servo_abd",
     "cable_arm_loop"
    ],
-   "text": "Staffa: taglia la sagoma piana dalla lamiera di alluminio da 2 mm (file DXF), sbava, piega le due guance a 90\u00b0 in morsa. Avvita il servo di apertura tra le guance (4 viti M2 per guancia, il connettore esce dalla finestra dietro), poi la piastra della staffa sulla squadretta del servo spalla con 4 viti M2.5. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.",
-   "hw": "per lato: 8 viti M2\u00d76, 4 viti M2.5\u00d76"
+   "text": "Staffa stampata in PETG. Avvita il servo di apertura tra le guance (4 viti M2 per guancia, il connettore esce dalla finestra dietro), poi la piastra della staffa sulla squadretta del servo spalla con 4 viti M2.5. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.",
+   "hw": "per lato: 4 viti M2\u00d76, 4 viti M2\u00d710, 4 viti M2.5\u00d712"
   },
   {
    "title": "Cablaggio e prima accensione",
@@ -6430,7 +6410,7 @@
   ],
   "visor_acrylic": [
    "print",
-   "acrylic"
+   "PETG"
   ],
   "eye_L": [
    "buy",
@@ -6486,7 +6466,7 @@
   ],
   "shoulder_bracket_L": [
    "print",
-   "Al"
+   "PETG"
   ],
   "servo_abd_sts3215_L": [
    "buy",
@@ -6622,7 +6602,7 @@
   ],
   "shoulder_bracket_R": [
    "print",
-   "Al"
+   "PETG"
   ],
   "servo_abd_sts3215_R": [
    "buy",

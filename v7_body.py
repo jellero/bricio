@@ -186,6 +186,7 @@ SP_X, SP_T = 7.0, 4.6                            # printed side walls of the sho
 GR_X = SP_X + 1.2                                # depth of the deck guide grooves in the walls
 def tri_prism(pts, plane, a0, a1):               # triangle (u, v) extruded along the plane normal from a0 to a1
     if plane == "XY": return cq.Workplane("XY", origin=(0, 0, a0)).polyline(pts).close().extrude(a1 - a0)
+    if plane == "XZ": return cq.Workplane("XZ", origin=(0, a1, 0)).polyline(pts).close().extrude(a1 - a0)   # XZ normal is -Y
     return cq.Workplane("YZ", origin=(a0, 0, 0)).polyline(pts).close().extrude(a1 - a0)
 def iso_pockets(u0, u1, v0, v1, a, rib, keep, plane, d0, d1):
     """triangular isogrid pockets inside the (u, v) rectangle, skipping any closer than r to a keep-out point (u, v, r)"""
@@ -246,7 +247,7 @@ def torso_plate():
     zp0, zp1 = TB_Z
     f = rbox(-36.5, 36.5, -27.5, 27.5, zp0, zp1, 8.0)
     keep = [(sx * 9.3, py, 3.5) for sx in (-1, 1) for py in WALL_SCR] + [(sx * SPR_X, SH['y'], 3.0) for sx in (-1, 1)] + [(bx, by, 3.5) for bx, by in BOSS]
-    pk = iso_pockets(-17.0, 17.0, -22.0, 22.0, 13.0, 2.4, keep, "XY", zp0 - 0.1, zp1 - 1.6)              # rib grid underneath, 1.6 mm top skin
+    pk = iso_pockets(-17.0, 17.0, -22.0, 22.0, 11.0, 2.4, keep, "XY", zp0 - 0.1, zp1 + 0.1)              # triangular through-holes (isogrid)
     if pk is not None: f = f.cut(pk)
     f = f.cut(rbox(-6.5, 6.5, -19.0, 19.0, zp0 - 1, zp1 + 1, 3.0)).cut(rbox(-15.0, 15.0, 17.5, 21.5, zp0 - 1, zp1 + 1, 2.0))   # cable openings into the core
     for sx in (-1, 1):
@@ -290,8 +291,8 @@ def shoulder_plate(s):
     z0 = TB_Z[1] + 0.05
     p = box(s * xi, s * xo, -20.8, 8.0, z0, 112.6)
     keep = [(py, z0 + 4, 1.5) for py in WALL_SCR] + [(SH['y'] - l, SH['z'] - st['hw'], 1.5) for l in st['holes_b']]
-    xa, xb = (xi - 0.1, xi + 2.4) if s > 0 else (-(xi + 2.4), -(xi - 0.1))
-    pk = iso_pockets(-20.0, 7.2, z0 + 0.8, 88.0, 8.5, 1.8, keep, "YZ", xa, xb)               # rib grid on the inner face, 2.2 mm outer skin
+    xa, xb = (xi - 0.1, xo + 0.1) if s > 0 else (-(xo + 0.1), -(xi - 0.1))
+    pk = iso_pockets(-20.0, 7.2, z0 + 0.8, 88.0, 8.5, 1.8, keep, "YZ", xa, xb)               # triangular through-holes
     if pk is not None: p = p.cut(pk)
     p = p.cut(box(s * xi - s * 0.1, s * GR_X, -16.2, 3.0, 89.0, 113))                                  # deck guide groove, open at the top
     p = p.cut(cylX(10.8, s * 5, s * 14, SH['y'], SH['z']))                                               # idler horn + spring pin
@@ -350,7 +351,7 @@ add("neck_tblock", box(-7, 7, -7.5, 7.5, Z_TILT - 5, Z_TILT + 5).cut(cylZ(5.05, 
 # ---------------------------------------------------------------- HEAD (tilt): 2.4" display behind a smoked acrylic visor, camera above it
 YF = HE['yc'] + HE['d'] / 2
 HF_FOOT_Y = 18.0                                                          # head frame feet / shell screws
-VIS = dict(w=72.0, h=52.0, r=14.0, z=ZV - 0.5, t=2.0)                     # visor (CNC-cut smoked acrylic, taped on the flat face)
+VIS = dict(w=72.0, h=52.0, r=14.0, z=ZV - 0.5, t=1.2)                     # visor: printed in clear PETG tinted grey, 100% infill, taped on the flat face
 WIN = dict(w=62.0, h=44.0)                                                 # window in the shell behind the visor
 Z_CAM = ZV + 29.5
 def head_shell():
@@ -407,7 +408,7 @@ add("xiao_esp32s3_sense", box(-10.5, 10.5, 5.0, 22.8, ZV + 20.0, ZV + 35.0), C_B
 add("camera_ov3660", box(-4.25, 4.25, YF - 7.5, YF - 3.0, Z_CAM - 4.2, Z_CAM + 4.2).union(cylY(3.4, YF - 3.0, YF - 0.6, 0, Z_CAM)), C_BLK, group="tilt", mass=0.6)
 add("antenna_ufl", box(-8, 8, -20, -19, ZV + 10, ZV + 16), (0.6, 0.5, 0.2), group="tilt", mass=0.5, check=False)
 vis = cq.Workplane("XZ").sketch().rect(VIS['w'], VIS['h']).vertices().fillet(VIS['r']).finalize().extrude(-VIS['t']).translate((0, YF, VIS['z']))
-add("visor_acrylic", vis, C_VISOR, group="tilt", kind="print", mat="acrylic", export="visor", alpha=0.55)
+add("visor_acrylic", vis, C_VISOR, group="tilt", kind="print", mat="PETG", export="visor", alpha=0.55)
 def rrect_y(w, h, r, x, z, y0, t):
     return cq.Workplane("XZ").sketch().rect(w, h).vertices().fillet(r).finalize().extrude(-t).translate((x, y0, z))
 for s in (1, -1):                                                         # the face is drawn on the display (eyes follow what the camera tracks)
@@ -484,21 +485,36 @@ for s, nm in ((1, "L"), (-1, "R")):
     add(f"horn_shoulder_{nm}", hf_, C_METAL, group=G['sh'], mass=3.0, check=False)
     add(f"horn_shoulder_idler_{nm}", hb_, C_METAL, group=G['sh'], mass=2.0, check=False)
     add(f"spring_pin_{nm}", cylX(1.25, s * (X_SC - HORN_F - 1.4), s * (X_SC - HORN_F + 0.5), SH['y'], SH['z'] + SPR_A).union(cylX(1.8, s * (X_SC - HORN_F - 1.4), s * (X_SC - HORN_F - 0.6), SH['y'], SH['z'] + SPR_A)), C_METAL, group=G['sh'], mass=0.5)
-    # shoulder bracket (sh): 2 mm aluminium sheet, CNC cut and bent in U: plate on the shoulder horn, two cheeks on the abduction servo faces
-    xp0, xp1 = BE['w'] / 2 + 0.6, BE['w'] / 2 + 2.6
-    yc0, yc1 = ST_T + 0.05, ST_T + 2.05
+    # shoulder bracket (sh): printed PETG U: thick plate on the shoulder horn (8.4 mm), two cheeks on the abduction servo faces,
+    # 2 mm next to the servo, thickened outwards to 4.5 mm wherever the upper arm never sweeps (ab 0..85 deg); triangular through-holes
+    xp0, xp1 = BE['w'] / 2 + 0.6, X_AB - ST_W - 1.1
+    yc0, yc1, yc2 = ST_T + 0.05, ST_T + 2.05, ST_T + 4.55
+    xe = X_AB + ST_W + 1.0
     br = box(s * xp0, s * xp1, SH['y'] - yc1, SH['y'] + yc1, SH['z'] - 13.0, SH['z'] + 37.0)
     for sy in (-1, 1):
-        ch = box(s * xp0, s * (X_AB + ST_W + 1.0), SH['y'] + sy * yc0, SH['y'] + sy * yc1, SH['z'] + 4.0, SH['z'] + 37.0)
-        br = br.union(ch)
+        ch = box(s * xp0, s * xe, SH['y'] + sy * yc0, SH['y'] + sy * yc1, SH['z'] + 4.0, SH['z'] + 37.0)
+        thick = box(s * xp0, s * xe, SH['y'] + sy * (yc1 - 0.1), SH['y'] + sy * yc2, SH['z'] + 4.0, SH['z'] + 37.0)
+        thick = thick.cut(cylY(13.4, SH['y'] - 40, SH['y'] + 40, xc, SH['z'])).cut(box(xc - s * 1.0, xc + s * 30.0, SH['y'] - 40, SH['y'] + 40, SH['z'] - 20, SH['z'] + 13.8))
+        br = br.union(ch).union(thick)
     br = br.cut(cylY(10.6, SH['y'] - yc1 - 1, SH['y'] + yc1 + 1, xc, SH['z']))                       # abduction horns turn here
-    br = br.cut(box(xc - 9.8, xc + 9.8, SH['y'] - yc1 - 1, SH['y'] - yc0 + 0.5, SH['z'] + st['conn'][0] - 0.8, SH['z'] + st['conn'][1] + 0.8))   # rear connectors
+    br = br.cut(box(xc - 9.8, xc + 9.8, SH['y'] - yc2 - 1, SH['y'] - yc0 + 0.5, SH['z'] + st['conn'][0] - 0.8, SH['z'] + st['conn'][1] + 0.8))   # rear connectors
     for hh in horn_holes((0, SH['y'], SH['z']), 'x', s * (xp0 - 1), s * (xp1 + 1)): br = br.cut(hh)
     for sy, ls in ((1, st['holes_f']), (-1, st['holes_b'])):
         for l in ls:
-            for dx in (-st['hw'], st['hw']): br = br.cut(cylY(1.1, SH['y'] + sy * (yc0 - 1), SH['y'] + sy * (yc1 + 1), xc + dx, SH['z'] + l))
+            for dx in (-st['hw'], st['hw']): br = br.cut(cylY(1.1, SH['y'] + sy * (yc0 - 1), SH['y'] + sy * (yc2 + 1), xc + dx, SH['z'] + l))
+    # triangular through-holes: plate (along X) above the horn, cheeks (along Y) above the servo
+    kp = [(SH['y'] + 7.0 * math.cos(math.radians(45 + 90 * a)), SH['z'] + 7.0 * math.sin(math.radians(45 + 90 * a)), 2.0) for a in range(4)]
+    xa, xb = sorted((s * (xp0 - 0.1), s * (xp1 + 0.1)))
+    pk = iso_pockets(SH['y'] - 15.6, SH['y'] + 15.6, SH['z'] + 11.5, SH['z'] + 35.5, 10.0, 2.4, kp, "YZ", xa, xb)
+    if pk is not None: br = br.cut(pk)
+    for sy, ls in ((1, st['holes_f']), (-1, st['holes_b'])):
+        kc = [(xc + dx, SH['z'] + l, 2.2) for l in ls for dx in (-st['hw'], st['hw'])] + [(xc, SH['z'], 13.0)]
+        u0, u1 = sorted((s * (xp1 + 0.8), s * (xe - 1.0)))
+        ya, yb = sorted((SH['y'] + sy * (yc0 - 0.1), SH['y'] + sy * (yc2 + 0.1)))
+        pk = iso_pockets(u0, u1, SH['z'] + (14.5 if sy > 0 else 17.5), SH['z'] + 35.5, 9.0, 2.2, kc, "XZ", ya, yb)
+        if pk is not None: br = br.cut(pk)
     br = fil(br, 1.0, "|X")
-    add(f"shoulder_bracket_{nm}", br, C_METAL, group=G['sh'], kind="print", mat="Al", export="shoulder_bracket" if s > 0 else None)
+    add(f"shoulder_bracket_{nm}", br, C_FRAME, group=G['sh'], kind="print", mat="PETG", export="shoulder_bracket" if s > 0 else None)
     b_, hf_, hb_ = st_parts((xc, SH['y'], SH['z']), (0, 1, 0), (0, 0, 1))      # abduction: axis along Y, body up inside the bracket
     add(f"servo_abd_sts3215_{nm}", b_, C_SERVO2, group=G['sh'], mass=55.0)
     add(f"horn_abd_{nm}", hf_, C_METAL, group=G['ab'], mass=3.0, check=False)

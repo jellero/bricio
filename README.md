@@ -13,8 +13,8 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 | Braccia | 2 × 6 assi: spalla, apertura, gomito e polso su **STS3215** (16,5 kg·cm a 6 V), rotazione del polso su SCS0009, pinza su STS3032. Portata 209 mm. Molla di compensazione sulla spalla, staffa spalla in alluminio 2 mm (CNC) |
 | Pinza | 3 dita (pollice contro due) a punta tonda con gommini, circa 18 N per dito, apertura 46 mm |
 | Senso del corpo | tutti i servo sono seriali con ritorno di posizione, carico e temperatura; bus ST (STS3215 + STS3032) e bus SC (SCS0009) |
-| Scheletro e gusci | scheletro stampato in PETG con nervature triangolari: nel busto piastra base da 4 mm, pareti delle spalle da 4,6 mm, ponte del collo con i due cuscinetti; nella testa telaio per servo, display, XIAO e camera. I gusci di pancia e testa non sono strutturali e si tolgono con 2 viti |
-| Testa | display 2,4" ILI9341 dietro una visiera in acrilico fumé (CNC), XIAO ESP32S3 Sense (camera + microfono) |
+| Scheletro e gusci | scheletro stampato in PETG alleggerito con fori triangolari: nel busto piastra base da 4 mm, pareti delle spalle da 4,6 mm, staffe delle spalle con piastra da 8,4 mm, ponte del collo con i due cuscinetti; nella testa telaio per servo, display, XIAO e camera. I gusci di pancia e testa non sono strutturali e si tolgono con 2 viti |
+| Testa | display 2,4" ILI9341 dietro una visiera stampata in PETG trasparente fumé, XIAO ESP32S3 Sense (camera + microfono) |
 | Sensori | flusso ottico PAA5100JE, encoder dei motori, 2 ToF (frontale e anti-caduta), IMU MPU6050, altoparlante con ampli I2S |
 | Energia | 2S2P 18650 (43 Wh), circa 6 ore di uso normale; servo su 2 regolatori Pololu da 6 V 5,5 A, uno per lato |
 | Costo | circa 408 € di componenti; 51 file da stampare o fresare (217 pezzi) |
@@ -27,7 +27,7 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 | `bricio7_cad.py` | script completo, generato unendo i tre file sopra |
 | `glb2json.py` | converte `bricio.glb` in `bricio.gltf.json` per il visualizzatore |
 | `DISTINTA.md` | componenti da comprare (misure, interassi, prezzi), pezzi da stampare, passi di montaggio |
-| `out7/*.stl`, `out7/*.dxf` | i pezzi da stampare, uno per file (`_sx` / `_dx` = sinistro / destro); `shoulder_bracket_piano.dxf` è la sagoma piana della staffa spalla per il CNC |
+| `out7/*.stl` | i pezzi da stampare, uno per file (`_sx` / `_dx` = sinistro / destro) |
 | `out7/bricio.glb` | il robot completo, apribile in qualsiasi visualizzatore 3D |
 | `out7/report.json` | tutti i risultati: collisioni, stabilità, coppie, alimentazione, distinta, passi di montaggio |
 | `out7/index.html` | visualizzatore interattivo: giunti, pose, comportamenti animati (saluto, palla, balletto, noia, rabbia, tocchi), montaggio passo per passo, pezzi isolati |
@@ -70,7 +70,7 @@ cd out7 && python -m http.server 8765
 - **STS3215:** sedi costruite sul modello STEP ufficiale del braccio SO-ARM100. Usa la versione 7,4 V alimentata a 6 V (16,5 kg·cm invece di 19,5).
 - **STS3032:** non esiste un disegno ufficiale scaricabile; alette e fori sono modellati come l'MG90S. Misura il servo prima di stampare testa e mano.
 - **Display 2,4":** verifica sul modulo dove cade l'area attiva rispetto ai fori prima di tagliare la visiera.
-- **Staffe delle spalle:** sono gli unici pezzi in alluminio (2 mm). La sagoma piana è in `out7/shoulder_bracket_piano.dxf`, per il lato sinistro: specchiala per il destro. Piega con raggio interno 2 mm.
+- **Niente CNC:** tutti i pezzi si stampano. Scheletro e staffe delle spalle in PETG con fori triangolari passanti; la visiera in PETG trasparente fumé da 1,2 mm, stampata di piatto sul vetro liscio.
 - **Non mischiare STS e SCS sullo stesso bus:** hanno protocolli diversi.
 - **Testa girata di 90° con le braccia a riposo:** non inclinarla oltre −20°.
 

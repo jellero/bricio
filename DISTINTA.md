@@ -24,8 +24,6 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Squadretta folle posteriore per STS3215 | 8 | lato opposto all'uscita di ogni STS3215 | disco Ø20, 4 fori a 7 mm dal centro | si avvita sul perno posteriore del servo | inclusa in alcune confezioni: controlla prima di ordinarla | 12.0 |
 | Molla a trazione Ø5, filo 0.8 mm inox, ≈0.5 N/mm | 2 | compensazione del peso del braccio (dentro la pancia) | corpo ≈16 mm + ganci | precarico ≈15 N; filo Dyneema Ø1 dal gancio al perno | da scegliere su catalogo molle | 1.0 |
 | Vite a spalla M2.5 × 4 (perno della molla) | 2 | squadretta folle del servo spalla, a 7 mm dal centro |  |  | standard | 0.4 |
-| Lamiera di alluminio 5052 spessore 2 mm | 1 | 2 staffe spalla, tagliate al CNC e piegate a U | 2 sagome ≈ 70 × 120 mm |  | standard | 4.0 |
-| Acrilico fumé 2 mm | 1 | visiera, tagliata al CNC | 72 × 52 mm, raggio 14 | biadesivo trasparente sul piano della faccia | standard | 2.0 |
 | Vite M3 × 14 + inserto a caldo M3 | 1 | perno tilt (6 mm nel blocco a T) |  | gira nel 683ZZ | standard | 0.1 |
 | Grano M3 × 4 | 2 | tubo collo: flangia e blocco a T |  |  | standard | 0.1 |
 | Vite M2 × 35 + dado M2 | 4 | mano: perno dito B + chiusura coperchio | dado incassato |  | standard | 0.4 |
@@ -45,11 +43,11 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Inserti a caldo M2/M2.5/M3 + viti (M2 × 6 per gli STS3215, M2.5 × 6 per le squadrette) | 110 |  |  |  | standard | 5.5 |
 | Cavo siliconico + connettori JST/Dupont | 1 | vedi tabella cablaggio |  |  |  | 4.0 |
 | Filamento: PLA crema e corallo, PETG crema e grigio, TPU 95A | 1 | circa 750 g |  |  |  | 14.0 |
-| **Totale** | | | | | | **390.0** |
+| **Totale** | | | | | | **384.0** |
 
 ## Da stampare e da fresare
 
-51 file in `out7/`, 217 pezzi, circa 532 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
+51 file in `out7/`, 217 pezzi, circa 576 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
 
 | File | Q.tà | Materiale | g | Come stamparlo |
 |---|---:|---|---:|---|
@@ -87,9 +85,9 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `neck_housing.stl` | 1 | PETG | 4.0 | PETG, ponte sul piatto e sede dei cuscinetti in alto, 5 perimetri, sede a misura (prova con un cuscinetto) |
 | `neck_tblock.stl` | 1 | PETG | 1.6 | PETG 100% |
 | `pan_deck.stl` | 1 | PETG | 1.7 | PETG 100%, di piatto |
-| `shoulder_bracket_dx.stl` | 1 | Al | 19.8 | alluminio 5052 2 mm: taglio CNC della sagoma piana (shoulder_bracket_piano.dxf), poi piega a U |
-| `shoulder_bracket_sx.stl` | 1 | Al | 19.8 | alluminio 5052 2 mm: taglio CNC della sagoma piana (shoulder_bracket_piano.dxf), poi piega a U |
-| `shoulder_plate.stl` | 2 | PETG | 4.1 | PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid |
+| `shoulder_bracket_dx.stl` | 1 | PETG | 20.1 | PETG, piastra sul piatto, 5 perimetri, 40% gyroid |
+| `shoulder_bracket_sx.stl` | 1 | PETG | 20.1 | PETG, piastra sul piatto, 5 perimetri, 40% gyroid |
+| `shoulder_plate.stl` | 2 | PETG | 3.9 | PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid |
 | `spacer.stl` | 6 | PETG | 0.1 | PETG 100% |
 | `speaker_bracket.stl` | 1 | PETG | 3.2 | PETG, di schiena, supporti sotto la tazza |
 | `sprocket.stl` | 2 | PETG | 9.2 | PETG 50%, di fianco |
@@ -99,7 +97,7 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `upper_arm_hb_sx.stl` | 1 | PETG | 6.0 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `upper_arm_hf_dx.stl` | 1 | PETG | 6.0 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `upper_arm_hf_sx.stl` | 1 | PETG | 6.0 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `visor_acrylic.stl` | 1 | acrylic | 8.5 |  |
+| `visor_acrylic.stl` | 1 | PETG | 4.4 |  |
 | `wrist_block_hb_dx.stl` | 1 | PETG | 5.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `wrist_block_hb_sx.stl` | 1 | PETG | 5.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `wrist_block_hf_dx.stl` | 1 | PETG | 5.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
@@ -181,9 +179,9 @@ Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogn
 
 ### 13. Spalle e montaggio braccia
 
-Staffa: taglia la sagoma piana dalla lamiera di alluminio da 2 mm (file DXF), sbava, piega le due guance a 90° in morsa. Avvita il servo di apertura tra le guance (4 viti M2 per guancia, il connettore esce dalla finestra dietro), poi la piastra della staffa sulla squadretta del servo spalla con 4 viti M2.5. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.
+Staffa stampata in PETG. Avvita il servo di apertura tra le guance (4 viti M2 per guancia, il connettore esce dalla finestra dietro), poi la piastra della staffa sulla squadretta del servo spalla con 4 viti M2.5. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.
 
-*Viteria:* per lato: 8 viti M2×6, 4 viti M2.5×6
+*Viteria:* per lato: 4 viti M2×6, 4 viti M2×10, 4 viti M2.5×12
 
 ### 14. Cablaggio e prima accensione
 

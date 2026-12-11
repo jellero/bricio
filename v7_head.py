@@ -1,5 +1,5 @@
 """Bricio v7 - "braccia forti": Feetech STS3215 (19 kg*cm class, dual horn) on shoulders, abduction, elbows and wrists,
-shoulder gravity springs, aluminium shoulder brackets, 2.4" face behind a smoked acrylic visor.
+shoulder gravity springs, printed shoulder brackets, 2.4" face behind a printed smoked visor.
 
 STS3032 on neck and head, SCS0009 on wrist rolls and grippers. ST bus (STS3215 + STS3032) and SC bus (SCS0009) are separate;
 power is split by side on two 6 V 5.5 A regulators.

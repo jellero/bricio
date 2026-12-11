@@ -1,5 +1,5 @@
 """Bricio v7 - "braccia forti": Feetech STS3215 (19 kg*cm class, dual horn) on shoulders, abduction, elbows and wrists,
-shoulder gravity springs, aluminium shoulder brackets, 2.4" face behind a smoked acrylic visor.
+shoulder gravity springs, printed shoulder brackets, 2.4" face behind a printed smoked visor.
 
 STS3032 on neck and head, SCS0009 on wrist rolls and grippers. ST bus (STS3215 + STS3032) and SC bus (SCS0009) are separate;
 power is split by side on two 6 V 5.5 A regulators.
@@ -322,6 +322,7 @@ SP_X, SP_T = 7.0, 4.6                            # printed side walls of the sho
 GR_X = SP_X + 1.2                                # depth of the deck guide grooves in the walls
 def tri_prism(pts, plane, a0, a1):               # triangle (u, v) extruded along the plane normal from a0 to a1
     if plane == "XY": return cq.Workplane("XY", origin=(0, 0, a0)).polyline(pts).close().extrude(a1 - a0)
+    if plane == "XZ": return cq.Workplane("XZ", origin=(0, a1, 0)).polyline(pts).close().extrude(a1 - a0)   # XZ normal is -Y
     return cq.Workplane("YZ", origin=(a0, 0, 0)).polyline(pts).close().extrude(a1 - a0)
 def iso_pockets(u0, u1, v0, v1, a, rib, keep, plane, d0, d1):
     """triangular isogrid pockets inside the (u, v) rectangle, skipping any closer than r to a keep-out point (u, v, r)"""
@@ -382,7 +383,7 @@ def torso_plate():
     zp0, zp1 = TB_Z
     f = rbox(-36.5, 36.5, -27.5, 27.5, zp0, zp1, 8.0)
     keep = [(sx * 9.3, py, 3.5) for sx in (-1, 1) for py in WALL_SCR] + [(sx * SPR_X, SH['y'], 3.0) for sx in (-1, 1)] + [(bx, by, 3.5) for bx, by in BOSS]
-    pk = iso_pockets(-17.0, 17.0, -22.0, 22.0, 13.0, 2.4, keep, "XY", zp0 - 0.1, zp1 - 1.6)              # rib grid underneath, 1.6 mm top skin
+    pk = iso_pockets(-17.0, 17.0, -22.0, 22.0, 11.0, 2.4, keep, "XY", zp0 - 0.1, zp1 + 0.1)              # triangular through-holes (isogrid)
     if pk is not None: f = f.cut(pk)
     f = f.cut(rbox(-6.5, 6.5, -19.0, 19.0, zp0 - 1, zp1 + 1, 3.0)).cut(rbox(-15.0, 15.0, 17.5, 21.5, zp0 - 1, zp1 + 1, 2.0))   # cable openings into the core
     for sx in (-1, 1):
@@ -426,8 +427,8 @@ def shoulder_plate(s):
     z0 = TB_Z[1] + 0.05
     p = box(s * xi, s * xo, -20.8, 8.0, z0, 112.6)
     keep = [(py, z0 + 4, 1.5) for py in WALL_SCR] + [(SH['y'] - l, SH['z'] - st['hw'], 1.5) for l in st['holes_b']]
-    xa, xb = (xi - 0.1, xi + 2.4) if s > 0 else (-(xi + 2.4), -(xi - 0.1))
-    pk = iso_pockets(-20.0, 7.2, z0 + 0.8, 88.0, 8.5, 1.8, keep, "YZ", xa, xb)               # rib grid on the inner face, 2.2 mm outer skin
+    xa, xb = (xi - 0.1, xo + 0.1) if s > 0 else (-(xo + 0.1), -(xi - 0.1))
+    pk = iso_pockets(-20.0, 7.2, z0 + 0.8, 88.0, 8.5, 1.8, keep, "YZ", xa, xb)               # triangular through-holes
     if pk is not None: p = p.cut(pk)
     p = p.cut(box(s * xi - s * 0.1, s * GR_X, -16.2, 3.0, 89.0, 113))                                  # deck guide groove, open at the top
     p = p.cut(cylX(10.8, s * 5, s * 14, SH['y'], SH['z']))                                               # idler horn + spring pin
@@ -486,7 +487,7 @@ add("neck_tblock", box(-7, 7, -7.5, 7.5, Z_TILT - 5, Z_TILT + 5).cut(cylZ(5.05, 
 # ---------------------------------------------------------------- HEAD (tilt): 2.4" display behind a smoked acrylic visor, camera above it
 YF = HE['yc'] + HE['d'] / 2
 HF_FOOT_Y = 18.0                                                          # head frame feet / shell screws
-VIS = dict(w=72.0, h=52.0, r=14.0, z=ZV - 0.5, t=2.0)                     # visor (CNC-cut smoked acrylic, taped on the flat face)
+VIS = dict(w=72.0, h=52.0, r=14.0, z=ZV - 0.5, t=1.2)                     # visor: printed in clear PETG tinted grey, 100% infill, taped on the flat face
 WIN = dict(w=62.0, h=44.0)                                                 # window in the shell behind the visor
 Z_CAM = ZV + 29.5
 def head_shell():
@@ -543,7 +544,7 @@ add("xiao_esp32s3_sense", box(-10.5, 10.5, 5.0, 22.8, ZV + 20.0, ZV + 35.0), C_B
 add("camera_ov3660", box(-4.25, 4.25, YF - 7.5, YF - 3.0, Z_CAM - 4.2, Z_CAM + 4.2).union(cylY(3.4, YF - 3.0, YF - 0.6, 0, Z_CAM)), C_BLK, group="tilt", mass=0.6)
 add("antenna_ufl", box(-8, 8, -20, -19, ZV + 10, ZV + 16), (0.6, 0.5, 0.2), group="tilt", mass=0.5, check=False)
 vis = cq.Workplane("XZ").sketch().rect(VIS['w'], VIS['h']).vertices().fillet(VIS['r']).finalize().extrude(-VIS['t']).translate((0, YF, VIS['z']))
-add("visor_acrylic", vis, C_VISOR, group="tilt", kind="print", mat="acrylic", export="visor", alpha=0.55)
+add("visor_acrylic", vis, C_VISOR, group="tilt", kind="print", mat="PETG", export="visor", alpha=0.55)
 def rrect_y(w, h, r, x, z, y0, t):
     return cq.Workplane("XZ").sketch().rect(w, h).vertices().fillet(r).finalize().extrude(-t).translate((x, y0, z))
 for s in (1, -1):                                                         # the face is drawn on the display (eyes follow what the camera tracks)
@@ -620,21 +621,36 @@ for s, nm in ((1, "L"), (-1, "R")):
     add(f"horn_shoulder_{nm}", hf_, C_METAL, group=G['sh'], mass=3.0, check=False)
     add(f"horn_shoulder_idler_{nm}", hb_, C_METAL, group=G['sh'], mass=2.0, check=False)
     add(f"spring_pin_{nm}", cylX(1.25, s * (X_SC - HORN_F - 1.4), s * (X_SC - HORN_F + 0.5), SH['y'], SH['z'] + SPR_A).union(cylX(1.8, s * (X_SC - HORN_F - 1.4), s * (X_SC - HORN_F - 0.6), SH['y'], SH['z'] + SPR_A)), C_METAL, group=G['sh'], mass=0.5)
-    # shoulder bracket (sh): 2 mm aluminium sheet, CNC cut and bent in U: plate on the shoulder horn, two cheeks on the abduction servo faces
-    xp0, xp1 = BE['w'] / 2 + 0.6, BE['w'] / 2 + 2.6
-    yc0, yc1 = ST_T + 0.05, ST_T + 2.05
+    # shoulder bracket (sh): printed PETG U: thick plate on the shoulder horn (8.4 mm), two cheeks on the abduction servo faces,
+    # 2 mm next to the servo, thickened outwards to 4.5 mm wherever the upper arm never sweeps (ab 0..85 deg); triangular through-holes
+    xp0, xp1 = BE['w'] / 2 + 0.6, X_AB - ST_W - 1.1
+    yc0, yc1, yc2 = ST_T + 0.05, ST_T + 2.05, ST_T + 4.55
+    xe = X_AB + ST_W + 1.0
     br = box(s * xp0, s * xp1, SH['y'] - yc1, SH['y'] + yc1, SH['z'] - 13.0, SH['z'] + 37.0)
     for sy in (-1, 1):
-        ch = box(s * xp0, s * (X_AB + ST_W + 1.0), SH['y'] + sy * yc0, SH['y'] + sy * yc1, SH['z'] + 4.0, SH['z'] + 37.0)
-        br = br.union(ch)
+        ch = box(s * xp0, s * xe, SH['y'] + sy * yc0, SH['y'] + sy * yc1, SH['z'] + 4.0, SH['z'] + 37.0)
+        thick = box(s * xp0, s * xe, SH['y'] + sy * (yc1 - 0.1), SH['y'] + sy * yc2, SH['z'] + 4.0, SH['z'] + 37.0)
+        thick = thick.cut(cylY(13.4, SH['y'] - 40, SH['y'] + 40, xc, SH['z'])).cut(box(xc - s * 1.0, xc + s * 30.0, SH['y'] - 40, SH['y'] + 40, SH['z'] - 20, SH['z'] + 13.8))
+        br = br.union(ch).union(thick)
     br = br.cut(cylY(10.6, SH['y'] - yc1 - 1, SH['y'] + yc1 + 1, xc, SH['z']))                       # abduction horns turn here
-    br = br.cut(box(xc - 9.8, xc + 9.8, SH['y'] - yc1 - 1, SH['y'] - yc0 + 0.5, SH['z'] + st['conn'][0] - 0.8, SH['z'] + st['conn'][1] + 0.8))   # rear connectors
+    br = br.cut(box(xc - 9.8, xc + 9.8, SH['y'] - yc2 - 1, SH['y'] - yc0 + 0.5, SH['z'] + st['conn'][0] - 0.8, SH['z'] + st['conn'][1] + 0.8))   # rear connectors
     for hh in horn_holes((0, SH['y'], SH['z']), 'x', s * (xp0 - 1), s * (xp1 + 1)): br = br.cut(hh)
     for sy, ls in ((1, st['holes_f']), (-1, st['holes_b'])):
         for l in ls:
-            for dx in (-st['hw'], st['hw']): br = br.cut(cylY(1.1, SH['y'] + sy * (yc0 - 1), SH['y'] + sy * (yc1 + 1), xc + dx, SH['z'] + l))
+            for dx in (-st['hw'], st['hw']): br = br.cut(cylY(1.1, SH['y'] + sy * (yc0 - 1), SH['y'] + sy * (yc2 + 1), xc + dx, SH['z'] + l))
+    # triangular through-holes: plate (along X) above the horn, cheeks (along Y) above the servo
+    kp = [(SH['y'] + 7.0 * math.cos(math.radians(45 + 90 * a)), SH['z'] + 7.0 * math.sin(math.radians(45 + 90 * a)), 2.0) for a in range(4)]
+    xa, xb = sorted((s * (xp0 - 0.1), s * (xp1 + 0.1)))
+    pk = iso_pockets(SH['y'] - 15.6, SH['y'] + 15.6, SH['z'] + 11.5, SH['z'] + 35.5, 10.0, 2.4, kp, "YZ", xa, xb)
+    if pk is not None: br = br.cut(pk)
+    for sy, ls in ((1, st['holes_f']), (-1, st['holes_b'])):
+        kc = [(xc + dx, SH['z'] + l, 2.2) for l in ls for dx in (-st['hw'], st['hw'])] + [(xc, SH['z'], 13.0)]
+        u0, u1 = sorted((s * (xp1 + 0.8), s * (xe - 1.0)))
+        ya, yb = sorted((SH['y'] + sy * (yc0 - 0.1), SH['y'] + sy * (yc2 + 0.1)))
+        pk = iso_pockets(u0, u1, SH['z'] + (14.5 if sy > 0 else 17.5), SH['z'] + 35.5, 9.0, 2.2, kc, "XZ", ya, yb)
+        if pk is not None: br = br.cut(pk)
     br = fil(br, 1.0, "|X")
-    add(f"shoulder_bracket_{nm}", br, C_METAL, group=G['sh'], kind="print", mat="Al", export="shoulder_bracket" if s > 0 else None)
+    add(f"shoulder_bracket_{nm}", br, C_FRAME, group=G['sh'], kind="print", mat="PETG", export="shoulder_bracket" if s > 0 else None)
     b_, hf_, hb_ = st_parts((xc, SH['y'], SH['z']), (0, 1, 0), (0, 0, 1))      # abduction: axis along Y, body up inside the bracket
     add(f"servo_abd_sts3215_{nm}", b_, C_SERVO2, group=G['sh'], mass=55.0)
     add(f"horn_abd_{nm}", hf_, C_METAL, group=G['ab'], mass=3.0, check=False)
@@ -1055,8 +1071,6 @@ BOM = [
  ("Squadretta folle posteriore per STS3215", 8, "lato opposto all'uscita di ogni STS3215", 1.5, "disco Ø20, 4 fori a 7 mm dal centro", "si avvita sul perno posteriore del servo", "inclusa in alcune confezioni: controlla prima di ordinarla", "horn_elbow_idler"),
  ("Molla a trazione Ø5, filo 0.8 mm inox, ≈0.5 N/mm", 2, "compensazione del peso del braccio (dentro la pancia)", 0.5, "corpo ≈16 mm + ganci", "precarico ≈15 N; filo Dyneema Ø1 dal gancio al perno", "da scegliere su catalogo molle", "spring_comp"),
  ("Vite a spalla M2.5 × 4 (perno della molla)", 2, "squadretta folle del servo spalla, a 7 mm dal centro", 0.2, "", "", "standard", "spring_pin"),
- ("Lamiera di alluminio 5052 spessore 2 mm", 1, "2 staffe spalla, tagliate al CNC e piegate a U", 4.0, "2 sagome ≈ 70 × 120 mm", "", "standard", "shoulder_bracket"),
- ("Acrilico fumé 2 mm", 1, "visiera, tagliata al CNC", 2.0, "72 × 52 mm, raggio 14", "biadesivo trasparente sul piano della faccia", "standard", "visor"),
  ("Vite M3 × 14 + inserto a caldo M3", 1, "perno tilt (6 mm nel blocco a T)", 0.15, "", "gira nel 683ZZ", "standard", "tilt_pin"),
  ("Grano M3 × 4", 2, "tubo collo: flangia e blocco a T", 0.05, "", "", "standard", "neck_tblock"),
  ("Vite M2 × 35 + dado M2", 4, "mano: perno dito B + chiusura coperchio", 0.1, "dado incassato", "", "standard", "bolt_m2x35"),
@@ -1083,13 +1097,13 @@ PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "P
          "motor_clamp": "PETG 100%", "spacer": "PETG 100%", "sprocket": "PETG 50%, di fianco", "idler": "PETG 50%, di fianco", "track_link": "TPU 95A, 4 pareti, a lotti da 25",
          "hubcap": "PLA corallo", "belly_main": "PLA crema, apertura dietro sul piatto, supporti", "belly_back": "PLA crema, faccia esterna sul piatto",
          "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "PETG, di piatto con le nervature in basso, 5 perimetri, 40% gyroid", "shoulder_plate": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid", "neck_housing": "PETG, ponte sul piatto e sede dei cuscinetti in alto, 5 perimetri, sede a misura (prova con un cuscinetto)", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
-         "head_shell_main": "PLA crema, apertura dietro sul piatto, supporti", "head_shell_back": "PLA crema", "visor": "acrilico fumé 2 mm: taglio CNC della sagoma e del foro, bordi lucidati", "ear": "PLA corallo",
+         "head_shell_main": "PLA crema, apertura dietro sul piatto, supporti", "head_shell_back": "PLA crema", "visor": "PETG trasparente fumé, 1,2 mm, 100% concentrico, di piatto sul vetro liscio (quella faccia va fuori)", "ear": "PLA corallo",
          "antenna": "PLA corallo", "head_frame": "PETG 100%, piastra frontale sul piatto", "finger_a": "PETG 100%, di piatto (ingranaggio a settore)", "finger_b": "PETG 100%, di piatto (ingranaggio a settore)", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
 def pnote(k):
     for c in CHIRAL:
         if k.startswith("hand_spacer"): return "PLA 100%, in piedi"
         if k.startswith("hand_cover"): return "PLA, faccia esterna sul piatto"
-        if k.startswith(c): return ("alluminio 5052 2 mm: taglio CNC della sagoma piana (shoulder_bracket_piano.dxf), poi piega a U" if c == "shoulder_bracket" else
+        if k.startswith(c): return ("PETG, piastra sul piatto, 5 perimetri, 40% gyroid" if c == "shoulder_bracket" else
                                     "PLA, piano di taglio sul piatto, 4 pareti 25%" if c == "hand" else "PETG, piano di taglio sul piatto, 4 pareti 40%")
     return PNOTE.get(k, "")
 cat = {}
@@ -1123,7 +1137,7 @@ STEPS = [
  ("Avambracci e braccia", ["forearm_", "servo_wrist", "horn_wrist", "upper_arm_", "servo_elbow", "horn_elbow", "horn_abd", "cable_arm_fore", "cable_arm_wrist", "cable_arm_upper"],
   "Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5, quindi niente perni stampati. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due metà si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due metà si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.", "per lato: 8 viti M2×6, 24 viti M2.5×6"),
  ("Spalle e montaggio braccia", ["horn_shoulder", "spring_pin", "shoulder_bracket", "servo_abd", "cable_arm_loop"],
-  "Staffa: taglia la sagoma piana dalla lamiera di alluminio da 2 mm (file DXF), sbava, piega le due guance a 90° in morsa. Avvita il servo di apertura tra le guance (4 viti M2 per guancia, il connettore esce dalla finestra dietro), poi la piastra della staffa sulla squadretta del servo spalla con 4 viti M2.5. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.", "per lato: 8 viti M2×6, 4 viti M2.5×6"),
+  "Staffa stampata in PETG. Avvita il servo di apertura tra le guance (4 viti M2 per guancia, il connettore esce dalla finestra dietro), poi la piastra della staffa sulla squadretta del servo spalla con 4 viti M2.5. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.", "per lato: 4 viti M2×6, 4 viti M2×10, 4 viti M2.5×12"),
  ("Cablaggio e prima accensione", [],
   "Tutti i servo escono con ID 1: prima di montarli assegna gli ID uno alla volta (programma di Feetech o libreria SCServo). Bus ST: 1 collo, 2 testa, 3–6 braccio sinistro (spalla, apertura, gomito, polso), 7–10 destro, 11 pinza sinistra, 12 pinza destra. Bus SC: 21 rotazione sinistra, 22 rotazione destra. Non mischiare STS e SCS sullo stesso bus. Prima accensione con alimentatore da banco limitato a 1 A, senza servo: controlla 5.0 V e i due 6.0 V. Poi un servo alla volta. Il firmware legge posizione, carico e temperatura di ogni servo circa 50 volte al secondo: confronta la posizione letta con quella comandata per accorgersi degli urti, stima il peso dell'oggetto in mano dal carico di spalla e gomito e, se è pesante, lo porta vicino al corpo prima di muoversi; se un servo scalda, appoggia il braccio.", ""),
 ]
@@ -1133,25 +1147,6 @@ for p in PARTS:
     if p['export']:
         cq.exporters.export(cq.Workplane().add(p['shape']), os.path.join(OUT, p['export'] + ".stl"), tolerance=0.03, angularTolerance=0.15)
 cq.exporters.export(cq.Workplane().add(LINK), os.path.join(OUT, "track_link.stl"), tolerance=0.02, angularTolerance=0.1)
-def bracket_flat():
-    """flat pattern of the left shoulder bracket (mirror for the right one): plate in the middle, cheeks unfolded to +-Y; bends on the plate edges."""
-    xp0, xp1 = BE['w'] / 2 + 0.6, BE['w'] / 2 + 2.6; yc1 = ST_T + 2.05
-    Lc = (X_AB + ST_W + 1.0) - xp1 + 1.0                                      # cheek length beyond the plate + bend allowance (2 mm sheet, inner radius 2)
-    u = lambda x: yc1 + (x - xp1) + 1.0                                        # x on a cheek -> distance from the plate centre line
-    sl = box(-yc1, yc1, SH['z'] - 13.0, SH['z'] + 37.0, 0, 2)
-    for sy in (-1, 1):
-        sl = sl.union(box(sy * yc1, sy * (yc1 + Lc), SH['z'] + 4.0, SH['z'] + 37.0, 0, 2))
-        sl = sl.cut(cylZ(10.6, -1, 3, sy * u(X_AB), SH['z']))
-        for l in (st['holes_f'] if sy > 0 else st['holes_b']):
-            for dx in (-st['hw'], st['hw']): sl = sl.cut(cylZ(1.1, -1, 3, sy * u(X_AB + dx), SH['z'] + l))
-    sl = sl.cut(box(-u(X_AB - 9.8), -u(X_AB + 9.8), SH['z'] + st['conn'][0] - 0.8, SH['z'] + st['conn'][1] + 0.8, -1, 3))
-    for a in range(4):
-        sl = sl.cut(cylZ(1.35, -1, 3, 7.0 * math.cos(math.radians(45 + 90 * a)), SH['z'] + 7.0 * math.sin(math.radians(45 + 90 * a))))
-    sl = sl.cut(cylZ(2.2, -1, 3, 0, SH['z']))
-    return sl.translate((0, -SH['z'], 0))
-try:
-    cq.exporters.export(cq.Workplane("XY").add(bracket_flat().faces("<Z").val()), os.path.join(OUT, "shoulder_bracket_piano.dxf"))
-except Exception as e: print("dxf export failed:", e)
 def build_assy():
     order = list(JOINTS.keys())
     piv = {"base": (0, 0, 0)}; nodes = {"base": cq.Assembly(name="bricio")}

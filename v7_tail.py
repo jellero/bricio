@@ -131,8 +131,6 @@ BOM = [
  ("Squadretta folle posteriore per STS3215", 8, "lato opposto all'uscita di ogni STS3215", 1.5, "disco Ø20, 4 fori a 7 mm dal centro", "si avvita sul perno posteriore del servo", "inclusa in alcune confezioni: controlla prima di ordinarla", "horn_elbow_idler"),
  ("Molla a trazione Ø5, filo 0.8 mm inox, ≈0.5 N/mm", 2, "compensazione del peso del braccio (dentro la pancia)", 0.5, "corpo ≈16 mm + ganci", "precarico ≈15 N; filo Dyneema Ø1 dal gancio al perno", "da scegliere su catalogo molle", "spring_comp"),
  ("Vite a spalla M2.5 × 4 (perno della molla)", 2, "squadretta folle del servo spalla, a 7 mm dal centro", 0.2, "", "", "standard", "spring_pin"),
- ("Lamiera di alluminio 5052 spessore 2 mm", 1, "2 staffe spalla, tagliate al CNC e piegate a U", 4.0, "2 sagome ≈ 70 × 120 mm", "", "standard", "shoulder_bracket"),
- ("Acrilico fumé 2 mm", 1, "visiera, tagliata al CNC", 2.0, "72 × 52 mm, raggio 14", "biadesivo trasparente sul piano della faccia", "standard", "visor"),
  ("Vite M3 × 14 + inserto a caldo M3", 1, "perno tilt (6 mm nel blocco a T)", 0.15, "", "gira nel 683ZZ", "standard", "tilt_pin"),
  ("Grano M3 × 4", 2, "tubo collo: flangia e blocco a T", 0.05, "", "", "standard", "neck_tblock"),
  ("Vite M2 × 35 + dado M2", 4, "mano: perno dito B + chiusura coperchio", 0.1, "dado incassato", "", "standard", "bolt_m2x35"),
@@ -159,13 +157,13 @@ PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "P
          "motor_clamp": "PETG 100%", "spacer": "PETG 100%", "sprocket": "PETG 50%, di fianco", "idler": "PETG 50%, di fianco", "track_link": "TPU 95A, 4 pareti, a lotti da 25",
          "hubcap": "PLA corallo", "belly_main": "PLA crema, apertura dietro sul piatto, supporti", "belly_back": "PLA crema, faccia esterna sul piatto",
          "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "PETG, di piatto con le nervature in basso, 5 perimetri, 40% gyroid", "shoulder_plate": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid", "neck_housing": "PETG, ponte sul piatto e sede dei cuscinetti in alto, 5 perimetri, sede a misura (prova con un cuscinetto)", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
-         "head_shell_main": "PLA crema, apertura dietro sul piatto, supporti", "head_shell_back": "PLA crema", "visor": "acrilico fumé 2 mm: taglio CNC della sagoma e del foro, bordi lucidati", "ear": "PLA corallo",
+         "head_shell_main": "PLA crema, apertura dietro sul piatto, supporti", "head_shell_back": "PLA crema", "visor": "PETG trasparente fumé, 1,2 mm, 100% concentrico, di piatto sul vetro liscio (quella faccia va fuori)", "ear": "PLA corallo",
          "antenna": "PLA corallo", "head_frame": "PETG 100%, piastra frontale sul piatto", "finger_a": "PETG 100%, di piatto (ingranaggio a settore)", "finger_b": "PETG 100%, di piatto (ingranaggio a settore)", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
 def pnote(k):
     for c in CHIRAL:
         if k.startswith("hand_spacer"): return "PLA 100%, in piedi"
         if k.startswith("hand_cover"): return "PLA, faccia esterna sul piatto"
-        if k.startswith(c): return ("alluminio 5052 2 mm: taglio CNC della sagoma piana (shoulder_bracket_piano.dxf), poi piega a U" if c == "shoulder_bracket" else
+        if k.startswith(c): return ("PETG, piastra sul piatto, 5 perimetri, 40% gyroid" if c == "shoulder_bracket" else
                                     "PLA, piano di taglio sul piatto, 4 pareti 25%" if c == "hand" else "PETG, piano di taglio sul piatto, 4 pareti 40%")
     return PNOTE.get(k, "")
 cat = {}
@@ -199,7 +197,7 @@ STEPS = [
  ("Avambracci e braccia", ["forearm_", "servo_wrist", "horn_wrist", "upper_arm_", "servo_elbow", "horn_elbow", "horn_abd", "cable_arm_fore", "cable_arm_wrist", "cable_arm_upper"],
   "Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5, quindi niente perni stampati. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due metà si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due metà si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.", "per lato: 8 viti M2×6, 24 viti M2.5×6"),
  ("Spalle e montaggio braccia", ["horn_shoulder", "spring_pin", "shoulder_bracket", "servo_abd", "cable_arm_loop"],
-  "Staffa: taglia la sagoma piana dalla lamiera di alluminio da 2 mm (file DXF), sbava, piega le due guance a 90° in morsa. Avvita il servo di apertura tra le guance (4 viti M2 per guancia, il connettore esce dalla finestra dietro), poi la piastra della staffa sulla squadretta del servo spalla con 4 viti M2.5. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.", "per lato: 8 viti M2×6, 4 viti M2.5×6"),
+  "Staffa stampata in PETG. Avvita il servo di apertura tra le guance (4 viti M2 per guancia, il connettore esce dalla finestra dietro), poi la piastra della staffa sulla squadretta del servo spalla con 4 viti M2.5. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.", "per lato: 4 viti M2×6, 4 viti M2×10, 4 viti M2.5×12"),
  ("Cablaggio e prima accensione", [],
   "Tutti i servo escono con ID 1: prima di montarli assegna gli ID uno alla volta (programma di Feetech o libreria SCServo). Bus ST: 1 collo, 2 testa, 3–6 braccio sinistro (spalla, apertura, gomito, polso), 7–10 destro, 11 pinza sinistra, 12 pinza destra. Bus SC: 21 rotazione sinistra, 22 rotazione destra. Non mischiare STS e SCS sullo stesso bus. Prima accensione con alimentatore da banco limitato a 1 A, senza servo: controlla 5.0 V e i due 6.0 V. Poi un servo alla volta. Il firmware legge posizione, carico e temperatura di ogni servo circa 50 volte al secondo: confronta la posizione letta con quella comandata per accorgersi degli urti, stima il peso dell'oggetto in mano dal carico di spalla e gomito e, se è pesante, lo porta vicino al corpo prima di muoversi; se un servo scalda, appoggia il braccio.", ""),
 ]
@@ -209,25 +207,6 @@ for p in PARTS:
     if p['export']:
         cq.exporters.export(cq.Workplane().add(p['shape']), os.path.join(OUT, p['export'] + ".stl"), tolerance=0.03, angularTolerance=0.15)
 cq.exporters.export(cq.Workplane().add(LINK), os.path.join(OUT, "track_link.stl"), tolerance=0.02, angularTolerance=0.1)
-def bracket_flat():
-    """flat pattern of the left shoulder bracket (mirror for the right one): plate in the middle, cheeks unfolded to +-Y; bends on the plate edges."""
-    xp0, xp1 = BE['w'] / 2 + 0.6, BE['w'] / 2 + 2.6; yc1 = ST_T + 2.05
-    Lc = (X_AB + ST_W + 1.0) - xp1 + 1.0                                      # cheek length beyond the plate + bend allowance (2 mm sheet, inner radius 2)
-    u = lambda x: yc1 + (x - xp1) + 1.0                                        # x on a cheek -> distance from the plate centre line
-    sl = box(-yc1, yc1, SH['z'] - 13.0, SH['z'] + 37.0, 0, 2)
-    for sy in (-1, 1):
-        sl = sl.union(box(sy * yc1, sy * (yc1 + Lc), SH['z'] + 4.0, SH['z'] + 37.0, 0, 2))
-        sl = sl.cut(cylZ(10.6, -1, 3, sy * u(X_AB), SH['z']))
-        for l in (st['holes_f'] if sy > 0 else st['holes_b']):
-            for dx in (-st['hw'], st['hw']): sl = sl.cut(cylZ(1.1, -1, 3, sy * u(X_AB + dx), SH['z'] + l))
-    sl = sl.cut(box(-u(X_AB - 9.8), -u(X_AB + 9.8), SH['z'] + st['conn'][0] - 0.8, SH['z'] + st['conn'][1] + 0.8, -1, 3))
-    for a in range(4):
-        sl = sl.cut(cylZ(1.35, -1, 3, 7.0 * math.cos(math.radians(45 + 90 * a)), SH['z'] + 7.0 * math.sin(math.radians(45 + 90 * a))))
-    sl = sl.cut(cylZ(2.2, -1, 3, 0, SH['z']))
-    return sl.translate((0, -SH['z'], 0))
-try:
-    cq.exporters.export(cq.Workplane("XY").add(bracket_flat().faces("<Z").val()), os.path.join(OUT, "shoulder_bracket_piano.dxf"))
-except Exception as e: print("dxf export failed:", e)
 def build_assy():
     order = list(JOINTS.keys())
     piv = {"base": (0, 0, 0)}; nodes = {"base": cq.Assembly(name="bricio")}
