@@ -8,15 +8,16 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 
 | | |
 |---|---|
-| Dimensioni | circa 22 cm di altezza, 1510 g con cavi |
-| Trazione | 2 cingoli larghi 36 mm (appoggio 88 mm), 2 motoriduttori N20 1:150 con encoder, circa 25 cm/s, gradini fino a 34 mm |
+| Dimensioni | circa 22 cm di altezza, 1570 g con cavi |
+| Trazione | 2 cingoli larghi 36 mm (69 maglie, appoggio 120 mm), 2 motoriduttori N20 1:150 con encoder, circa 25 cm/s, gradini fino a 34 mm |
 | Braccia | 2 × 6 assi: spalla, apertura, gomito e polso su **STS3215** (16,5 kg·cm a 6 V), rotazione del polso su SCS0009, pinza su STS3032. Portata 209 mm. Molla di compensazione sulla spalla, staffa spalla in alluminio 2 mm (CNC) |
 | Pinza | 3 dita (pollice contro due) a punta tonda con gommini, circa 18 N per dito, apertura 46 mm |
 | Senso del corpo | tutti i servo sono seriali con ritorno di posizione, carico e temperatura; bus ST (STS3215 + STS3032) e bus SC (SCS0009) |
-| Testa | scheletro in PETG che porta servo tilt, display 2,4" ILI9341, XIAO ESP32S3 Sense (camera + microfono); guscio non strutturale; visiera in acrilico fumé (CNC) |
+| Scheletro e gusci | busto: piastra base e pareti delle spalle in alluminio 2 mm (CNC), sede del collo in alluminio fresato; testa: scheletro in PETG. Portano servo, cuscinetti, elettronica, altoparlante, sensori, display, camera. I gusci di pancia e testa non sono strutturali e si tolgono con 2 viti |
+| Testa | display 2,4" ILI9341 dietro una visiera in acrilico fumé (CNC), XIAO ESP32S3 Sense (camera + microfono) |
 | Sensori | flusso ottico PAA5100JE, encoder dei motori, 2 ToF (frontale e anti-caduta), IMU MPU6050, altoparlante con ampli I2S |
 | Energia | 2S2P 18650 (43 Wh), circa 6 ore di uso normale; servo su 2 regolatori Pololu da 6 V 5,5 A, uno per lato |
-| Costo | circa 390 € di componenti; 47 file da stampare o fresare (190 pezzi) |
+| Costo | circa 408 € di componenti; 51 file da stampare o fresare (217 pezzi) |
 
 ## Contenuto
 
@@ -59,17 +60,17 @@ cd out7 && python -m http.server 8765
 
 ## Verifiche (ultima esecuzione)
 
-- **Collisioni:** 0 tra 313 pezzi in tutte le 11 pose (riposo, presa, presa ruotata, mostra, saluta ×2, braccia su, braccia aperte, abbraccio, testa su, testa giù), viti, squadrette, molle e scheletro della testa compresi.
+- **Collisioni:** 0 tra 340 pezzi in tutte le 11 pose (riposo, presa, presa ruotata, mostra, saluta ×2, braccia su, braccia aperte, abbraccio, testa su, testa giù), viti, squadrette, molle e scheletro della testa compresi.
 - **Coppie (braccio teso in orizzontale):** con 50 g in mano la spalla ha margine 10,8× (la molla toglie 1,36 kg·cm), l'apertura 5,5×, il gomito 9,8×, il polso 21×. Oggetto massimo con margine 2× sullo stallo: circa 300 g per mano (limite: apertura spalla); in continuo, senza scaldare, circa 220 g.
-- **Stabilità:** a riposo ribalta a 16° avanti, 31° indietro, 32° di lato. Mostrando 50 g per mano alla camera: 8° avanti.
-- **Il limite vero è il ribaltamento, non i servo:** in piano, con le braccia tese davanti, il robot si ribalta con circa 150 g per mano. Gli oggetti pesanti vanno portati vicino al corpo; il firmware stima il peso dal carico di spalla e gomito.
+- **Stabilità:** a riposo ribalta a 26° avanti, 37° indietro, 32° di lato. Mostrando 50 g per mano alla camera: 19,5° avanti. In piano si ribalterebbe solo con circa 300 g per mano a braccia tese, cioè quanto reggono i servo.
+- **Rotazione sul posto:** con la base più lunga ogni motore deve dare circa 0,5 kg·cm sui 0,6 nominali; su moquette o gomma conviene girare con un piccolo raggio invece che sul posto.
 
 ## Da sapere prima di costruirlo
 
 - **STS3215:** sedi costruite sul modello STEP ufficiale del braccio SO-ARM100. Usa la versione 7,4 V alimentata a 6 V (16,5 kg·cm invece di 19,5).
 - **STS3032:** non esiste un disegno ufficiale scaricabile; alette e fori sono modellati come l'MG90S. Misura il servo prima di stampare testa e mano.
 - **Display 2,4":** verifica sul modulo dove cade l'area attiva rispetto ai fori prima di tagliare la visiera.
-- **Staffa spalla:** la sagoma piana nel DXF è per il lato sinistro, specchiala per il destro. Piega con raggio interno 2 mm.
+- **Pezzi in alluminio:** sagome piane in `out7/*_piano.dxf` (staffa spalla e parete spalla sono per il lato sinistro, specchiale per il destro). Piega con raggio interno 2 mm. Le schede vanno su distanziali in nylon: l'alluminio conduce.
 - **Non mischiare STS e SCS sullo stesso bus:** hanno protocolli diversi.
 - **Testa girata di 90° con le braccia a riposo:** non inclinarla oltre −20°.
 

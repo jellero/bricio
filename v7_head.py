@@ -80,7 +80,7 @@ GAP = 2.5
 TX = CORE['x'] + GAP + TW / 2                # 42.5 track centre |X|
 WZ = RS + 2.9                                 # bottom wheel axis height
 ZT = 46.0                                     # top wheel axis height (tall track, climbing ramps)
-YB = 44.0                                     # bottom wheels |Y| (ground contact): longer base, the arms tip the robot forward less
+YB = 60.0                                     # bottom wheels |Y| (ground contact): v7 arms lift ~300 g, the base must not tip before they do (was 44)
 LINK_T = 2.4; GROUSER_H = 1.6; GTOOTH_H = 3.2; KNUCKLE_R = 1.7
 RIM_R = RS - LINK_T / 2 - 0.6
 DZ = 38.0                                     # everything above the drive base sits this much higher than v3
@@ -125,7 +125,7 @@ def path_at(Pth, s):
     a = g['a0'] - u / g['c'][2]; return (g['c'][0] + g['c'][2] * math.cos(a), g['c'][1] + g['c'][2] * math.sin(a))
 def track_circles(yt): return [(-yt, ZT, RS), (yt, ZT, RS), (YB, WZ, RS), (-YB, WZ, RS)]
 NL = round(build_path(track_circles(YB + 12.0))['tot'] / PITCH)   # top wheels 12 mm further out: same approach angle as v5
-lo, hi = 42.0, 62.0
+lo, hi = YB - 10.0, YB + 30.0                 # search range follows the base length
 for _ in range(60):
     m = (lo + hi) / 2
     if build_path(track_circles(m))['tot'] < NL * PITCH: lo = m

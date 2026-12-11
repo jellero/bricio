@@ -80,7 +80,7 @@ GAP = 2.5
 TX = CORE['x'] + GAP + TW / 2                # 42.5 track centre |X|
 WZ = RS + 2.9                                 # bottom wheel axis height
 ZT = 46.0                                     # top wheel axis height (tall track, climbing ramps)
-YB = 44.0                                     # bottom wheels |Y| (ground contact): longer base, the arms tip the robot forward less
+YB = 60.0                                     # bottom wheels |Y| (ground contact): v7 arms lift ~300 g, the base must not tip before they do (was 44)
 LINK_T = 2.4; GROUSER_H = 1.6; GTOOTH_H = 3.2; KNUCKLE_R = 1.7
 RIM_R = RS - LINK_T / 2 - 0.6
 DZ = 38.0                                     # everything above the drive base sits this much higher than v3
@@ -125,7 +125,7 @@ def path_at(Pth, s):
     a = g['a0'] - u / g['c'][2]; return (g['c'][0] + g['c'][2] * math.cos(a), g['c'][1] + g['c'][2] * math.sin(a))
 def track_circles(yt): return [(-yt, ZT, RS), (yt, ZT, RS), (YB, WZ, RS), (-YB, WZ, RS)]
 NL = round(build_path(track_circles(YB + 12.0))['tot'] / PITCH)   # top wheels 12 mm further out: same approach angle as v5
-lo, hi = 42.0, 62.0
+lo, hi = YB - 10.0, YB + 30.0                 # search range follows the base length
 for _ in range(60):
     m = (lo + hi) / 2
     if build_path(track_circles(m))['tot'] < NL * PITCH: lo = m
@@ -169,6 +169,7 @@ def cable(name, pts, r, col, group="base", conductors="", awg=26, mass_per_m=Non
 mg = P['mg90s']
 WHEELS = {"rt": (-YT, ZT), "ft": (YT, ZT), "fb": (YB, WZ), "rb": (-YB, WZ)}
 DRIVE = {"L": "rt", "R": "ft"}               # staggered so the two N20 fit in a 38 mm wide core
+TB_SCREW = (19.5, 24.0)                         # torso skeleton -> core screws |X|, |Y|
 FLOW_Y, FLOW_Z = 45.0, 22.0                  # PAA5100JE centre Y, board underside height (lens ~21 mm above the floor: range 15-35)
 def core():
     x, y, z0, z1, w = CORE['x'], CORE['y'], CORE['z0'], CORE['z1'], CORE['w']
@@ -183,13 +184,15 @@ def core():
                 c = c.union(cylX(6.0 if zz > 30 else 4.5, s * (x - w - 2.0), s * (x - w), yy, zz))
                 if k == "fb": c = c.cut(slotX(s * (x - w - 2.1), s * (x + 1), (yy - 1.5, zz), (yy + 1.5, zz), 2.1))   # tensioner slot
                 else: c = c.cut(cylX(2.1, s * (x - w - 2.1), s * (x + 1), yy, zz))
-    c = c.cut(box(7.0, 16.7, 51, 59, z0 - 1, z0 + w + 1))                  # cliff sensor window (clear of the idler axle head)
+    c = c.cut(box(4.5, 14.2, YB + 2, YB + 10, z0 - 1, z0 + w + 1))          # cliff sensor window (between the idler axle head and the front wall)
     for px in (-16.5, 3.5):                                                 # 2 posts for the optical flow sensor (board 7 mm above the floor)
         c = c.union(cylZ(2.6, z0 + w - 0.1, FLOW_Z, px, FLOW_Y)).cut(cylZ(0.8, FLOW_Z - 5, FLOW_Z + 1, px, FLOW_Y))
     c = c.cut(rbox(-13.5, 0.5, FLOW_Y - 7.0, FLOW_Y + 7.0, z0 - 1, z0 + w + 1, 2.0))   # floor window under the lens
     c = c.cut(box(-12, -4, -y - 1, -y + w + 1, 18, 25))                    # power switch window
     c = c.cut(cylY(2.5, -y - 1, -y + w + 1, 8, 21))                        # USB-C charge port
     c = c.union(box(-(x - w), -(x - w) + 2, -36, 36, 51.5, 53.5)).union(box(x - w - 2, x - w, -36, 36, 51.5, 53.5))
+    for sx in (-1, 1):                                                      # 4 bosses with M3 inserts: the torso skeleton bolts here
+        for sy in (-1, 1): c = c.union(cylZ(3.5, z1 - 8.0, z1, sx * TB_SCREW[0], sy * TB_SCREW[1])).cut(cylZ(2.0, z1 - 6.0, z1 + 1, sx * TB_SCREW[0], sy * TB_SCREW[1]))
     return c
 add("core", core(), C_FRAME, kind="print", mat="PETG", export="core")
 add("core_tray", box(-(CORE['x'] - CORE['w']) + 0.2, CORE['x'] - CORE['w'] - 0.2, -36, 36, 53.5, 55.0), C_FRAME, kind="print", mat="PETG", export="core_tray")
@@ -197,7 +200,7 @@ for tag, y0, y1 in (("front", BE['d'] / 2 + 0.1, CORE['y']), ("rear", -CORE['y']
     lid = fil(box(-CORE['x'], CORE['x'], -CORE['y'], CORE['y'], CORE['z1'], CORE['z1'] + 3.0), 11, "|Z").intersect(box(-99, 99, y0, y1, 0, 200))
     add(f"core_lid_{tag}", fil(lid, 1.2, ">Z"), C_BODY, kind="print", mat="PETG", export="core_lid")
 # cells 2S2P, lying along Y in a 2x2 stack, pushed back to balance the arms
-CELL_Y = -6.0
+CELL_Y = -22.5                                  # as far back as the rear motor allows (was -6)
 for i, (xx, zz) in enumerate(((-9.35, 24.7), (9.35, 24.7), (-9.35, 43.3), (9.35, 43.3))):
     add(f"cell_{i}", cylY(P['cell_d'] / 2, CELL_Y - P['cell_l'] / 2, CELL_Y + P['cell_l'] / 2, xx, zz), C_CELL, mass=47.0)
 add("foam_pad", box(-18, 18, CELL_Y - 33, CELL_Y + 33, CORE['z0'] + CORE['w'], CORE['z0'] + CORE['w'] + 0.5), (0.2, 0.2, 0.2), mass=0.5)
@@ -219,7 +222,7 @@ board = lambda name, x0, x1, y0, y1, z0, z1, mass, col=C_PCB: add(name, box(x0, 
 board("bms_2s_ip2326", -15.5, 15.5, -35, -15, 55.0, 58.0, 3.0)
 board("tb6612", -10.15, 10.15, 14, 29.2, 55.0, 59.0, 1.5, (0.62, 0.17, 0.15))
 board("buck_5v_logic_mp1584", -8.5, 8.5, -12, 10, 55.0, 59.0, 1.5, (0.30, 0.18, 0.50))
-board("vl53l0x_cliff", 5.5, 18.2, 50, 60, CORE['z0'] + CORE['w'], CORE['z0'] + CORE['w'] + 3.0, 0.5, C_BLK)
+board("vl53l0x_cliff", 3.0, 15.7, YB + 1, YB + 11, CORE['z0'] + CORE['w'], CORE['z0'] + CORE['w'] + 3.0, 0.5, C_BLK)
 add("optical_flow_paa5100je", box(-18.5, 5.5, FLOW_Y - 12.25, FLOW_Y + 12.25, FLOW_Z, FLOW_Z + 5.0).union(box(-9.0, -4.0, FLOW_Y - 2.5, FLOW_Y + 2.5, FLOW_Z - 1.5, FLOW_Z)), (0.25, 0.25, 0.28), mass=2.0)   # Pimoroni breakout 24 x 24.5 x 5, lens facing down
 add("power_switch", box(-13, -3, -CORE['y'] + CORE['w'], -CORE['y'] + CORE['w'] + 6, 17, 26).union(box(-9, -7, -CORE['y'] - 1.5, -CORE['y'] + CORE['w'], 19.5, 23.5)), C_BLK, mass=1.2)
 
@@ -313,6 +316,10 @@ X_SC = BE['w'] / 2 - 2.4 - ST_T               # shoulder STS3215 mid-plane |X|: 
 
 # ---------------------------------------------------------------- BELLY (sits on the core, above the tracks)
 Z_SPK = 50.0 + DZ; Z_TOF = 73.0 + DZ
+TB_Z = (CORE['z1'] + 0.05, CORE['z1'] + 2.05)   # torso base plate: 2 mm aluminium (CNC) right on the core, under the open bottom of the belly shell
+EL_Z = BE['z0'] + 6.4                            # electronics on nylon standoffs above the plate
+SP_X, SP_T = 9.6, 2.0                            # aluminium side plates of the shoulder/neck frame: inner face |X|, thickness
+H_FL = BE['z1'] - P['wall'] - 0.1                # top of the neck bearing housing flange (just under the shell top)
 zb = Z_PAN_OUT - mg['top']; fl0 = zb + mg['fl_z']; DECK_Z = (fl0 + mg['fl_t'], fl0 + mg['fl_t'] + 2.5)
 Z_BRG = BE['z1'] - 11.0                       # lower face of the two stacked 6800ZZ
 GROM = (SH['y'] - 6.0, SH['z'] - 16.0)                                    # arm harness grommet (Y, Z), under the shoulder servo
@@ -323,33 +330,53 @@ def belly():
     outer = profile_solid(w, z1 - z0, d, BE['r_top'], BE['r_bot'], BE['er']).translate((0, 0, zc))
     inner = profile_solid(w - 2 * t, z1 - z0 - 2 * t, d - 2 * t, BE['r_top'] - t, max(BE['r_bot'] - t, 0.5), BE['er'] - t).translate((0, 0, zc))
     b = outer.cut(inner)
-    b = b.cut(box(-17, 17, -28, 28, z0 - 1, z0 + t + 0.5))                  # opening into the core
+    b = b.cut(box(-w, w, -d, d, z0 - 1, z0 + t + 0.5))                      # open bottom: the shell only covers the skeleton
     for ix in range(-3, 4):                                                 # speaker grille
         for iz in range(-3, 4):
             if ix * ix + iz * iz <= 10: b = b.cut(cylY(1.0, d / 2 - 4, d / 2 + 1, ix * 3.2, Z_SPK + iz * 3.2))
     b = b.cut(box(-4.5, 4.5, d / 2 - 4, d / 2 + 1, Z_TOF - 2.5, Z_TOF + 2.5))
-    for hx in (-10, 10): b = b.cut(cylY(1.55, d / 2 - 4, d / 2 + 1, hx, Z_TOF))
-    b = b.union(cylZ(12.0, Z_BRG, z1 - 1, 0, 0)).cut(cylZ(P['b6800'][1] / 2 + 0.05, Z_BRG - 1, Z_BRG + 10.0, 0, 0)).cut(cylZ(5.6, Z_BRG, z1 + 1, 0, 0))   # 2x 6800ZZ stacked
+    b = b.cut(cylZ(10.9, z1 - 4, z1 + 1, 0, 0))                             # the neck bearing housing (skeleton) passes the top
+    for sy in (-1, 1): b = b.cut(cylZ(1.1, z1 - 4, z1 + 1, 0, sy * 12.6))   # 2 M2 from the collar into the housing flange: the only fixing of the shell
     for s in (1, -1):
         b = b.cut(cylX(10.6, s * (w / 2 - 4), s * (w / 2 + 1), SH['y'], SH['z']))          # shoulder horn passes the wall
-        for l in st['holes_f']:                                                            # 4 countersunk M2 into the servo front face
-            for dz in (-st['hw'], st['hw']):
-                b = b.cut(cylX(1.1, s * (w / 2 - 4), s * (w / 2 + 1), SH['y'] - l, SH['z'] + dz)).cut(cylX(2.0, s * (w / 2 - 1.2), s * (w / 2 + 1), SH['y'] - l, SH['z'] + dz))
         b = b.cut(cylX(3.2, s * (w / 2 - 4), s * (w / 2 + 1), *GROM))
     return b
 add("belly", belly(), C_BODY, kind="print", mat="PLA", export="belly")
 add("belly_badge", cylY(14.5, BE['d'] / 2 - 0.05, BE['d'] / 2 + 1.2, 0, Z_SPK).cut(cylY(11.0, 0, 99, 0, Z_SPK)), C_CORAL, kind="print", mat="PLA", export="belly_badge")
-add("neck_collar", fil(cylZ(9.0, BE['z1'] + 0.05, BE['z1'] + 3.0, 0, 0), 1.0).cut(cylZ(5.6, 0, 300, 0, 0)), C_CORAL, kind="print", mat="PLA", export="neck_collar")
+add("neck_collar", fil(cylZ(15.0, BE['z1'] + 0.05, BE['z1'] + 3.0, 0, 0), 1.0).cut(cylZ(5.6, 0, 300, 0, 0)).cut(cylZ(1.1, 0, 300, 0, 12.6)).cut(cylZ(1.1, 0, 300, 0, -12.6)), C_CORAL, kind="print", mat="PLA", export="neck_collar")
 YBK = -BE['d'] / 2 + P['wall'] + 3.0
 board("bus_interface_2ch", -20.0, 20.0, YBK, YBK + 5, 80.0, 100.0, 5.0)      # 2 half-duplex channels (74HC126 + 74HC04) on a 40 x 20 protoboard
 board("esp32s3_zero", -11.75, 11.75, YBK + 5.5, YBK + 9.5, 73.5, 91.5, 2.5, C_BLK)
-board("reg_6v_L_d36v50f6", 17.5, 42.9, -28.0, -2.6, 70.0, 79.5, 7.0, (0.15, 0.45, 0.25))    # Pololu 6 V 5.5 A, flat on the belly floor: left arm + neck
-board("reg_6v_R_d36v50f6", -42.9, -17.5, -28.0, -2.6, 70.0, 79.5, 7.0, (0.15, 0.45, 0.25))  # right arm + head tilt
-add("mpu6050", box(-40.0, -19.5, 3.0, 18.6, 70.0, 71.6), (0.30, 0.18, 0.50), mass=1.0)
-add("max98357a", box(11.6, 31.0, 21.0, 24.0, 68.8, 86.6), (0.30, 0.18, 0.50), mass=1.2)
+board("reg_6v_L_d36v50f6", 11.8, 37.2, -25.6, -0.2, EL_Z, EL_Z + 9.5, 7.0, (0.15, 0.45, 0.25))    # Pololu 6 V 5.5 A, on the skeleton plate: left arm + neck
+board("reg_6v_R_d36v50f6", -37.2, -11.8, -25.6, -0.2, EL_Z, EL_Z + 9.5, 7.0, (0.15, 0.45, 0.25))  # right arm + head tilt
+add("mpu6050", box(-38.3, -17.8, 10.5, 26.1, EL_Z, EL_Z + 1.6), (0.30, 0.18, 0.50), mass=1.0)
+add("max98357a", box(18.0, 37.4, 10.5, 28.3, EL_Z, EL_Z + 3.0), (0.30, 0.18, 0.50), mass=1.2)
 yfw = BE['d'] / 2 - P['wall']
 add("vl53l0x_front", box(-6.35, 6.35, yfw - 3.2, yfw - 0.2, Z_TOF - 9.0, Z_TOF + 4.0), C_BLK, mass=0.6)
 add("speaker_28mm", cylY(14.0, yfw - 5.0, yfw - 0.3, 0, Z_SPK), C_BLK, mass=3.5)
+# torso skeleton, base: 2 mm aluminium plate bolted to the core (4 M3), carries the electronics and the frame; speaker cup + ToF holder printed on it
+def torso_plate():
+    zp0, zp1 = TB_Z
+    f = rbox(-36.5, 36.5, -27.5, 27.5, zp0, zp1, 8.0)
+    f = f.cut(rbox(-15.0, 15.0, -19.0, 19.0, zp0 - 1, zp1 + 1, 3.0))                                   # cable opening into the core
+    for sx in (-1, 1):
+        for sy in (-1, 1): f = f.cut(cylZ(1.7, zp0 - 1, zp1 + 1, sx * TB_SCREW[0], sy * TB_SCREW[1]))   # M3 into the core inserts
+        for py in (-15.0, 3.0): f = f.cut(cylZ(1.7, zp0 - 1, zp1 + 1, sx * 16.5, py))                    # M3 + nut: side plate flanges
+        f = f.cut(cylZ(1.0, zp0 - 1, zp1 + 1, sx * SPR_X, SH['y']))                                       # spring hook
+        for py in (24.5, 26.5): f = f.cut(cylZ(1.1, zp0 - 1, zp1 + 1, sx * 15.25, py))                   # speaker bracket
+    return f
+add("torso_plate", torso_plate(), C_METAL, kind="print", mat="Al", export="torso_plate")
+def speaker_bracket():
+    zp1 = TB_Z[1]
+    cup = cylY(15.4, yfw - 7.0, yfw - 1.1, 0, Z_SPK).cut(cylY(14.15, yfw - 5.1, yfw + 1, 0, Z_SPK)).cut(cylY(10.5, yfw - 8, yfw, 0, Z_SPK))   # speaker cup
+    cup = cup.cut(box(-6.7, 6.7, yfw - 3.4, yfw + 1, Z_TOF - 9.2, Z_TOF + 5))                          # notch: the ToF board sits on the cup rim
+    for sx in (-1, 1):
+        cup = cup.union(box(sx * 13.0, sx * 17.5, 22.5, yfw - 5.1, zp1 + 0.05, Z_SPK - 0.6))                   # 2 posts down to the plate
+        for py in (24.5, 26.5): cup = cup.cut(cylZ(0.8, zp1 - 1, zp1 + 7, sx * 15.25, py))
+    tab = box(-11.0, 11.0, yfw - 7.0, yfw - 3.4, Z_SPK + 14.0, Z_TOF + 6.0)                              # front ToF holder above the cup
+    for hx in (-10.0, 10.0): tab = tab.cut(cylY(0.8, yfw - 8, yfw, hx, Z_TOF))
+    return cup.union(tab).clean()
+add("speaker_bracket", speaker_bracket(), C_FRAME, kind="print", mat="PETG", export="speaker_bracket")
 add("screws_inserts", box(-2.5, 2.5, -17, -9, 34 + DZ, 40 + DZ), (0.6, 0.6, 0.6), mass=22.0, check=False)
 # shoulder STS3215 (axis X, body backwards, horn just outside the belly wall) + gravity spring on the rear idler horn
 SHOULDER_HORNS = {}
@@ -358,25 +385,41 @@ for s, nm in ((1, "L"), (-1, "R")):
     add(f"servo_shoulder_sts3215_{nm}", b_, C_SERVO2, mass=55.0)
     SHOULDER_HORNS[nm] = (hf_, hb_)
     xb = X_SC - HORN_F + 0.4                                               # rear idler horn face (inside the belly)
-    add(f"spring_comp_{nm}", cylZ(2.5, 73.0, 88.5, s * SPR_X, SH['y']).union(cylZ(0.8, 72.7, 89.4, s * SPR_X, SH['y'])), C_METAL, mass=1.5)
-# neck frame: bolted to both shoulder servos (rear faces), carries the pan servo deck and the spring anchors
-def neck_frame():
-    f = box(-8.25, 8.25, -22.35, 3.0, *DECK_Z).union(box(-7.1, 7.1, 2.0, 10.5, *DECK_Z))   # narrower in front: the spring pins turn beside it
+    add(f"spring_comp_{nm}", cylZ(2.5, 71.0, 88.5, s * SPR_X, SH['y']).union(cylZ(0.8, TB_Z[0] - 1.0, 89.4, s * SPR_X, SH['y'])), C_METAL, mass=1.5)
+# shoulder/neck frame: 2 aluminium side plates (2 mm, CNC, bottom flange bent outwards) screwed to the rear faces of the shoulder servos and to the base plate;
+# a printed deck between them carries the pan servo; a milled aluminium housing on top carries the two 6800ZZ of the neck
+def shoulder_plate(s):
+    xi, xo = SP_X, SP_X + SP_T
+    p = box(s * xi, s * xo, -20.8, 8.0, TB_Z[1] + 0.05, 112.6)
+    p = p.union(box(s * xo, s * 20.0, -20.8, 8.0, TB_Z[1] + 0.05, TB_Z[1] + 2.05))                       # bottom flange
+    p = p.cut(cylX(10.8, s * 5, s * 14, SH['y'], SH['z']))                                               # idler horn + spring pin
+    p = p.cut(box(s * 5, s * 14, SH['y'] - st['conn'][1] - 0.6, SH['y'] - st['conn'][0] + 0.6, SH['z'] - st['conn'][2] - 0.6, SH['z'] + st['conn'][2] + 0.6))   # connectors
+    for l in st['holes_b']:
+        for dz in (-st['hw'], st['hw']): p = p.cut(cylX(1.1, s * 5, s * 14, SH['y'] - l, SH['z'] + dz))
+    for py in (-15.0, 3.0): p = p.cut(cylZ(1.7, TB_Z[1] - 1, TB_Z[1] + 3, s * 16.5, py))                 # M3 to the base plate
+    for py, pz in ((-15.0, 92.0), (-6.5, 92.0), (-16.4, 106.3)): p = p.cut(cylX(1.1, s * 5, s * 14, py, pz))   # M2 into the deck and the housing lugs
+    return p
+for s, nm in ((1, "L"), (-1, "R")):
+    add(f"shoulder_plate_{nm}", shoulder_plate(s), C_METAL, kind="print", mat="Al", export="shoulder_plate" if s > 0 else None)
+def pan_deck():
+    f = box(-(SP_X - 0.1), SP_X - 0.1, -22.35, -2.8, *DECK_Z).union(box(-8.2, 8.2, -3.0, 3.0, *DECK_Z)).union(box(-7.1, 7.1, 2.0, 10.5, *DECK_Z))   # narrower beside the servo connectors
+    for s in (1, -1):
+        f = f.union(box(s * 7.5, s * (SP_X - 0.1), -20.8, -2.8, DECK_Z[0] - 8.0, DECK_Z[1]))             # side flanges against the aluminium plates (clear of the servo connectors)
+        for py in (-15.0, -6.5): f = f.cut(cylX(0.8, s * 6, s * 10, py, 92.0))
     f = f.cut(box(-mg['W'] / 2 - 0.3, mg['W'] / 2 + 0.3, -(mg['L'] - mg['out_off']) - 0.3, mg['out_off'] + 0.3, 0, 300))
     bxc = mg['L'] / 2 - mg['out_off']
     for py in (-bxc - mg['hole_pitch'] / 2, -bxc + mg['hole_pitch'] / 2): f = f.cut(cylZ(0.9, 0, 300, 0, py))
-    xr = X_SC - ST_T                                                        # servo rear face |X|
-    for s in (1, -1):
-        p = box(s * 8.2, s * (xr - 0.2), -20.8, 8.0, 70.0, 112.0)
-        p = p.union(box(s * 6.4, s * (xr - 0.2), 8.0, 17.5, 70.0, 72.5)).cut(cylZ(1.0, 69, 74, s * SPR_X, SH['y']))   # spring anchor
-        p = p.cut(cylX(10.8, s * 5, s * 14, SH['y'], SH['z']))                                         # idler horn + spring pin
-        p = p.cut(box(s * 5, s * 14, SH['y'] - st['conn'][1] - 0.6, SH['y'] - st['conn'][0] + 0.6, SH['z'] - st['conn'][2] - 0.6, SH['z'] + st['conn'][2] + 0.6))   # connectors
-        for l in st['holes_b']:
-            for dz in (-st['hw'], st['hw']): p = p.cut(cylX(1.1, s * 5, s * 14, SH['y'] - l, SH['z'] + dz))
-        f = f.union(p)
-        f = f.cut(box(s * 7.9, s * 9.0, SH['y'] - st['conn'][1] - 0.6, SH['y'] - st['conn'][0] + 0.6, DECK_Z[0] - 1, DECK_Z[1] + 1))
     return f
-add("neck_frame", neck_frame(), C_FRAME, kind="print", mat="PETG", export="neck_frame")
+add("pan_deck", pan_deck(), C_FRAME, kind="print", mat="PETG", export="pan_deck")
+def neck_housing():
+    f = box(-(SP_X - 0.1), SP_X - 0.1, -20.8, 8.0, 109.6, 112.6)                                         # bridge between the side plates
+    for s in (1, -1):
+        f = f.union(box(s * 7.6, s * (SP_X - 0.1), -20.8, -12.0, 103.0, 109.7)).cut(cylX(0.8, s * 6, s * 10, -16.4, 106.3))   # rear lugs, M2 from the plates
+    f = f.union(cylZ(11.6, 112.6, H_FL, 0, 0)).union(cylZ(14.0, H_FL - 4.0, H_FL, 0, 0)).union(cylZ(10.6, H_FL, BE['z1'] - 0.05, 0, 0))
+    f = f.cut(cylZ(8.0, 100, Z_BRG, 0, 0)).cut(cylZ(P['b6800'][1] / 2 + 0.05, Z_BRG - 0.1, 300, 0, 0))
+    for sy in (-1, 1): f = f.cut(cylZ(0.8, H_FL - 4.5, H_FL + 1, 0, sy * 12.6))
+    return f
+add("neck_housing", neck_housing(), C_METAL, kind="print", mat="Al", export="neck_housing")
 
 # ---------------------------------------------------------------- PAN (neck): STS3032 standing, body towards the back (between the shoulder servos)
 def pan_servo():
@@ -843,7 +886,7 @@ POSES = {
 def bb_overlap(a, b):
     A, B = a.BoundingBox(), b.BoundingBox()
     return not (A.xmax < B.xmin or B.xmax < A.xmin or A.ymax < B.ymin or B.ymax < A.ymin or A.zmax < B.zmin or B.zmax < A.zmin)
-ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("antenna", "head_shell"), ("visor", "head_shell"), ("spring_comp", "neck_frame"), ("neck_collar", "belly"), ("belly_badge", "belly")]
+ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("antenna", "head_shell"), ("visor", "head_shell"), ("spring_comp", "torso_plate"), ("neck_collar", "belly"), ("belly_badge", "belly")]
 def allowed(a, b):
     for x, y in ALLOWED:
         if (a.startswith(x) and b.startswith(y)) or (b.startswith(x) and a.startswith(y)): return True
@@ -971,7 +1014,9 @@ BOM = [
  ("Squadretta folle posteriore per STS3215", 8, "lato opposto all'uscita di ogni STS3215", 1.5, "disco Ø20, 4 fori a 7 mm dal centro", "si avvita sul perno posteriore del servo", "inclusa in alcune confezioni: controlla prima di ordinarla", "horn_elbow_idler"),
  ("Molla a trazione Ø5, filo 0.8 mm inox, ≈0.5 N/mm", 2, "compensazione del peso del braccio (dentro la pancia)", 0.5, "corpo ≈16 mm + ganci", "precarico ≈15 N; filo Dyneema Ø1 dal gancio al perno", "da scegliere su catalogo molle", "spring_comp"),
  ("Vite a spalla M2.5 × 4 (perno della molla)", 2, "squadretta folle del servo spalla, a 7 mm dal centro", 0.2, "", "", "standard", "spring_pin"),
- ("Lamiera di alluminio 5052 spessore 2 mm", 1, "2 staffe spalla, tagliate al CNC e piegate a U", 4.0, "2 sagome ≈ 70 × 120 mm", "", "standard", "shoulder_bracket"),
+ ("Lamiera di alluminio 5052 spessore 2 mm", 1, "scheletro: piastra base, 2 pareti spalle, 2 staffe spalla (CNC, pieghe a 90°)", 18.0, "lastra 300 × 300 mm", "", "standard", "shoulder_bracket"),
+ ("Blocchetto di alluminio 6061 30 × 30 × 15 mm", 1, "sede dei cuscinetti del collo, fresata al CNC", 3.0, "", "", "standard", "neck_housing"),
+ ("Distanziali in nylon M2.5 × 4 mm", 12, "schede sulla piastra in alluminio", 0.1, "", "isolano le schede dall'alluminio", "standard", "torso_plate"),
  ("Acrilico fumé 2 mm", 1, "visiera, tagliata al CNC", 2.0, "72 × 52 mm, raggio 14", "biadesivo trasparente sul piano della faccia", "standard", "visor"),
  ("Vite M3 × 14 + inserto a caldo M3", 1, "perno tilt (6 mm nel blocco a T)", 0.15, "", "gira nel 683ZZ", "standard", "tilt_pin"),
  ("Grano M3 × 4", 2, "tubo collo: flangia e blocco a T", 0.05, "", "", "standard", "neck_tblock"),
@@ -984,7 +1029,7 @@ BOM = [
  ("ESP32-S3 Zero (Waveshare)", 1, "coperchio pancia", 4.5, "23.5 × 18 mm (24.8 con USB-C)", "bordi castellati, niente fori", "verificato", "esp32s3"),
  ("XIAO ESP32S3 Sense", 1, "testa", 14.0, "21 × 17.8 × 15 mm con scheda camera", "camera su flat", "verificato", "xiao"),
  ("Display 2.4\" ILI9341 240×320 (Waveshare)", 1, "faccia, dietro la visiera", 12.0, "70.5 × 43.3 mm, area attiva 48.96 × 36.72", "SPI 4 fili; posizione dell'area attiva sul modulo da controllare", "misure Waveshare", "display"),
- ("IMU MPU6050 (GY-521)", 1, "fondo della pancia", 1.2, "≈ 20.5 × 15.5 mm", "2 fori Ø3", "verificato", "mpu6050"),
+ ("IMU MPU6050 (GY-521)", 1, "piastra base dello scheletro", 1.2, "≈ 20.5 × 15.5 mm", "2 fori Ø3", "verificato", "mpu6050"),
  ("Sensore di flusso ottico PAA5100JE (Pimoroni, versione near)", 1, "sotto il telaio, davanti alle batterie", 20.0, "24 × 24.5 × 5 mm", "SPI; campo 15–35 mm dal pavimento (montato a ≈21 mm); 2 viti M2 sulle colonnine", "verificato (Pimoroni); posizione della lente da controllare sul pezzo", "optical_flow"),
  ("ToF VL53L0X", 2, "frontale e anti-caduta", 1.3, "13 × 18 mm (formato Pololu) o 25 × 10.7 (CJMCU)", "2 fori M2", "verificato", "vl53l0x"),
  ("Ampli I2S MAX98357A", 1, "pancia", 1.5, "19.4 × 17.8 × 3 mm", "", "verificato", "max98357a"),
@@ -998,7 +1043,7 @@ report['cost_eur'] = round(sum(r[1] * r[3] for r in BOM), 0)
 PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "PETG, piatto", "core_lid": "PETG o PLA crema, faccia sopra in basso",
          "motor_clamp": "PETG 100%", "spacer": "PETG 100%", "sprocket": "PETG 50%, di fianco", "idler": "PETG 50%, di fianco", "track_link": "TPU 95A, 4 pareti, a lotti da 25",
          "hubcap": "PLA corallo", "belly_main": "PLA crema, apertura dietro sul piatto, supporti", "belly_back": "PLA crema, faccia esterna sul piatto",
-         "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "neck_frame": "PETG 100%, piastra in basso, supporti sotto la piastra", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
+         "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "alluminio 2 mm: taglio CNC della sagoma piana (torso_plate_piano.dxf)", "shoulder_plate": "alluminio 2 mm: taglio CNC (shoulder_plate_piano.dxf, specchiare per il destro), piega a 90° della linguetta in basso", "neck_housing": "alluminio 6061 fresato da blocco 30 × 30 × 15 mm: sede dei 6800ZZ a h7, fori M2", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
          "head_shell_main": "PLA crema, apertura dietro sul piatto, supporti", "head_shell_back": "PLA crema", "visor": "acrilico fumé 2 mm: taglio CNC della sagoma e del foro, bordi lucidati", "ear": "PLA corallo",
          "antenna": "PLA corallo", "head_frame": "PETG 100%, piastra frontale sul piatto", "finger_a": "PETG 100%, di piatto (ingranaggio a settore)", "finger_b": "PETG 100%, di piatto (ingranaggio a settore)", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
 def pnote(k):
@@ -1024,8 +1069,10 @@ STEPS = [
  ("Ruote e cingoli", ["wheel_", "b624_", "axle_m4", "spacer_", "hubcap_", "link_"],
   f"Ogni ruota folle ha 2 cuscinetti 624: vite M4×50 da dentro il telaio, distanziale, ruota, dado autobloccante. Le ruote motrici vanno sul giunto da 5 mm con 2 grani. Unisci {NL} maglie per lato con spezzoni di filamento da 36 mm (scalda le punte per ribattere). La ruota folle in basso davanti scorre nell'asola: tirala per tendere il cingolo. Coprimozzi a pressione.", f"6 viti M4×50, 6 dadi, 4 grani M3, {2 * NL} perni"),
  ("Coperchi del telaio", ["core_lid"], "Coprono davanti e dietro le zone dei motori. Due viti M2 ciascuno.", "4 viti M2×8"),
- ("Pancia", ["belly_main", "belly_badge", "servo_shoulder", "servo_pan", "neck_frame", "spring_comp", "mpu6050", "speaker", "max98357a", "vl53l0x_front", "reg_6v", "bearing_6800", "cable_power", "cable_servo", "cable_neck_base", "screws"],
-  "Servo spalle: ognuno entra dall'alto con la squadretta verso la parete e si avvita con 4 viti M2 svasate dall'esterno; la squadretta sporge dal foro grande. Poi il telaio del collo: le sue due pareti si avvitano dietro ai due servo spalle (4 viti M2 per lato) e lo legano in un blocco unico; il servo collo si avvita sotto la sua piastra. Molle: gancio basso nell'aggancio del telaio, filo Dyneema dal gancio alto al perno a spalla avvitato nella squadretta folle del servo spalla (perno in alto con il braccio giù). I due regolatori stanno distesi sul fondo, uno per lato. Altoparlante con un filo di colla a caldo dietro la griglia. La pancia si avvita sul telaio con 4 M3.", "16 viti M2×8 svasate o cilindriche, 2 viti a spalla M2.5, 4 viti M3×10"),
+ ("Scheletro del busto", ["torso_plate", "speaker_bracket", "shoulder_plate", "pan_deck", "neck_housing", "servo_shoulder", "servo_pan", "spring_comp", "bearing_6800", "mpu6050", "speaker_28mm", "vl53l0x_front", "max98357a", "reg_6v", "cable_power", "cable_servo", "cable_neck_base", "screws"],
+  "Lo scheletro porta tutto, il guscio della pancia niente. Piastra base in alluminio sul telaio con 4 viti M3 negli inserti. Sopra: i due regolatori, uno per lato, l'IMU e l'ampli su distanziali in nylon M2.5 (l'alluminio conduce); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra nella tazza (una goccia di colla sul bordo), il ToF frontale si avvita sulla linguetta sopra. Pareti in alluminio: ogni servo spalla si avvita sulla sua parete con 4 viti M2 nella faccia posteriore; tra le pareti la piastra stampata del servo collo (2 viti M2 per lato) e in alto la sede in alluminio dei due 6800ZZ (1 vite M2 per lato). Le linguette delle pareti si avvitano alla piastra base con 2 viti M3 e dado per lato. Molle: gancio basso nell'aggancio del telaio, filo Dyneema dal gancio alto al perno a spalla avvitato nella squadretta folle del servo spalla (perno in alto con il braccio giù).", "8 viti M3×8 (4 con dado), 18 viti M2×6, 2 viti a spalla M2.5, 12 distanziali in nylon M2.5"),
+ ("Guscio della pancia", ["belly_main", "belly_badge", "neck_collar"],
+  "Il guscio non regge niente: si infila dall'alto sopra lo scheletro, le squadrette delle spalle passano dai fori laterali e la sede del collo esce dal foro in alto. Il collare corallo lo blocca con 2 viti M2 nella flangia della sede del collo. Per aprirlo bastano queste 2 viti (più le 4 del coperchio posteriore).", "2 viti M2×8"),
  ("Coperchio posteriore della pancia", ["belly_back", "bus_interface", "esp32s3", "cable_arm_base"],
   "Interfaccia bus su 4 distanziali M2.5 dentro il coperchio, ESP32-S3 sotto. Due canali half-duplex: UART1 → bus ST (STS3215 e STS3032), UART2 → bus SC (SCS0009). Ogni regolatore alimenta il suo lato. Per braccio bastano 4 fili: V+, GND, DATA-ST, DATA-SC.", "4 distanziali M2.5, 4 viti M2.5"),
  ("Collo", ["pan_horn", "neck_coupler", "neck_tube", "neck_collar", "neck_tblock", "tilt_horn", "tilt_pin", "cable_neck_tube"],
@@ -1063,6 +1110,19 @@ def bracket_flat():
         sl = sl.cut(cylZ(1.35, -1, 3, 7.0 * math.cos(math.radians(45 + 90 * a)), SH['z'] + 7.0 * math.sin(math.radians(45 + 90 * a))))
     sl = sl.cut(cylZ(2.2, -1, 3, 0, SH['z']))
     return sl.translate((0, -SH['z'], 0))
+def flat_dxf(solid_wp, name):
+    try: cq.exporters.export(cq.Workplane("XY").add(solid_wp.faces("<Z").val()), os.path.join(OUT, name))
+    except Exception as e: print("dxf export failed:", name, e)
+flat_dxf(torso_plate(), "torso_plate_piano.dxf")
+def side_plate_flat():   # left side plate unfolded: (Y, Z) outline in the XY plane, flange below the bend line (2 mm sheet, inner radius 2)
+    prof = box(-20.8, 8.0, TB_Z[1] + 0.05 - (20.0 - SP_X - SP_T) + 1.0, 112.6, 0, 2)
+    prof = prof.cut(cylZ(10.8, -1, 3, SH['y'], SH['z'])).cut(box(SH['y'] - st['conn'][1] - 0.6, SH['y'] - st['conn'][0] + 0.6, SH['z'] - st['conn'][2] - 0.6, SH['z'] + st['conn'][2] + 0.6, -1, 3))
+    for l in st['holes_b']:
+        for dz in (-st['hw'], st['hw']): prof = prof.cut(cylZ(1.1, -1, 3, SH['y'] - l, SH['z'] + dz))
+    for py, pz in ((-15.0, 92.0), (-6.5, 92.0), (-16.4, 106.3)): prof = prof.cut(cylZ(1.1, -1, 3, py, pz))
+    for py in (-15.0, 3.0): prof = prof.cut(cylZ(1.7, -1, 3, py, TB_Z[1] - 4.4))
+    return prof
+flat_dxf(side_plate_flat(), "shoulder_plate_piano.dxf")
 try:
     cq.exporters.export(cq.Workplane("XY").add(bracket_flat().faces("<Z").val()), os.path.join(OUT, "shoulder_bracket_piano.dxf"))
 except Exception as e: print("dxf export failed:", e)
