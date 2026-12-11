@@ -2,71 +2,74 @@
 
 Un piccolo robot cingolato economico per dare un corpo a un'intelligenza artificiale: si muove, vede, sente, parla, mostra emozioni e prende piccoli oggetti. Il "cervello" (visione, voce, LLM) gira su un server; a bordo c'è un ESP32 per riflessi e movimenti.
 
-Questo repository contiene il modello CAD parametrico completo (CadQuery) della **versione 5**, con verifiche automatiche, i file da stampare, la distinta dei componenti e le istruzioni di montaggio.
+Questo repository contiene il modello CAD parametrico completo (CadQuery) della **versione 6, "senso del corpo"**, con verifiche automatiche, i file da stampare, la distinta dei componenti e le istruzioni di montaggio. La versione 5 (servo economici senza ritorno) resta in `out5/` e in [`web/v5/`](web/v5/index.html).
 
 ## In breve
 
 | | |
 |---|---|
-| Dimensioni | circa 20 cm di altezza, 935 g con cavi |
-| Trazione | 2 cingoli larghi 36 mm, 2 motoriduttori N20 1:150 con encoder, circa 25 cm/s, gradini fino a 34 mm |
-| Braccia | 2 × 6 assi (spalla su/giù, apertura laterale, gomito, polso, rotazione, pinza a due dita), portata 157 mm, circa 38 g per mano con margine 2× |
+| Dimensioni | circa 20 cm di altezza, 1060 g con cavi |
+| Trazione | 2 cingoli larghi 36 mm (58 maglie, appoggio 88 mm), 2 motoriduttori N20 1:150 con encoder, circa 25 cm/s, gradini fino a 34 mm |
+| Braccia | 2 × 6 assi (spalla su/giù, apertura laterale, gomito, polso, rotazione, pinza a due dita), portata 170 mm, circa 77 g per mano con margine 2× |
+| Senso del corpo | 14 servo seriali Feetech con ritorno di posizione, carico e temperatura: STS3032 su collo, testa, spalle, aperture, gomiti; SCS0009 su polsi, rotazioni, pinze. Due bus separati |
 | Testa | display 2" con occhi animati, XIAO ESP32S3 Sense (camera + microfono), collo pan/tilt su cuscinetti e tubo in alluminio |
-| Sensori | 2 ToF anti-caduta, IMU MPU6050, altoparlante con ampli I2S |
-| Energia | 2S2P 18650 (43 Wh), circa 6–7 ore di uso normale |
-| Costo | circa 125 € di componenti, 46 file STL (181 pezzi) |
+| Sensori | flusso ottico PAA5100JE sotto il telaio (spostamento vero sul pavimento), encoder dei motori, 2 ToF (frontale e anti-caduta), IMU MPU6050, altoparlante con ampli I2S |
+| Energia | 2S2P 18650 (43 Wh), circa 6–7 ore di uso normale; servo su 2 regolatori Pololu da 6 V 5,5 A |
+| Costo | circa 326 € di componenti, 46 file STL (189 pezzi) |
 
 ## Contenuto
 
 | Percorso | Cosa contiene |
 |---|---|
-| `v5_head.py`, `v5_body.py`, `v5_tail.py` | sorgenti del modello: parametri, geometria e giunti, verifiche e report. **Modifica questi.** |
-| `bricio5_cad.py` | script completo, generato unendo i tre file sopra |
+| `v6_head.py`, `v6_body.py`, `v6_tail.py` | sorgenti del modello: parametri, geometria e giunti, verifiche e report. **Modifica questi.** |
+| `bricio6_cad.py` | script completo, generato unendo i tre file sopra |
 | `glb2json.py` | converte `bricio.glb` in `bricio.gltf.json` per il visualizzatore |
 | `DISTINTA.md` | componenti da comprare (misure, interassi, prezzi), pezzi da stampare, 13 passi di montaggio |
-| `out5/*.stl` | i pezzi da stampare, uno per file (`_sx` / `_dx` = sinistro / destro) |
-| `out5/bricio.glb` | il robot completo, apribile in qualsiasi visualizzatore 3D |
-| `out5/report.json` | tutti i risultati: collisioni, stabilità, coppie, alimentazione, distinta, passi di montaggio |
-| `out5/index.html` | visualizzatore interattivo: giunti, pose, montaggio passo per passo, pezzi isolati |
+| `out6/*.stl` | i pezzi da stampare, uno per file (`_sx` / `_dx` = sinistro / destro) |
+| `out6/bricio.glb` | il robot completo, apribile in qualsiasi visualizzatore 3D |
+| `out6/report.json` | tutti i risultati: collisioni, stabilità, coppie, alimentazione, distinta, passi di montaggio |
+| `out6/index.html` | visualizzatore interattivo: giunti, pose, montaggio passo per passo, pezzi isolati |
 | `web/index.html` | **la pagina completa in un solo file**: modello 3D e dati incorporati, si apre con un doppio clic |
-| `mkweb.py` | rigenera `web/index.html` da `out5/` |
+| `mkweb.py` | rigenera `web/index.html` da `out6/` (`python mkweb.py out5 web/v5/index.html` per la v5) |
 
 ## Vedere la pagina
 
 **Online:** https://jellero.github.io/bricio/web/
 
-Oppure scarica [`web/index.html`](web/index.html) e aprilo con un doppio clic: contiene tutto (modello 3D, verifiche, distinta, montaggio passo per passo). Serve solo la connessione a internet per la libreria three.js. Il file pesa circa 19 MB.
+Oppure scarica [`web/index.html`](web/index.html) e aprilo con un doppio clic: contiene tutto (modello 3D, verifiche, distinta, montaggio passo per passo). Serve solo la connessione a internet per la libreria three.js. Il file pesa circa 23 MB.
 
 ## Come rigenerarlo
 
 ```bash
 pip install cadquery
-cat v5_head.py v5_body.py v5_tail.py > bricio5_cad.py
-python bricio5_cad.py              # modello + tutte le verifiche (circa 30 minuti)
-GLB_ONLY=1 python bricio5_cad.py   # solo modello e STL, riusa report.json
-python glb2json.py out5
+cat v6_head.py v6_body.py v6_tail.py > bricio6_cad.py
+python bricio6_cad.py              # modello + tutte le verifiche (circa 40 minuti)
+GLB_ONLY=1 python bricio6_cad.py   # solo modello e STL, riusa report.json
+python glb2json.py out6
 python mkweb.py                    # pagina completa in web/index.html
 ```
 
 Per il visualizzatore serve un server locale (il browser non carica i file da `file://`):
 
 ```bash
-cd out5 && python -m http.server 8765
+cd out6 && python -m http.server 8765
 # apri http://localhost:8765/index.html
 ```
 
 ## Verifiche (ultima esecuzione)
 
-- **Collisioni:** 0 in tutte le 11 pose (riposo, presa, presa ruotata, mostra, saluta ×2, braccia su, braccia aperte, abbraccio, testa su, testa giù).
-- **Stabilità:** a riposo ribalta a 21° avanti, 31° indietro, 38° di lato. Caso peggiore, 50 g per mano all'altezza della camera: 14° avanti.
-- **Fissaggi:** ogni giunto ha perno, squadretta e viti modellati (pinza a presa diretta con settori dentati, perni stampati con vite su gomito e polso, linguette per tutti i servo).
-- **Coppie:** spalla, apertura e polso margine 1,7× con 50 g in mano, gomito 2,8×.
+- **Collisioni:** 0 tra 312 pezzi in tutte le 11 pose (riposo, presa, presa ruotata, mostra, saluta ×2, braccia su, braccia aperte, abbraccio, testa su, testa giù), viti, perni e squadrette comprese.
+- **Stabilità:** a riposo ribalta a 21° avanti, 32° indietro, 35° di lato. Caso peggiore, 50 g per mano all'altezza della camera: 14° avanti.
+- **Coppie (a stallo):** spalla e apertura margine 2,5× con 50 g in mano, gomito 4×, polso 3,6×. La coppia continua dell'STS3032 (1,5 kg·cm) è sotto quella che serve a braccio teso con 50 g (1,8): va bene per qualche secondo; il firmware legge la temperatura e appoggia il braccio.
+- **Fissaggi:** ogni giunto ha perno, squadretta e viti modellati.
 
 ## Da sapere prima di costruirlo
 
-- **Misura con il calibro** prima di stampare le sedi: interasse dei fori MG90S (circa 28 mm), fori del PCA9685 e del display, denti delle squadrette in alluminio. I cloni variano; in `DISTINTA.md` sono segnati "da misurare".
-- **Alimentazione dei servo:** i due MP1584 a 6 V danno circa 3,6 A continui, quindi per ora non più di 3–4 servo in movimento insieme. È previsto di sostituirli con un unico convertitore da 8–10 A. La batteria regge molto di più. Controlla che la protezione 2S che usi regga almeno 10 A in scarica.
-- **Testa girata di 90°:** non inclinarla oltre −30°, altrimenti tocca il polso sinistro con le braccia a riposo.
+- **STS3032:** non esiste un disegno ufficiale scaricabile; alette e fori sono modellati come l'MG90S (le misure del distributore coincidono). Misura il servo prima di stampare braccia e pancia.
+- **SCS0009:** sedi costruite sul modello STEP ufficiale (Waveshare SC09).
+- **Non mischiare STS e SCS sullo stesso bus:** hanno protocolli diversi. Bus A e bus B hanno ognuno il suo regolatore e il suo canale dell'ESP32.
+- **Flusso ottico:** controlla sul pezzo dove sta la lente del PAA5100JE e sposta la finestra nel fondo se serve.
+- **Testa girata di 90°:** non inclinarla oltre −30° con le braccia a riposo.
 
 ## Sistema di riferimento
 

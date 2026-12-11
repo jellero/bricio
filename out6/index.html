@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bricio v6, senso del corpo</title>
+<meta name="claude:search" content="Modello 3D interattivo di un piccolo robot cingolato con due braccia a servo seriali con ritorno di posizione e sforzo, e testa a display, con guida al montaggio passo per passo. Si ruota il modello, si muovono i giunti, si isolano i singoli pezzi da stampare e si leggono misure, interassi e prezzi dei componenti. Stile CAD pulito con pezzi crema, corallo e grigi, come un manuale di montaggio o un kit robotico.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tavola tecnica sobria, con un robot tenero al centro
+   IDEA: un foglio di disegno meccanico con cartiglio, che però si muove
+   PICTURE: il modello CAD vero, grande, articolato, con baricentro e poligono d'appoggio
+   COLOUR and TYPE: bianco, nero, rosso segnale; Archivo espanso per i numeri
+   LAYOUT: vista 3D in alto con i giunti accanto, poi tavole numeriche */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#111,#ddd);--soft:light-dark(#f2f2f2,#1b1b1b);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px);max-width:1340px;margin:0 auto}
+h1,h2,.num{font-family:Archivo,system-ui;font-stretch:112%;font-weight:800}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.1;margin:0 0 14px;border-top:4px solid var(--line);padding-top:12px}
+h3{font-size:15px;margin:14px 0 4px}
+p.lead{max-width:72ch;margin:0;color:var(--mut)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0;border:2px solid var(--line)}
+.view{position:relative;height:min(74vh,680px);min-height:380px;background:var(--soft)}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
+.tag{position:absolute;left:10px;bottom:8px;font-size:13px;color:var(--mut);pointer-events:none}
+#pick{position:absolute;right:10px;top:10px;max-width:calc(100% - 290px);background:var(--bg);border:1px solid var(--line);padding:4px 10px;font-size:14px;display:none}
+#live{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);padding:6px 10px;font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}
+#live b{font-size:15px}
+.side{border-left:2px solid var(--line);padding:12px 14px;overflow:auto;max-height:min(74vh,680px)}
+.side label.j{display:grid;grid-template-columns:5.2em 1fr 3.2em;align-items:center;gap:6px;font-size:14px}
+.side output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--red);height:30px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
+.chk input{width:18px;height:18px;accent-color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 14px Archivo,system-ui;min-height:44px;padding:0 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.asm{border:2px solid var(--line);border-top:0;padding:12px 16px}
+.asmbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.asmbar #anum{font:800 18px Archivo,system-ui;font-stretch:112%;min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+.asm h3{font-size:20px;margin:12px 0 4px}.asm p{max-width:80ch;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button,td button{min-height:32px;padding:0 10px;font-size:13px;border-width:1px}
+button.on{background:var(--red);border-color:var(--red);color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:4px solid var(--line);margin-top:22px}
+.kpi div{padding:12px 14px 14px 0;border-bottom:1px solid var(--line)}
+.kpi .num{font-size:clamp(28px,3.2vw,38px);line-height:1;display:block;white-space:nowrap}
+.kpi small{font-size:15px;font-weight:600}
+.kpi span{font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 48px}
+.ch{list-style:none;margin:0;padding:0}
+.ch li{display:grid;grid-template-columns:3.8em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft)}
+.ch b{display:block}
+.ch .num{font-size:28px;line-height:1;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--soft);vertical-align:top}
+th{border-bottom:2px solid var(--line);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;background:var(--ink);display:block}
+.ok{color:light-dark(#0a7a36,#5fd38a);font-weight:600}.bad{color:var(--red);font-weight:600}
+.note{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.side{border-left:0;border-top:2px solid var(--line);max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 20px}.view{height:62vh}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<section class="band">
+<h1>Bricio v6: il senso del corpo</h1>
+<p class="lead">Tutti i 14 servo sono seriali e dicono posizione, sforzo e temperatura: il robot sa dove sono le sue braccia, si accorge quando tocca il corpo, i cingoli o una persona, e si lascia muovere a mano per imparare un gesto. STS3032 su collo, spalle e gomiti, SCS0009 su polsi e pinze, due bus separati con un regolatore da 5,5 A ciascuno. Baricentro e ribaltamento si aggiornano mentre muovi i giunti.</p>
+</section>
+<section class="band" style="padding-top:0">
+<div class="stage">
+<div class="view" id="view"><div id="load">Caricamento modello…</div><div id="live"></div><div id="pick"></div><div class="tag">Trascina per ruotare · rotella o pizzico per zoom · tasto destro per spostare · clic su un pezzo per il nome</div></div>
+<div class="side" id="side"></div>
+</div>
+<div class="btns" id="poses">
+<button data-pose="riposo">Riposo</button><button data-pose="presa">Prendi da terra</button><button data-pose="mostra">Mostra alla camera</button><button data-pose="saluta">Saluta</button><button data-pose="braccia_aperte">Braccia aperte</button><button data-pose="abbraccio">Abbraccio</button><button data-pose="presa_ruotata">Pinza ruotata</button><button data-pose="braccia_su">Braccia su</button>
+<button id="bx" aria-pressed="false">Raggi X</button><button id="bshell" aria-pressed="false">Nascondi gusci</button><button id="bcog" aria-pressed="true">Baricentro</button><button id="bcab" aria-pressed="true">Cavi</button>
+</div>
+<div class="asm" id="asm"><div class="asmbar"><strong>Montaggio</strong><button id="aprev" aria-label="Passo precedente">◀</button><span id="anum">—</span><button id="anext" aria-label="Passo successivo">▶</button><button id="aall">Robot completo</button></div>
+<h3 id="atitle">Premi ▶ per montarlo passo per passo</h3><p id="atext">Ogni passo mostra i pezzi nuovi a colori pieni e quelli già montati in trasparenza. Clicca un pezzo nell’elenco per vederlo da solo.</p><p class="note" id="ahw"></p><div class="chips" id="aparts"></div></div>
+<div class="kpi" id="kpi"></div>
+</section>
+<section class="band grid2">
+<div><h2>Cosa è cambiato</h2><ul class="ch" id="changes"></ul></div>
+<div><h2>Braccia: coppie per giunto</h2><div class="scroll"><table id="arm"></table></div>
+<p class="note">Caso peggiore: braccio tutto disteso in orizzontale. "Oggetto max" lascia al servo un margine 2×.</p>
+<h2 style="margin-top:26px">Stabilità</h2><div class="scroll"><table id="stab"></table></div>
+<p class="note">Pendenza oltre la quale si ribalta. Appoggio: cingoli da Y <span id="supy"></span>, fianchi a ±<span id="supx"></span> mm.</p></div>
+</section>
+<section class="band grid2">
+<div><h2>Masse</h2><table id="mass"></table><h2 style="margin-top:26px">Autonomia</h2><table id="power"></table></div>
+<div><h2>Verifiche</h2><div id="inter"></div><h2 style="margin-top:26px">Trazione</h2><table id="drive"></table></div>
+</section>
+<section class="band"><h2>Parti da stampare, una per una</h2><div class="scroll"><table class="stack" id="bom"></table></div>
+<p class="note">Gli STL sono nella cartella del progetto (cad/out5). Cingoli: <span id="nl"></span> maglie da 6 mm per lato, larghe 36 mm, in TPU 95A con perni Ø1.8 mm.</p></section>
+<section class="band"><div><h2>Cablaggio</h2><div class="scroll"><table id="wires"></table></div><p class="note">Lunghezze misurate sul percorso del modello, aggiungi 30–40 mm per le asole ai giunti.</p></div></section><section class="band"><h2>Da comprare: misure e interassi verificati</h2><div class="scroll"><table class="stack" id="buy"></table></div><p class="note">Misure da datasheet e disegni dei produttori (Pololu, Adafruit, Waveshare, Seeed, EMAX) o dalle schede dei rivenditori. Dove i cloni variano c’è scritto: misura il tuo pezzo con il calibro prima di stampare le sedi. Prezzi indicativi da venditori online economici, dicembre 2026.</p></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES={core:'Telaio centrale',belly:'Pancia',wheel:'Ruota cingolo',b624:'Cuscinetto 624ZZ',axle:'Asse M4 + dado',spacer:'Distanziale',coupler:'Giunto 3→5 mm',link:'Maglia cingolo',motor:'Motoriduttore N20 1:150 + encoder',cell:'Cella 18650',foam:'Spessore schiuma',power:'Interruttore',esp32s3:'ESP32-S3 Zero',tb6612:'Driver motori TB6612FNG',bus:'Interfaccia bus servo (2 canali)',reg:'Regolatore 6 V Pololu D36V50F6',bms:'BMS 2S IP2326 (USB-C)',buck:'Buck',mpu6050:'IMU MPU6050',face:'Cornice faccia',eye:'Occhio (sul display)',smile:'Sorriso (sul display)',ear:'Orecchio',antenna:'Antennina',hubcap:'Coprimozzo',neck:'Collo',max98357a:'Ampli MAX98357A',vl53l0x:'ToF anti-caduta',optical:'Sensore flusso ottico PAA5100JE',speaker:'Altoparlante 28 mm',pan:'Piastra servo collo',bearing:'Cuscinetto',neck:'Collo',head:'Testa',tilt:'Supporto servo testa',display:'Display 2.0"',xiao:'XIAO ESP32S3 Sense',camera:'Camera OV3660',shoulder:'Staffa spalla',abd:'Apertura spalla',upper:'Braccio',forearm:'Avambraccio',elbow:'Squadretta gomito',pivot:'Perno interno',bolt:'Vite passante M2',grip:'Squadretta pinza',wrist:'Polso',roll:'Squadretta rotazione',hand:'Mano',finger:'Dito',tof:'ToF palmo',screws:'Viti e inserti',cable:'Cavo',arms:'Braccia (12 servo)'};
+const CABN={battery:'batteria',switch:'interruttore',power:'alimentazioni',servo:'linea 6 V servo',motor:'motore',core:'telaio → pancia',arm:'braccio',neck:'collo',head:'testa',display:'display'};
+const label=n=>{const p=n.split('_'),k=p[0];let s=NAMES[k]||n;if(k==='servo')s='Servo '+({pan:'collo STS3032',tilt:'testa STS3032',shoulder:'spalla STS3032',abd:'apertura spalla STS3032',elbow:'gomito STS3032',wrist:'polso SCS0009',roll:'rotazione polso SCS0009',grip:'pinza SCS0009'}[p[1]]||'');if(k==='cable')s='Cavo '+(CABN[p[1]]||p[1])+(p[2]==='loop'?' (asola spalla)':'');if(k==='buck')s='MP1584 a 5 V (logica)';if(k==='reg')s='Regolatore 6 V Pololu, bus '+(p[2]==='A'?'A (STS3032)':'B (SCS0009)');if(k==='antenna'&&p[1]==='ufl')s='Antenna u.FL';if(k==='belly'&&p[1]==='badge')s='Anello altoparlante';if(k==='neck'&&p[1]==='collar')s='Collare collo';if(k==='shoulder'&&p[1]==='hood')s='Spallina';if(k==='shoulder'&&p[1]==='horn')s='Squadretta spalla';if(k==='wrist'&&p[1]==='horn')s='Squadretta polso';if(k==='roll')s='Squadretta rotazione';if(k==='hand'&&p[1]==='cover')s='Mano, coperchio interno';if(k==='hand'&&p[1]==='body')s='Mano';if(k==='hand'&&p[1]==='spacer')s='Distanziale mano';if(k==='pivot'&&p[1]==='washer')s='Rondella perno';if(k==='pivot'&&p[1]==='screw')s='Vite M2 perno';if(k==='bolt')s=p[1]==='m2x35'?'Vite M2×35 mano':'Vite M2×25 braccio';if(k==='cable'&&p[1]==='hand')s=p[2]==='loop'?'Cavo bus pinza (asola rotazione)':'Cavo bus servo pinza';if(k==='eye'&&p[1]==='glint')s='Riflesso occhio (sul display)';if(k==='vl53l0x')s=p[1]==='front'?'ToF frontale VL53L0X':'ToF anti-caduta VL53L0X';if(k==='abd')s=p[1]==='horn'?'Squadretta apertura spalla':'Perno apertura spalla';if(k==='motor'&&p[1]==='clamp')s='Staffa motore';if(k==='core'&&p[1]==='tray')s='Ripiano schede';if(k==='core'&&p[1]==='lid')s='Coperchio telaio';if(k==='bearing')s='Cuscinetto '+({mr105:'MR105ZZ pignone','6800':'6800ZZ collo','683':'683ZZ tilt'}[p[1]]||'');if(k==='pan'&&p[1]==='horn')s='Squadretta alluminio pan';if(k==='tilt'&&p[1]==='pin')s='Perno M3 tilt';if(k==='tilt'&&p[1]==='horn')s='Squadretta alluminio tilt';if(k==='neck'&&p[1]==='tube')s='Tubo collo alluminio 10×8';if(k==='neck'&&p[1]==='coupler')s='Flangia collo';if(k==='wheel')s=(n.endsWith('_rt')&&/_L_/.test(n))||(n.endsWith('_ft')&&/_R_/.test(n))?'Ruota motrice':'Ruota folle';if(k==='finger'&&p[1]==='pad')s='Gommino dito';if(k==='wrist'&&p[1]==='block')s='Polso con sede rotazione';if(/_hf(_|$)/.test(n))s+=', metà davanti';if(/_hb(_|$)/.test(n))s+=', metà dietro';if(/_back(_|$)/.test(n))s+=', coperchio dietro';if(k==='motor'&&p[1]==='clamp')s='Staffa motore';if(k==='spacer')s='Distanziale ruota';if(/_L(_|$)/.test(n))s+=' sx';if(/_R(_|$)/.test(n))s+=' dx';return s};
+const view=$('#view');
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;view.prepend(R.domElement);
+const dark=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+R.setClearColor(dark()?0x1b1b1b:0xf2f2f2);
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,1,1,5000);
+S.add(new THREE.HemisphereLight(0xffffff,0x707888,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.7);dl.position.set(220,260,320);S.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,0.3);dl2.position.set(-200,-100,120);S.add(dl2);
+const grid=new THREE.GridHelper(400,40,0x9a9a9a,0xd0d0d0);grid.rotation.x=Math.PI/2;grid.material.transparent=true;grid.material.opacity=.45;S.add(grid);
+let tgt=new THREE.Vector3(0,0,100),th=2.5,ph=1.25,rad=720;
+function place(){cam.up.set(0,0,1);cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y-rad*Math.sin(ph)*Math.cos(th),tgt.z+rad*Math.cos(ph));cam.lookAt(tgt)}
+function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(view);
+let drag=null;const el=R.domElement;
+el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,b:e.button,m:0};el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.m+=Math.abs(dx)+Math.abs(dy);
+ if(drag.b===2||e.shiftKey){const k=rad/700,r=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);tgt.addScaledVector(r,-dx*k).addScaledVector(u,dy*k)}
+ else{th-=dx*.008;ph=Math.min(3.0,Math.max(.1,ph-dy*.008))}});
+el.addEventListener('pointerup',e=>{if(drag&&drag.m<4)pickAt(e);drag=null});
+el.addEventListener('contextmenu',e=>e.preventDefault());
+el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(1600,Math.max(120,rad*Math.exp(e.deltaY*.001)))},{passive:false});
+let pinch=0;el.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)rad=Math.min(1600,Math.max(120,rad*pinch/d));pinch=d}},{passive:true});el.addEventListener('touchend',()=>pinch=0);
+// joints: UI values; gripper "g" drives ga (+g) and gb (-g)
+const UI=[['Testa',[['pan','Collo',-90,90],['tilt','Testa',-35,20]]],['Braccio sinistro',[['shL','Spalla',-10,170],['abL','Apertura',-5,95],['elL','Gomito',-110,110],['wrL','Polso',-95,95],['roL','Rotazione',-90,90],['gL','Pinza',0,45]]],['Braccio destro',[['shR','Spalla',-10,170],['abR','Apertura',-5,95],['elR','Gomito',-110,110],['wrR','Polso',-95,95],['roR','Rotazione',-90,90],['gR','Pinza',0,45]]]];
+const val={pan:0,tilt:0,shL:108,abL:0,elL:80,wrL:-16,roL:0,gL:8,shR:108,abR:0,elR:80,wrR:-16,roR:0,gR:8};
+$('#side').innerHTML=UI.map(([h,js])=>`<div><h3>${h}</h3>${js.map(([k,l,a,b])=>`<label class="j">${l}<input type="range" id="j_${k}" min="${a}" max="${b}" value="${val[k]}"><output id="o_${k}"></output></label>`).join('')}</div>`).join('')+'<div><label class="chk"><input type="checkbox" id="twin" checked> Braccia gemelle</label></div>';
+const J={};let REP=null,anim=null,wave=null;
+const quat=(ax,deg)=>new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...ax),deg*Math.PI/180);
+function apply(k,v){const n=J[k];if(n)n.node.quaternion.copy(n.q0).multiply(quat(REP.joints[k].axis,v))}
+function setV(k,v){val[k]=v;const i=$('#j_'+k);if(i){i.value=v;$('#o_'+k).textContent=Math.round(v)+'°'}
+ if(!REP)return;if(k==='gL'||k==='gR'){const s=k[1];apply('ga'+s,v);apply('gb'+s,-v)}else apply(k,v)}
+UI.forEach(([,js])=>js.forEach(([k])=>{$('#o_'+k).textContent=val[k]+'°';$('#j_'+k).addEventListener('input',e=>{anim=null;wave=null;const v=+e.target.value;setV(k,v);
+ if($('#twin').checked&&/[LR]$/.test(k)&&k!=='pan'){const o=k.slice(0,-1)+(k.endsWith('L')?'R':'L');setV(o,/^ro/.test(k)?-v:v)}live()})}));
+const meshes=[],shells=[],cables=[];
+$('#bcab').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);cables.forEach(m=>m.visible=on)};
+$('#bx').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);meshes.forEach(m=>{const mt=m.material;mt.transparent=on||m.userData.a<1;mt.opacity=on?(m.userData.shell?.12:.6):m.userData.a;mt.depthWrite=!(on&&m.userData.shell)})};
+$('#bshell').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);shells.forEach(m=>m.visible=!on)};
+// CoG marker + support polygon
+const cogM=new THREE.Group();{const s=new THREE.Mesh(new THREE.SphereGeometry(4.5,20,14),new THREE.MeshBasicMaterial({color:0xe4002b,depthTest:false}));s.renderOrder=9;cogM.add(s);
+ const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-1)]),new THREE.LineDashedMaterial({color:0xe4002b,dashSize:3,gapSize:2,depthTest:false}));ln.renderOrder=9;cogM.add(ln);cogM.userData.ln=ln}
+S.add(cogM);const poly=new THREE.LineLoop(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xe4002b}));S.add(poly);
+$('#bcog').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);cogM.visible=poly.visible=on;$('#live').style.display=on?'':'none'};
+const partNode={};
+function live(){if(!REP||!REP.parts)return;let M=0;const c=new THREE.Vector3(),v=new THREE.Vector3();
+ S.updateMatrixWorld(true);
+ REP.parts.forEach(p=>{const n=partNode[p.n];if(!n)return;const pv=p.g==='base'?[0,0,0]:REP.joints[p.g].pivot;v.set(p.c[0]-pv[0],p.c[1]-pv[1],p.c[2]-pv[2]).applyMatrix4(n.matrixWorld);c.addScaledVector(v,p.m);M+=p.m});
+ c.multiplyScalar(1/M);cogM.position.copy(c);cogM.userData.ln.scale.set(1,1,c.z);cogM.userData.ln.computeLineDistances();
+ const s=REP.stability.support,deg=r=>(Math.atan2(r,c.z)*180/Math.PI).toFixed(1);
+ const f=deg(s.y_front-c.y),b=deg(c.y-s.y_rear),sd=deg(s.x-Math.abs(c.x));
+ $('#live').innerHTML=`<b>Baricentro</b> ${c.y.toFixed(1)} avanti · ${c.z.toFixed(1)} alto<br>Ribalta a: avanti <b class="${f<15?'bad':''}">${f}°</b> · indietro ${b}° · lato ${sd}°`}
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+function pickAt(e){const r=el.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0];const p=$('#pick');if(!h){p.style.display='none';return}p.textContent=label(h.object.userData.part);p.style.display='block'}
+function toPose(name,ms=900){const P=REP.poses[name];if(!P)return;const t={};Object.entries(P).forEach(([k,v])=>{if(/^ga/.test(k))t['g'+k[2]]=v;else if(!/^gb/.test(k))t[k]=v});anim={from:{...val},t,t0:performance.now(),ms}}
+$('#poses').addEventListener('click',e=>{const b=e.target.closest('[data-pose]');if(!b||!REP)return;wave=null;const n=b.dataset.pose;toPose(n);if(n==='saluta')wave={t0:performance.now()+900}});
+const ld=new THREE.GLTFLoader();
+Promise.all([fetch('report.json').then(r=>r.json()),new Promise((res,rej)=>ld.load('bricio.gltf.json',res,x=>{if(x.loaded)$('#load').textContent='Caricamento modello… '+(x.loaded/1048576).toFixed(1)+' MB'},rej))]).then(([rep,g])=>{
+ REP=rep;$('#load').remove();
+ const holder=new THREE.Group();holder.rotation.x=Math.PI/2;holder.add(g.scene);S.add(holder);   // undo the glTF Y-up root rotation
+ g.scene.traverse(o=>{if(rep.joints[o.name]&&!J[o.name]&&!o.isMesh)J[o.name]={node:o,q0:o.quaternion.clone()};
+  if(o.isMesh){meshes.push(o);let p=o;if(p.parent&&p.parent.name&&p.name.startsWith(p.parent.name+'_'))p=p.parent;while(p&&!(p.name&&!rep.joints[p.name]&&p.name!=='bricio'))p=p.parent;const part=(p||o).name;o.userData.part=part;partNode[part]=o;
+   const a=/^visor/.test(part)?.35:/^ear_cap/.test(part)?.85:1;o.userData.a=a;
+   o.material=new THREE.MeshStandardMaterial({color:o.material.color,roughness:/^visor/.test(part)?.1:.55,metalness:/motor|mr63|axle|bearing|tube/.test(part)?.5:.03,transparent:a<1,opacity:a,side:THREE.DoubleSide});
+   if(/^(belly|head_shell|core_lid|shoulder_hood|face_bezel)/.test(part)){o.userData.shell=true;shells.push(o)}if(/^cable/.test(part))cables.push(o)}});
+ Object.keys(val).forEach(k=>setV(k,val[k]));
+ if(rep.stability){const s=rep.stability.support;poly.geometry.setFromPoints([[s.x,s.y_rear],[s.x,s.y_front],[-s.x,s.y_front],[-s.x,s.y_rear]].map(([x,y])=>new THREE.Vector3(x,y,.3)))}
+ if(rep.mass)tables(rep);live();
+}).catch(err=>{$('#load').textContent='Modello non caricato: '+err});
+let ASM=-1,ISO=null;
+const hit=(part,prefs)=>prefs.some(p=>part===p||part.startsWith(p));
+function restore(){ASM=-1;ISO=null;const sh=$('#bshell').getAttribute('aria-pressed')==='true',cb=$('#bcab').getAttribute('aria-pressed')==='true';
+ meshes.forEach(m=>{m.visible=!((m.userData.shell&&sh)||(cables.includes(m)&&!cb));m.material.opacity=m.userData.a;m.material.transparent=m.userData.a<1;m.material.depthWrite=true});
+ $('#anum').textContent='—';document.querySelectorAll('[data-iso].on').forEach(b=>b.classList.remove('on'))}
+function frame(ms){const b=new THREE.Box3();ms.forEach(m=>b.expandByObject(m));if(b.isEmpty())return;const c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());tgt.copy(c);rad=Math.min(1600,Math.max(120,Math.max(z.x,z.y,z.z)*3.2))}
+function showStep(i){const st=REP.steps;ASM=Math.max(0,Math.min(st.length-1,i));ISO=null;
+ const done=st.slice(0,ASM).flatMap(s=>s.parts),now=st[ASM].parts,all=now.length===0;
+ meshes.forEach(m=>{const p=m.userData.part,n=all||hit(p,now),d=hit(p,done);m.visible=n||d;m.material.transparent=!n||m.userData.a<1;m.material.opacity=n?m.userData.a:.16;m.material.depthWrite=n});
+ $('#anum').textContent=`${ASM+1} / ${st.length}`;$('#atitle').textContent=st[ASM].title;$('#atext').textContent=st[ASM].text;$('#ahw').textContent=st[ASM].hw?'Viteria: '+st[ASM].hw:'';
+ const names=[...new Set(meshes.filter(m=>hit(m.userData.part,now)).map(m=>m.userData.part))];
+ const grp={};names.forEach(n=>{const l=label(n).replace(/ (sx|dx)$/,'');(grp[l]=grp[l]||[]).push(n)});
+ $('#aparts').innerHTML=Object.entries(grp).map(([l,ns])=>`<button data-iso="${esc(ns[0])}">${esc(l)}${ns.length>1?' ×'+ns.length:''}</button>`).join('');
+ if(!all)frame(meshes.filter(m=>m.visible));}
+function isolate(name,btn){if(ISO===name){restore();$('#pick').style.display='none';return}restore();ISO=name;const exact=meshes.some(m=>m.userData.part===name);
+ const ms=meshes.filter(m=>exact?m.userData.part===name:m.userData.part.startsWith(name));meshes.forEach(m=>m.visible=ms.includes(m));frame(ms);
+ if(btn)btn.classList.add('on');$('#pick').textContent=label(ms[0]?ms[0].userData.part:name)+(ms.length>1&&!exact?' ×'+ms.length:'')+' · clicca di nuovo per tornare';$('#pick').style.display='block';$('#view').scrollIntoView({behavior:'smooth',block:'center'})}
+function asmInit(r){if(!r.steps)return;$('#anext').onclick=()=>showStep(ASM+1);$('#aprev').onclick=()=>showStep(ASM<0?0:ASM-1);$('#aall').onclick=()=>{restore();tgt.set(0,0,100);rad=720;$('#atitle').textContent='Robot completo';$('#atext').textContent='';$('#ahw').textContent='';$('#aparts').innerHTML=''};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-iso]');if(b&&REP)isolate(b.dataset.iso,b)})}
+function tables(r){
+ const m=r.mass,st=r.stability.poses,a=r.arm,d=r.drive,pw=r.power;
+ $('#kpi').innerHTML=[[m.total.toFixed(0),'g','massa totale, cavi compresi'],[a.dof,'assi','per braccio + pinza'],[a.torques.sh.max_obj_2x,'g','oggetto max (margine 2×)'],[a.grip_force_N,'N','forza per dito'],[pw.pack_Wh,'Wh','batteria 2S2P'],[r.cost_eur,'€','costo pezzi stimato']].map(([v,u,l])=>`<div><span class="num">${esc(v)}<small> ${u}</small></span><span>${l}</span></div>`).join('');
+ const JN={sh:'Spalla avanti/indietro (STS3032)',ab:'Apertura spalla (STS3032)',el:'Gomito (STS3032)',wr:'Polso (SCS0009)'};
+ $('#arm').innerHTML='<tr><th>Giunto</th><th class="n">Vuoto</th><th class="n">Con 50 g</th><th class="n">Servo</th><th class="n">Margine</th><th class="n">Oggetto max</th></tr>'+Object.entries(a.torques).map(([k,t])=>`<tr><td>${JN[k]}</td><td class="n">${t.empty} kg·cm</td><td class="n">${t.g50}</td><td class="n">${t.servo}</td><td class="n ${t.margin50<2?'bad':''}">${t.margin50}×</td><td class="n">${t.max_obj_2x} g</td></tr>`).join('')+
+  `<tr><td>Rotazione polso (SCS0009)</td><td class="n" colspan="5">${esc(a.roll_torque_kgcm)} kg·cm su 2.3</td></tr><tr><td>Pinza (SCS0009, ingranaggi 1:1, a stallo)</td><td class="n" colspan="5">${a.grip_force_N} N per dito · apertura ${a.grip_open_mm} mm</td></tr><tr><td>Lunghezze</td><td class="n" colspan="5">${a.L1} + ${a.L2} + ${a.LG} = ${a.reach} mm · massa braccio ${a.arm_mass_g} g</td></tr><tr><td>Presa da terra</td><td class="n" colspan="5">a ${a.pick.y} mm davanti, pinza inclinata ${a.pick.grip_abs}°</td></tr>`;
+ const SN={braccia_aperte:'Braccia aperte',riposo:'Riposo',presa:'Presa a terra',presa_2x50g:'… con 2 oggetti da 50 g',mostra:'Mostra alla camera',mostra_2x50g:'… con 2 oggetti da 50 g',braccia_su:'Braccia su'};
+ $('#stab').innerHTML='<tr><th>Posa</th><th class="n">Avanti</th><th class="n">Indietro</th><th class="n">Lato</th></tr>'+Object.entries(st).map(([k,t])=>`<tr><td>${SN[k]||k}</td><td class="n ${t.forward<15?'bad':''}">${t.forward}°</td><td class="n ${t.backward<15?'bad':''}">${t.backward}°</td><td class="n">${t.side}°</td></tr>`).join('');
+ const s=r.stability.support;$('#supy').textContent=`${s.y_rear} a ${s.y_front} mm`;$('#supx').textContent=s.x;
+ const mx=Math.max(...m.breakdown.map(x=>x[1]));
+ $('#mass').innerHTML='<tr><th>Gruppo</th><th class="n">g</th><th style="width:40%"></th></tr>'+m.breakdown.slice(0,14).map(([k,v])=>`<tr><td>${esc(k==='cell'?'Celle 18650 (4)':k==='link'?'Maglie cingoli (100)':k==='wheel'?'Ruote (8)':k==='servo'?'Servo collo e testa':k==='cable'?'Cavi':NAMES[k]||k)}</td><td class="n">${v}</td><td><span class="bar" style="width:${(v/mx*100).toFixed(1)}%"></span></td></tr>`).join('');
+ $('#power').innerHTML=`<tr><td>Batteria ${esc(pw.pack)}</td><td class="n">${pw.pack_Wh} Wh</td></tr><tr><td>Linee</td><td class="n">${esc(pw.rails.logic)} · ${esc(pw.rails.servo)}</td></tr><tr><td>Consumo medio (WiFi + camera, guida e gesti leggeri)</td><td class="n">${pw.avg_W} W</td></tr><tr><td>Picco totale</td><td class="n">${pw.peak_A_5V6V} A</td></tr><tr><td>Autonomia tipica</td><td class="n">${pw.hours} h</td></tr>`;
+ const g=r.ground,bad=Object.entries(g).filter(([,v])=>v[1]<0.5),I=r.interferences;
+ $('#inter').innerHTML=(I.length?`<p class="bad">${I.length} interferenze</p><div class="scroll"><table><tr><th>Posa</th><th>Pezzi</th><th class="n">mm³</th></tr>${I.map(i=>`<tr><td>${esc(i.pose)}</td><td>${esc(label(i.a))} ↔ ${esc(label(i.b))}</td><td class="n">${i.vol}</td></tr>`).join('')}</table></div>`:`<p class="ok">Nessuna compenetrazione tra ${r.parts.length} pezzi in ${Object.keys(r.poses).length} pose.</p>`)+
+  `<p>${bad.length?`<span class="bad">Tocca terra in: ${bad.map(([k])=>esc(k)).join(', ')}</span>`:'<span class="ok">Niente tocca il pavimento</span> tranne i cingoli, in tutte le pose.'}</p>`;
+ $('#drive').innerHTML=`<tr><td>Modulo cingolo (L × A × larghezza)</td><td class="n">${d.track_length} × ${d.track_height} × ${d.track_width} mm</td></tr><tr><td>Gradino superabile (stima)</td><td class="n">≈ ${d.obstacle_mm} mm</td></tr><tr><td>Luce sotto il telaio / spazio tra cingolo e telaio</td><td class="n">${d.core_clearance} / ${d.gap} mm</td></tr><tr><td>Motori</td><td class="n">${esc(d.motor)}</td></tr><tr><td>Maglie per cingolo</td><td class="n">${d.track_links} × 6 mm</td></tr><tr><td>Passo ruote / carreggiata</td><td class="n">${d.wheelbase} / ${d.track_gauge} mm</td></tr><tr><td>Velocità a ${d.rpm} rpm</td><td class="n">${d.speed_mm_s} mm/s</td></tr><tr><td>Coppia per girare sul posto</td><td class="n">${d.pivot_turn_torque_per_motor_kgcm} kg·cm</td></tr><tr><td>Coppia continua per motore</td><td class="n">${d.n20_rated_torque_kgcm} kg·cm</td></tr>`;
+ $('#nl').textContent=d.track_links;
+ $('#wires').innerHTML='<tr><th>Fascio</th><th>Conduttori</th><th class="n">AWG</th><th class="n">mm</th></tr>'+r.cables.map(c=>`<tr><td>${esc(label(c.name))}</td><td>${esc(c.conductors)}</td><td class="n">${c.awg}</td><td class="n">${c.length_mm}</td></tr>`).join('');
+ $('#buy').innerHTML='<thead><tr><th>Componente</th><th>Q.tà</th><th>Dove</th><th>Misure reali</th><th>Fori / interfaccia</th><th>Verifica</th><th class="n">≈ €</th><th></th></tr></thead><tbody>'+r.bom_buy.map(([n,q,w,p,d,h,v,pre])=>`<tr><td>${esc(n)}</td><td>${q}</td><td>${esc(w)}</td><td>${esc(d)}</td><td>${esc(h)}</td><td class="${/misur|variano|scegliere|verificare/.test(v)?'bad':''}">${esc(v)}</td><td class="n">${(q*p).toFixed(1)}</td><td>${pre?`<button data-iso="${esc(pre)}">isola</button>`:''}</td></tr>`).join('')+`<tr><td><b>Totale</b></td><td></td><td></td><td></td><td></td><td></td><td class="n"><b>${r.cost_eur}</b></td><td></td></tr></tbody>`;
+ $('#bom').innerHTML='<thead><tr><th>File STL</th><th>Pezzo</th><th>Q.tà</th><th>Materiale</th><th class="n">g</th><th>Come stamparlo</th><th></th></tr></thead><tbody>'+r.print_parts.map(c=>`<tr><td>${esc(c.stl)}.stl</td><td>${esc(label(c.part).replace(/ (sx|dx)$/,'')+(/_sx$/.test(c.stl)?' sinistro':/_dx$/.test(c.stl)?' destro':''))}</td><td>${c.qty}</td><td>${esc(c.mat)}</td><td class="n">${c.g}</td><td>${esc(c.note)}</td><td><button data-iso="${esc(c.part)}">isola</button></td></tr>`).join('')+'</tbody>';
+ asmInit(r);
+}
+const CHANGES=[
+['◎','Servo che sentono','Al posto di MG90S ed ES9051, servo seriali Feetech: STS3032 (4,5 kg·cm) su collo, testa, spalle, aperture e gomiti, SCS0009 (2,3 kg·cm) su polsi, rotazioni e pinze. Ognuno restituisce posizione, carico e temperatura: urti, peso in mano e movimenti insegnati a mano senza sensori in più.'],
+['⇄','Due bus, un cavo per braccio','I servo sono collegati in catena. STS e SCS parlano protocolli diversi, quindi stanno su due bus separati dall\'ESP32 (UART1 e UART2) con un\'interfaccia half-duplex a 2 canali al posto del PCA9685. Nel braccio passano 6 fili invece di un fascio.'],
+['⚡','Alimentazione vera per i servo','Due regolatori Pololu D36V50F6 da 6 V e 5,5 A, uno per bus, al posto dei due MP1584: tutti i servo possono muoversi insieme.'],
+['⟷','Base più lunga, ribalta meno','Ruote basse a ±44 mm invece di ±38 (appoggio 88 mm), ruote alte spostate di pari passo per tenere lo stesso angolo sugli ostacoli, 58 maglie per lato, batteria 6 mm più indietro. A riposo ribalta a 21° invece di 17°, mostrando 50 g per mano alla camera a 14° invece di 10°.'],
+['◡','Braccia più morbide e leggere','Raccordi da 5 mm sull\'avambraccio e 3 mm sul braccio, pareti da 1,2 mm (3 passate): 10–13% di materiale in meno, stessi pezzi e stesse viti.'],
+['⌖','Sente il pavimento','Un sensore di flusso ottico PAA5100JE sotto il telaio misura lo spostamento vero sul pavimento, come un mouse. Confrontato con gli encoder dei cingoli dice se il robot sta slittando o è incastrato.'],
+['↔','Avambraccio, polso e mano ridisegnati','Le sedi sono costruite sul modello STEP ufficiale dell\'SCS0009. Avambraccio spesso come il braccio, blocco polso più profondo, mano più grande (35 × 29 mm) con viti M2×35 a dado incassato. Braccio: 46 + 42 + 72 mm (era 46 + 38 + 63).'],
+['✓','Ogni giunto ha il suo fissaggio','Revisione di tutti i movimenti. Pinza rifatta: il dito A è sulla squadretta del servo, il dito B su una vite passante M2, settori dentati in presa, coperchio laterale avvitato. Gomito e polso girano su perni stampati Ø5 con vite e rondella. I servo delle braccia sono avvitati su linguette, le squadrette di spalla e polso hanno il loro spazio. Nel collo il perno della testa entra per 6 mm in un inserto e due grani bloccano il tubo.'],
+['10','Collo rinforzato','Tubo in alluminio 10×8 su due cuscinetti 6800 impilati nella pancia: il servo dà solo la rotazione, la flessione la prendono i cuscinetti. Squadrette in alluminio su pan e tilt, perno M3 con cuscinetto sul lato opposto della testa.'],
+['◠','Spalle a vista','Niente guscio sulle spalle: staffa e servo restano a vista, un pezzo in meno da stampare. L\'asola dei cavi va protetta con una guaina a spirale.']];
+$('#changes').innerHTML=CHANGES.map(([n,t,d])=>`<li><span class="num">${esc(n)}</span><div><b>${esc(t)}</b>${esc(d)}</div></li>`).join('');
+function loop(t){requestAnimationFrame(loop);
+ if(anim){const k=Math.min(1,(t-anim.t0)/anim.ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;Object.keys(anim.t).forEach(j=>setV(j,anim.from[j]+(anim.t[j]-anim.from[j])*e));live();if(k>=1)anim=null}
+ else if(wave&&t>wave.t0){setV('roR',Math.sin((t-wave.t0)/200)*50);live()}
+ place();R.render(S,cam)}
+size();requestAnimationFrame(loop);
+}
+</script>
+</body></html>
