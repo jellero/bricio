@@ -353,7 +353,7 @@ add("mpu6050", box(-38.3, -17.8, 10.5, 26.1, EL_Z, EL_Z + 1.6), (0.30, 0.18, 0.5
 add("max98357a", box(18.0, 37.4, 10.5, 28.3, EL_Z, EL_Z + 3.0), (0.30, 0.18, 0.50), mass=1.2)
 yfw = BE['d'] / 2 - P['wall']
 add("vl53l0x_front", box(-6.35, 6.35, yfw - 3.2, yfw - 0.2, Z_TOF - 9.0, Z_TOF + 4.0), C_BLK, mass=0.6)
-add("speaker_28mm", cylY(14.0, yfw - 5.0, yfw - 0.3, 0, Z_SPK), C_BLK, mass=3.5)
+add("speaker_28mm", cylY(14.0, yfw - 6.0, yfw - 1.3, 0, Z_SPK), C_BLK, mass=3.5)
 # torso skeleton, base: 2 mm aluminium plate bolted to the core (4 M3), carries the electronics and the frame; speaker cup + ToF holder printed on it
 def torso_plate():
     zp0, zp1 = TB_Z
@@ -368,10 +368,15 @@ def torso_plate():
 add("torso_plate", torso_plate(), C_METAL, kind="print", mat="Al", export="torso_plate")
 def speaker_bracket():
     zp1 = TB_Z[1]
-    cup = cylY(15.4, yfw - 7.0, yfw - 1.1, 0, Z_SPK).cut(cylY(14.15, yfw - 5.1, yfw + 1, 0, Z_SPK)).cut(cylY(10.5, yfw - 8, yfw, 0, Z_SPK))   # speaker cup
+    cup = cylY(15.4, yfw - 8.0, yfw - 0.9, 0, Z_SPK).cut(cylY(14.15, yfw - 6.1, yfw + 1, 0, Z_SPK)).cut(cylY(10.5, yfw - 9, yfw, 0, Z_SPK))   # speaker cup
+    rot = lambda w, a: w.rotate((0, 0, Z_SPK), (0, 1, Z_SPK), a)
+    for a in (0, 120, 240):                                                                            # snap fit: 3 lips over the speaker rim...
+        cup = cup.union(rot(box(-2.6, 2.6, yfw - 1.3, yfw - 0.5, Z_SPK + 13.3, Z_SPK + 15.4), a))
+    for a in (60, 180, 300):                                                                           # ...and 3 slots that let the cup flex
+        cup = cup.cut(rot(box(-0.6, 0.6, yfw - 4.5, yfw + 1, Z_SPK + 13.9, Z_SPK + 15.8), a))
     cup = cup.cut(box(-6.7, 6.7, yfw - 3.4, yfw + 1, Z_TOF - 9.2, Z_TOF + 5))                          # notch: the ToF board sits on the cup rim
     for sx in (-1, 1):
-        cup = cup.union(box(sx * 13.0, sx * 17.5, 22.5, yfw - 5.1, zp1 + 0.05, Z_SPK - 0.6))                   # 2 posts down to the plate
+        cup = cup.union(box(sx * 13.0, sx * 17.5, 22.5, yfw - 6.1, zp1 + 0.05, Z_SPK - 0.6))                   # 2 posts down to the plate
         for py in (24.5, 26.5): cup = cup.cut(cylZ(0.8, zp1 - 1, zp1 + 7, sx * 15.25, py))
     tab = box(-11.0, 11.0, yfw - 7.0, yfw - 3.4, Z_SPK + 14.0, Z_TOF + 6.0)                              # front ToF holder above the cup
     for hx in (-10.0, 10.0): tab = tab.cut(cylY(0.8, yfw - 8, yfw, hx, Z_TOF))
@@ -1070,7 +1075,7 @@ STEPS = [
   f"Ogni ruota folle ha 2 cuscinetti 624: vite M4×50 da dentro il telaio, distanziale, ruota, dado autobloccante. Le ruote motrici vanno sul giunto da 5 mm con 2 grani. Unisci {NL} maglie per lato con spezzoni di filamento da 36 mm (scalda le punte per ribattere). La ruota folle in basso davanti scorre nell'asola: tirala per tendere il cingolo. Coprimozzi a pressione.", f"6 viti M4×50, 6 dadi, 4 grani M3, {2 * NL} perni"),
  ("Coperchi del telaio", ["core_lid"], "Coprono davanti e dietro le zone dei motori. Due viti M2 ciascuno.", "4 viti M2×8"),
  ("Scheletro del busto", ["torso_plate", "speaker_bracket", "shoulder_plate", "pan_deck", "neck_housing", "servo_shoulder", "servo_pan", "spring_comp", "bearing_6800", "mpu6050", "speaker_28mm", "vl53l0x_front", "max98357a", "reg_6v", "cable_power", "cable_servo", "cable_neck_base", "screws"],
-  "Lo scheletro porta tutto, il guscio della pancia niente. Piastra base in alluminio sul telaio con 4 viti M3 negli inserti. Sopra: i due regolatori, uno per lato, l'IMU e l'ampli su distanziali in nylon M2.5 (l'alluminio conduce); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra nella tazza (una goccia di colla sul bordo), il ToF frontale si avvita sulla linguetta sopra. Pareti in alluminio: ogni servo spalla si avvita sulla sua parete con 4 viti M2 nella faccia posteriore; tra le pareti la piastra stampata del servo collo (2 viti M2 per lato) e in alto la sede in alluminio dei due 6800ZZ (1 vite M2 per lato). Le linguette delle pareti si avvitano alla piastra base con 2 viti M3 e dado per lato. Molle: gancio basso nell'aggancio del telaio, filo Dyneema dal gancio alto al perno a spalla avvitato nella squadretta folle del servo spalla (perno in alto con il braccio giù).", "8 viti M3×8 (4 con dado), 18 viti M2×6, 2 viti a spalla M2.5, 12 distanziali in nylon M2.5"),
+  "Lo scheletro porta tutto, il guscio della pancia niente. Piastra base in alluminio sul telaio con 4 viti M3 negli inserti. Sopra: i due regolatori, uno per lato, l'IMU e l'ampli su distanziali in nylon M2.5 (l'alluminio conduce); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti in alluminio: ogni servo spalla si avvita sulla sua parete con 4 viti M2 nella faccia posteriore; tra le pareti la piastra stampata del servo collo (2 viti M2 per lato) e in alto la sede in alluminio dei due 6800ZZ (1 vite M2 per lato). Le linguette delle pareti si avvitano alla piastra base con 2 viti M3 e dado per lato. Molle: gancio basso nell'aggancio del telaio, filo Dyneema dal gancio alto al perno a spalla avvitato nella squadretta folle del servo spalla (perno in alto con il braccio giù).", "8 viti M3×8 (4 con dado), 18 viti M2×6, 2 viti a spalla M2.5, 12 distanziali in nylon M2.5"),
  ("Guscio della pancia", ["belly_main", "belly_badge", "neck_collar"],
   "Il guscio non regge niente: si infila dall'alto sopra lo scheletro, le squadrette delle spalle passano dai fori laterali e la sede del collo esce dal foro in alto. Il collare corallo lo blocca con 2 viti M2 nella flangia della sede del collo. Per aprirlo bastano queste 2 viti (più le 4 del coperchio posteriore).", "2 viti M2×8"),
  ("Coperchio posteriore della pancia", ["belly_back", "bus_interface", "esp32s3", "cable_arm_base"],

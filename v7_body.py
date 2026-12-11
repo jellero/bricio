@@ -217,7 +217,7 @@ add("mpu6050", box(-38.3, -17.8, 10.5, 26.1, EL_Z, EL_Z + 1.6), (0.30, 0.18, 0.5
 add("max98357a", box(18.0, 37.4, 10.5, 28.3, EL_Z, EL_Z + 3.0), (0.30, 0.18, 0.50), mass=1.2)
 yfw = BE['d'] / 2 - P['wall']
 add("vl53l0x_front", box(-6.35, 6.35, yfw - 3.2, yfw - 0.2, Z_TOF - 9.0, Z_TOF + 4.0), C_BLK, mass=0.6)
-add("speaker_28mm", cylY(14.0, yfw - 5.0, yfw - 0.3, 0, Z_SPK), C_BLK, mass=3.5)
+add("speaker_28mm", cylY(14.0, yfw - 6.0, yfw - 1.3, 0, Z_SPK), C_BLK, mass=3.5)
 # torso skeleton, base: 2 mm aluminium plate bolted to the core (4 M3), carries the electronics and the frame; speaker cup + ToF holder printed on it
 def torso_plate():
     zp0, zp1 = TB_Z
@@ -232,10 +232,15 @@ def torso_plate():
 add("torso_plate", torso_plate(), C_METAL, kind="print", mat="Al", export="torso_plate")
 def speaker_bracket():
     zp1 = TB_Z[1]
-    cup = cylY(15.4, yfw - 7.0, yfw - 1.1, 0, Z_SPK).cut(cylY(14.15, yfw - 5.1, yfw + 1, 0, Z_SPK)).cut(cylY(10.5, yfw - 8, yfw, 0, Z_SPK))   # speaker cup
+    cup = cylY(15.4, yfw - 8.0, yfw - 0.9, 0, Z_SPK).cut(cylY(14.15, yfw - 6.1, yfw + 1, 0, Z_SPK)).cut(cylY(10.5, yfw - 9, yfw, 0, Z_SPK))   # speaker cup
+    rot = lambda w, a: w.rotate((0, 0, Z_SPK), (0, 1, Z_SPK), a)
+    for a in (0, 120, 240):                                                                            # snap fit: 3 lips over the speaker rim...
+        cup = cup.union(rot(box(-2.6, 2.6, yfw - 1.3, yfw - 0.5, Z_SPK + 13.3, Z_SPK + 15.4), a))
+    for a in (60, 180, 300):                                                                           # ...and 3 slots that let the cup flex
+        cup = cup.cut(rot(box(-0.6, 0.6, yfw - 4.5, yfw + 1, Z_SPK + 13.9, Z_SPK + 15.8), a))
     cup = cup.cut(box(-6.7, 6.7, yfw - 3.4, yfw + 1, Z_TOF - 9.2, Z_TOF + 5))                          # notch: the ToF board sits on the cup rim
     for sx in (-1, 1):
-        cup = cup.union(box(sx * 13.0, sx * 17.5, 22.5, yfw - 5.1, zp1 + 0.05, Z_SPK - 0.6))                   # 2 posts down to the plate
+        cup = cup.union(box(sx * 13.0, sx * 17.5, 22.5, yfw - 6.1, zp1 + 0.05, Z_SPK - 0.6))                   # 2 posts down to the plate
         for py in (24.5, 26.5): cup = cup.cut(cylZ(0.8, zp1 - 1, zp1 + 7, sx * 15.25, py))
     tab = box(-11.0, 11.0, yfw - 7.0, yfw - 3.4, Z_SPK + 14.0, Z_TOF + 6.0)                              # front ToF holder above the cup
     for hx in (-10.0, 10.0): tab = tab.cut(cylY(0.8, yfw - 8, yfw, hx, Z_TOF))

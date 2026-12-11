@@ -93,7 +93,7 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `shoulder_bracket_sx.stl` | 1 | Al | 19.8 | alluminio 5052 2 mm: taglio CNC della sagoma piana (shoulder_bracket_piano.dxf), poi piega a U |
 | `shoulder_plate.stl` | 2 | Al | 7.3 | alluminio 2 mm: taglio CNC (shoulder_plate_piano.dxf, specchiare per il destro), piega a 90° della linguetta in basso |
 | `spacer.stl` | 6 | PETG | 0.1 | PETG 100% |
-| `speaker_bracket.stl` | 1 | PETG | 3.4 | PETG, di schiena, supporti sotto la tazza |
+| `speaker_bracket.stl` | 1 | PETG | 3.3 | PETG, di schiena, supporti sotto la tazza |
 | `sprocket.stl` | 2 | PETG | 9.2 | PETG 50%, di fianco |
 | `torso_plate.stl` | 1 | Al | 14.9 | alluminio 2 mm: taglio CNC della sagoma piana (torso_plate_piano.dxf) |
 | `track_link.stl` | 138 | TPU | 0.8 | TPU 95A, 4 pareti, a lotti da 25 |
@@ -141,7 +141,7 @@ Coprono davanti e dietro le zone dei motori. Due viti M2 ciascuno.
 
 ### 6. Scheletro del busto
 
-Lo scheletro porta tutto, il guscio della pancia niente. Piastra base in alluminio sul telaio con 4 viti M3 negli inserti. Sopra: i due regolatori, uno per lato, l'IMU e l'ampli su distanziali in nylon M2.5 (l'alluminio conduce); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra nella tazza (una goccia di colla sul bordo), il ToF frontale si avvita sulla linguetta sopra. Pareti in alluminio: ogni servo spalla si avvita sulla sua parete con 4 viti M2 nella faccia posteriore; tra le pareti la piastra stampata del servo collo (2 viti M2 per lato) e in alto la sede in alluminio dei due 6800ZZ (1 vite M2 per lato). Le linguette delle pareti si avvitano alla piastra base con 2 viti M3 e dado per lato. Molle: gancio basso nell'aggancio del telaio, filo Dyneema dal gancio alto al perno a spalla avvitato nella squadretta folle del servo spalla (perno in alto con il braccio giù).
+Lo scheletro porta tutto, il guscio della pancia niente. Piastra base in alluminio sul telaio con 4 viti M3 negli inserti. Sopra: i due regolatori, uno per lato, l'IMU e l'ampli su distanziali in nylon M2.5 (l'alluminio conduce); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti in alluminio: ogni servo spalla si avvita sulla sua parete con 4 viti M2 nella faccia posteriore; tra le pareti la piastra stampata del servo collo (2 viti M2 per lato) e in alto la sede in alluminio dei due 6800ZZ (1 vite M2 per lato). Le linguette delle pareti si avvitano alla piastra base con 2 viti M3 e dado per lato. Molle: gancio basso nell'aggancio del telaio, filo Dyneema dal gancio alto al perno a spalla avvitato nella squadretta folle del servo spalla (perno in alto con il braccio giù).
 
 *Viteria:* 8 viti M3×8 (4 con dado), 18 viti M2×6, 2 viti a spalla M2.5, 12 distanziali in nylon M2.5
 
