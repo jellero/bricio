@@ -131,9 +131,7 @@ BOM = [
  ("Squadretta folle posteriore per STS3215", 8, "lato opposto all'uscita di ogni STS3215", 1.5, "disco Ø20, 4 fori a 7 mm dal centro", "si avvita sul perno posteriore del servo", "inclusa in alcune confezioni: controlla prima di ordinarla", "horn_elbow_idler"),
  ("Molla a trazione Ø5, filo 0.8 mm inox, ≈0.5 N/mm", 2, "compensazione del peso del braccio (dentro la pancia)", 0.5, "corpo ≈16 mm + ganci", "precarico ≈15 N; filo Dyneema Ø1 dal gancio al perno", "da scegliere su catalogo molle", "spring_comp"),
  ("Vite a spalla M2.5 × 4 (perno della molla)", 2, "squadretta folle del servo spalla, a 7 mm dal centro", 0.2, "", "", "standard", "spring_pin"),
- ("Lamiera di alluminio 5052 spessore 2 mm", 1, "scheletro: piastra base, 2 pareti spalle, 2 staffe spalla (CNC, pieghe a 90°)", 18.0, "lastra 300 × 300 mm", "", "standard", "shoulder_bracket"),
- ("Blocchetto di alluminio 6061 30 × 30 × 15 mm", 1, "sede dei cuscinetti del collo, fresata al CNC", 3.0, "", "", "standard", "neck_housing"),
- ("Distanziali in nylon M2.5 × 4 mm", 12, "schede sulla piastra in alluminio", 0.1, "", "isolano le schede dall'alluminio", "standard", "torso_plate"),
+ ("Lamiera di alluminio 5052 spessore 2 mm", 1, "2 staffe spalla, tagliate al CNC e piegate a U", 4.0, "2 sagome ≈ 70 × 120 mm", "", "standard", "shoulder_bracket"),
  ("Acrilico fumé 2 mm", 1, "visiera, tagliata al CNC", 2.0, "72 × 52 mm, raggio 14", "biadesivo trasparente sul piano della faccia", "standard", "visor"),
  ("Vite M3 × 14 + inserto a caldo M3", 1, "perno tilt (6 mm nel blocco a T)", 0.15, "", "gira nel 683ZZ", "standard", "tilt_pin"),
  ("Grano M3 × 4", 2, "tubo collo: flangia e blocco a T", 0.05, "", "", "standard", "neck_tblock"),
@@ -160,7 +158,7 @@ report['cost_eur'] = round(sum(r[1] * r[3] for r in BOM), 0)
 PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "PETG, piatto", "core_lid": "PETG o PLA crema, faccia sopra in basso",
          "motor_clamp": "PETG 100%", "spacer": "PETG 100%", "sprocket": "PETG 50%, di fianco", "idler": "PETG 50%, di fianco", "track_link": "TPU 95A, 4 pareti, a lotti da 25",
          "hubcap": "PLA corallo", "belly_main": "PLA crema, apertura dietro sul piatto, supporti", "belly_back": "PLA crema, faccia esterna sul piatto",
-         "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "alluminio 2 mm: taglio CNC della sagoma piana (torso_plate_piano.dxf)", "shoulder_plate": "alluminio 2 mm: taglio CNC (shoulder_plate_piano.dxf, specchiare per il destro), piega a 90° della linguetta in basso", "neck_housing": "alluminio 6061 fresato da blocco 30 × 30 × 15 mm: sede dei 6800ZZ a h7, fori M2", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
+         "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "PETG, di piatto con le nervature in basso, 5 perimetri, 40% gyroid", "shoulder_plate": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid", "neck_housing": "PETG, ponte sul piatto e sede dei cuscinetti in alto, 5 perimetri, sede a misura (prova con un cuscinetto)", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
          "head_shell_main": "PLA crema, apertura dietro sul piatto, supporti", "head_shell_back": "PLA crema", "visor": "acrilico fumé 2 mm: taglio CNC della sagoma e del foro, bordi lucidati", "ear": "PLA corallo",
          "antenna": "PLA corallo", "head_frame": "PETG 100%, piastra frontale sul piatto", "finger_a": "PETG 100%, di piatto (ingranaggio a settore)", "finger_b": "PETG 100%, di piatto (ingranaggio a settore)", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
 def pnote(k):
@@ -187,7 +185,7 @@ STEPS = [
   f"Ogni ruota folle ha 2 cuscinetti 624: vite M4×50 da dentro il telaio, distanziale, ruota, dado autobloccante. Le ruote motrici vanno sul giunto da 5 mm con 2 grani. Unisci {NL} maglie per lato con spezzoni di filamento da 36 mm (scalda le punte per ribattere). La ruota folle in basso davanti scorre nell'asola: tirala per tendere il cingolo. Coprimozzi a pressione.", f"6 viti M4×50, 6 dadi, 4 grani M3, {2 * NL} perni"),
  ("Coperchi del telaio", ["core_lid"], "Coprono davanti e dietro le zone dei motori. Due viti M2 ciascuno.", "4 viti M2×8"),
  ("Scheletro del busto", ["torso_plate", "speaker_bracket", "shoulder_plate", "pan_deck", "neck_housing", "servo_shoulder", "servo_pan", "spring_comp", "bearing_6800", "mpu6050", "speaker_28mm", "vl53l0x_front", "max98357a", "reg_6v", "cable_power", "cable_servo", "cable_neck_base", "screws"],
-  "Lo scheletro porta tutto, il guscio della pancia niente. Piastra base in alluminio sul telaio con 4 viti M3 negli inserti. Sopra: i due regolatori, uno per lato, l'IMU e l'ampli su distanziali in nylon M2.5 (l'alluminio conduce); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti in alluminio: ogni servo spalla si avvita sulla sua parete con 4 viti M2 nella faccia posteriore; tra le pareti la piastra stampata del servo collo (2 viti M2 per lato) e in alto la sede in alluminio dei due 6800ZZ (1 vite M2 per lato). Le linguette delle pareti si avvitano alla piastra base con 2 viti M3 e dado per lato. Molle: gancio basso nell'aggancio del telaio, filo Dyneema dal gancio alto al perno a spalla avvitato nella squadretta folle del servo spalla (perno in alto con il braccio giù).", "8 viti M3×8 (4 con dado), 18 viti M2×6, 2 viti a spalla M2.5, 12 distanziali in nylon M2.5"),
+  "Lo scheletro porta tutto, il guscio della pancia niente; è tutto stampato in PETG, con nervature triangolari dove serve rigidezza. Piastra base sul telaio con 4 viti M3 negli inserti (teste incassate). Sopra: i due regolatori, uno per lato, l'IMU e l'ampli avvitati sulle torrette stampate (viti M2.5 autofilettanti); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti: prima avvita ogni servo spalla sulla sua parete (4 viti M2×10 dall'interno), poi avvita le due pareti alla piastra base da sotto (2 viti M2.5 per parete). Il servo collo si avvita da sotto alla sua piastra (2 viti M2), la piastra scende dall'alto nelle guide delle pareti; il ponte del collo, con i due 6800ZZ, si appoggia sopra le pareti, blocca la piastra e si avvita alle pareti con 2 viti M2 per lato.", "4 viti M3×8, 4 viti M2.5×10, 12 viti M2.5×6 autofilettanti, 8 viti M2×10, 10 viti M2×6, 2 viti a spalla M2.5"),
  ("Guscio della pancia", ["belly_main", "belly_badge", "neck_collar"],
   "Il guscio non regge niente: si infila dall'alto sopra lo scheletro, le squadrette delle spalle passano dai fori laterali e la sede del collo esce dal foro in alto. Il collare corallo lo blocca con 2 viti M2 nella flangia della sede del collo. Per aprirlo bastano queste 2 viti (più le 4 del coperchio posteriore).", "2 viti M2×8"),
  ("Coperchio posteriore della pancia", ["belly_back", "bus_interface", "esp32s3", "cable_arm_base"],
@@ -227,19 +225,6 @@ def bracket_flat():
         sl = sl.cut(cylZ(1.35, -1, 3, 7.0 * math.cos(math.radians(45 + 90 * a)), SH['z'] + 7.0 * math.sin(math.radians(45 + 90 * a))))
     sl = sl.cut(cylZ(2.2, -1, 3, 0, SH['z']))
     return sl.translate((0, -SH['z'], 0))
-def flat_dxf(solid_wp, name):
-    try: cq.exporters.export(cq.Workplane("XY").add(solid_wp.faces("<Z").val()), os.path.join(OUT, name))
-    except Exception as e: print("dxf export failed:", name, e)
-flat_dxf(torso_plate(), "torso_plate_piano.dxf")
-def side_plate_flat():   # left side plate unfolded: (Y, Z) outline in the XY plane, flange below the bend line (2 mm sheet, inner radius 2)
-    prof = box(-20.8, 8.0, TB_Z[1] + 0.05 - (20.0 - SP_X - SP_T) + 1.0, 112.6, 0, 2)
-    prof = prof.cut(cylZ(10.8, -1, 3, SH['y'], SH['z'])).cut(box(SH['y'] - st['conn'][1] - 0.6, SH['y'] - st['conn'][0] + 0.6, SH['z'] - st['conn'][2] - 0.6, SH['z'] + st['conn'][2] + 0.6, -1, 3))
-    for l in st['holes_b']:
-        for dz in (-st['hw'], st['hw']): prof = prof.cut(cylZ(1.1, -1, 3, SH['y'] - l, SH['z'] + dz))
-    for py, pz in ((-15.0, 92.0), (-6.5, 92.0), (-16.4, 106.3)): prof = prof.cut(cylZ(1.1, -1, 3, py, pz))
-    for py in (-15.0, 3.0): prof = prof.cut(cylZ(1.7, -1, 3, py, TB_Z[1] - 4.4))
-    return prof
-flat_dxf(side_plate_flat(), "shoulder_plate_piano.dxf")
 try:
     cq.exporters.export(cq.Workplane("XY").add(bracket_flat().faces("<Z").val()), os.path.join(OUT, "shoulder_bracket_piano.dxf"))
 except Exception as e: print("dxf export failed:", e)

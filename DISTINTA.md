@@ -24,9 +24,7 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Squadretta folle posteriore per STS3215 | 8 | lato opposto all'uscita di ogni STS3215 | disco Ø20, 4 fori a 7 mm dal centro | si avvita sul perno posteriore del servo | inclusa in alcune confezioni: controlla prima di ordinarla | 12.0 |
 | Molla a trazione Ø5, filo 0.8 mm inox, ≈0.5 N/mm | 2 | compensazione del peso del braccio (dentro la pancia) | corpo ≈16 mm + ganci | precarico ≈15 N; filo Dyneema Ø1 dal gancio al perno | da scegliere su catalogo molle | 1.0 |
 | Vite a spalla M2.5 × 4 (perno della molla) | 2 | squadretta folle del servo spalla, a 7 mm dal centro |  |  | standard | 0.4 |
-| Lamiera di alluminio 5052 spessore 2 mm | 1 | scheletro: piastra base, 2 pareti spalle, 2 staffe spalla (CNC, pieghe a 90°) | lastra 300 × 300 mm |  | standard | 18.0 |
-| Blocchetto di alluminio 6061 30 × 30 × 15 mm | 1 | sede dei cuscinetti del collo, fresata al CNC |  |  | standard | 3.0 |
-| Distanziali in nylon M2.5 × 4 mm | 12 | schede sulla piastra in alluminio |  | isolano le schede dall'alluminio | standard | 1.2 |
+| Lamiera di alluminio 5052 spessore 2 mm | 1 | 2 staffe spalla, tagliate al CNC e piegate a U | 2 sagome ≈ 70 × 120 mm |  | standard | 4.0 |
 | Acrilico fumé 2 mm | 1 | visiera, tagliata al CNC | 72 × 52 mm, raggio 14 | biadesivo trasparente sul piano della faccia | standard | 2.0 |
 | Vite M3 × 14 + inserto a caldo M3 | 1 | perno tilt (6 mm nel blocco a T) |  | gira nel 683ZZ | standard | 0.1 |
 | Grano M3 × 4 | 2 | tubo collo: flangia e blocco a T |  |  | standard | 0.1 |
@@ -47,11 +45,11 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Inserti a caldo M2/M2.5/M3 + viti (M2 × 6 per gli STS3215, M2.5 × 6 per le squadrette) | 110 |  |  |  | standard | 5.5 |
 | Cavo siliconico + connettori JST/Dupont | 1 | vedi tabella cablaggio |  |  |  | 4.0 |
 | Filamento: PLA crema e corallo, PETG crema e grigio, TPU 95A | 1 | circa 750 g |  |  |  | 14.0 |
-| **Totale** | | | | | | **408.0** |
+| **Totale** | | | | | | **390.0** |
 
 ## Da stampare e da fresare
 
-51 file in `out7/`, 217 pezzi, circa 506 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
+51 file in `out7/`, 217 pezzi, circa 532 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
 
 | File | Q.tà | Materiale | g | Come stamparlo |
 |---|---:|---|---:|---|
@@ -86,16 +84,16 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `motor_clamp.stl` | 2 | PETG | 0.6 | PETG 100% |
 | `neck_collar.stl` | 1 | PLA | 1.8 | PLA corallo |
 | `neck_coupler.stl` | 1 | PETG | 0.5 | PETG 100% |
-| `neck_housing.stl` | 1 | Al | 9.3 | alluminio 6061 fresato da blocco 30 × 30 × 15 mm: sede dei 6800ZZ a h7, fori M2 |
+| `neck_housing.stl` | 1 | PETG | 4.0 | PETG, ponte sul piatto e sede dei cuscinetti in alto, 5 perimetri, sede a misura (prova con un cuscinetto) |
 | `neck_tblock.stl` | 1 | PETG | 1.6 | PETG 100% |
-| `pan_deck.stl` | 1 | PETG | 1.2 | PETG 100%, di piatto |
+| `pan_deck.stl` | 1 | PETG | 1.7 | PETG 100%, di piatto |
 | `shoulder_bracket_dx.stl` | 1 | Al | 19.8 | alluminio 5052 2 mm: taglio CNC della sagoma piana (shoulder_bracket_piano.dxf), poi piega a U |
 | `shoulder_bracket_sx.stl` | 1 | Al | 19.8 | alluminio 5052 2 mm: taglio CNC della sagoma piana (shoulder_bracket_piano.dxf), poi piega a U |
-| `shoulder_plate.stl` | 2 | Al | 7.3 | alluminio 2 mm: taglio CNC (shoulder_plate_piano.dxf, specchiare per il destro), piega a 90° della linguetta in basso |
+| `shoulder_plate.stl` | 2 | PETG | 4.1 | PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid |
 | `spacer.stl` | 6 | PETG | 0.1 | PETG 100% |
-| `speaker_bracket.stl` | 1 | PETG | 3.3 | PETG, di schiena, supporti sotto la tazza |
+| `speaker_bracket.stl` | 1 | PETG | 3.2 | PETG, di schiena, supporti sotto la tazza |
 | `sprocket.stl` | 2 | PETG | 9.2 | PETG 50%, di fianco |
-| `torso_plate.stl` | 1 | Al | 14.9 | alluminio 2 mm: taglio CNC della sagoma piana (torso_plate_piano.dxf) |
+| `torso_plate.stl` | 1 | PETG | 13.4 | PETG, di piatto con le nervature in basso, 5 perimetri, 40% gyroid |
 | `track_link.stl` | 138 | TPU | 0.8 | TPU 95A, 4 pareti, a lotti da 25 |
 | `upper_arm_hb_dx.stl` | 1 | PETG | 6.0 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `upper_arm_hb_sx.stl` | 1 | PETG | 6.0 | PETG, piano di taglio sul piatto, 4 pareti 40% |
@@ -141,9 +139,9 @@ Coprono davanti e dietro le zone dei motori. Due viti M2 ciascuno.
 
 ### 6. Scheletro del busto
 
-Lo scheletro porta tutto, il guscio della pancia niente. Piastra base in alluminio sul telaio con 4 viti M3 negli inserti. Sopra: i due regolatori, uno per lato, l'IMU e l'ampli su distanziali in nylon M2.5 (l'alluminio conduce); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti in alluminio: ogni servo spalla si avvita sulla sua parete con 4 viti M2 nella faccia posteriore; tra le pareti la piastra stampata del servo collo (2 viti M2 per lato) e in alto la sede in alluminio dei due 6800ZZ (1 vite M2 per lato). Le linguette delle pareti si avvitano alla piastra base con 2 viti M3 e dado per lato. Molle: gancio basso nell'aggancio del telaio, filo Dyneema dal gancio alto al perno a spalla avvitato nella squadretta folle del servo spalla (perno in alto con il braccio giù).
+Lo scheletro porta tutto, il guscio della pancia niente; è tutto stampato in PETG, con nervature triangolari dove serve rigidezza. Piastra base sul telaio con 4 viti M3 negli inserti (teste incassate). Sopra: i due regolatori, uno per lato, l'IMU e l'ampli avvitati sulle torrette stampate (viti M2.5 autofilettanti); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti: prima avvita ogni servo spalla sulla sua parete (4 viti M2×10 dall'interno), poi avvita le due pareti alla piastra base da sotto (2 viti M2.5 per parete). Il servo collo si avvita da sotto alla sua piastra (2 viti M2), la piastra scende dall'alto nelle guide delle pareti; il ponte del collo, con i due 6800ZZ, si appoggia sopra le pareti, blocca la piastra e si avvita alle pareti con 2 viti M2 per lato.
 
-*Viteria:* 8 viti M3×8 (4 con dado), 18 viti M2×6, 2 viti a spalla M2.5, 12 distanziali in nylon M2.5
+*Viteria:* 4 viti M3×8, 4 viti M2.5×10, 12 viti M2.5×6 autofilettanti, 8 viti M2×10, 10 viti M2×6, 2 viti a spalla M2.5
 
 ### 7. Guscio della pancia
 

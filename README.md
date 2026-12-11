@@ -13,7 +13,7 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 | Braccia | 2 × 6 assi: spalla, apertura, gomito e polso su **STS3215** (16,5 kg·cm a 6 V), rotazione del polso su SCS0009, pinza su STS3032. Portata 209 mm. Molla di compensazione sulla spalla, staffa spalla in alluminio 2 mm (CNC) |
 | Pinza | 3 dita (pollice contro due) a punta tonda con gommini, circa 18 N per dito, apertura 46 mm |
 | Senso del corpo | tutti i servo sono seriali con ritorno di posizione, carico e temperatura; bus ST (STS3215 + STS3032) e bus SC (SCS0009) |
-| Scheletro e gusci | busto: piastra base e pareti delle spalle in alluminio 2 mm (CNC), sede del collo in alluminio fresato; testa: scheletro in PETG. Portano servo, cuscinetti, elettronica, altoparlante, sensori, display, camera. I gusci di pancia e testa non sono strutturali e si tolgono con 2 viti |
+| Scheletro e gusci | scheletro stampato in PETG con nervature triangolari: nel busto piastra base da 4 mm, pareti delle spalle da 4,6 mm, ponte del collo con i due cuscinetti; nella testa telaio per servo, display, XIAO e camera. I gusci di pancia e testa non sono strutturali e si tolgono con 2 viti |
 | Testa | display 2,4" ILI9341 dietro una visiera in acrilico fumé (CNC), XIAO ESP32S3 Sense (camera + microfono) |
 | Sensori | flusso ottico PAA5100JE, encoder dei motori, 2 ToF (frontale e anti-caduta), IMU MPU6050, altoparlante con ampli I2S |
 | Energia | 2S2P 18650 (43 Wh), circa 6 ore di uso normale; servo su 2 regolatori Pololu da 6 V 5,5 A, uno per lato |
@@ -70,7 +70,7 @@ cd out7 && python -m http.server 8765
 - **STS3215:** sedi costruite sul modello STEP ufficiale del braccio SO-ARM100. Usa la versione 7,4 V alimentata a 6 V (16,5 kg·cm invece di 19,5).
 - **STS3032:** non esiste un disegno ufficiale scaricabile; alette e fori sono modellati come l'MG90S. Misura il servo prima di stampare testa e mano.
 - **Display 2,4":** verifica sul modulo dove cade l'area attiva rispetto ai fori prima di tagliare la visiera.
-- **Pezzi in alluminio:** sagome piane in `out7/*_piano.dxf` (staffa spalla e parete spalla sono per il lato sinistro, specchiale per il destro). Piega con raggio interno 2 mm. Le schede vanno su distanziali in nylon: l'alluminio conduce.
+- **Staffe delle spalle:** sono gli unici pezzi in alluminio (2 mm). La sagoma piana è in `out7/shoulder_bracket_piano.dxf`, per il lato sinistro: specchiala per il destro. Piega con raggio interno 2 mm.
 - **Non mischiare STS e SCS sullo stesso bus:** hanno protocolli diversi.
 - **Testa girata di 90° con le braccia a riposo:** non inclinarla oltre −20°.
 

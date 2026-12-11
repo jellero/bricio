@@ -2079,7 +2079,7 @@
    "g": "base",
    "m": 13.22,
    "c": [
-    -0.0,
+    0.0,
     -32.88,
     97.28
    ]
@@ -2089,7 +2089,7 @@
    "g": "base",
    "m": 29.46,
    "c": [
-    0.0,
+    -0.0,
     13.6,
     102.85
    ]
@@ -2190,28 +2190,28 @@
    "m": 3.5,
    "c": [
     0.0,
-    31.35,
+    30.35,
     88.0
    ]
   },
   {
    "n": "torso_plate",
    "g": "base",
-   "m": 14.87,
+   "m": 13.44,
    "c": [
     0.0,
-    -0.05,
-    67.05
+    -0.67,
+    68.16
    ]
   },
   {
    "n": "speaker_bracket",
    "g": "base",
-   "m": 3.39,
+   "m": 3.25,
    "c": [
     -0.0,
-    27.91,
-    92.15
+    27.8,
+    93.39
    ]
   },
   {
@@ -2267,41 +2267,41 @@
   {
    "n": "shoulder_plate_L",
    "g": "base",
-   "m": 7.34,
+   "m": 4.11,
    "c": [
-    11.45,
-    -7.17,
-    85.85
+    9.57,
+    -7.25,
+    89.66
    ]
   },
   {
    "n": "shoulder_plate_R",
    "g": "base",
-   "m": 7.34,
+   "m": 4.11,
    "c": [
-    -11.45,
-    -7.17,
-    85.85
+    -9.57,
+    -7.25,
+    89.66
    ]
   },
   {
    "n": "pan_deck",
    "g": "base",
-   "m": 1.24,
+   "m": 1.74,
    "c": [
-    0.0,
-    -9.63,
-    93.73
+    -0.0,
+    -10.02,
+    98.51
    ]
   },
   {
    "n": "neck_housing",
    "g": "base",
-   "m": 9.28,
+   "m": 4.04,
    "c": [
-    -0.0,
-    -4.07,
-    115.49
+    0.0,
+    -4.0,
+    116.13
    ]
   },
   {
@@ -3456,7 +3456,7 @@
   }
  ],
  "mass": {
-  "total": 1572.6,
+  "total": 1559.8,
   "breakdown": [
    [
     "arms",
@@ -3512,15 +3512,7 @@
    ],
    [
     "neck",
-    19.2
-   ],
-   [
-    "torso",
-    14.9
-   ],
-   [
-    "shoulder",
-    14.7
+    14.0
    ],
    [
     "reg",
@@ -3531,6 +3523,10 @@
     13.9
    ],
    [
+    "torso",
+    13.4
+   ],
+   [
     "cable",
     9.7
    ],
@@ -3539,12 +3535,16 @@
     8.5
    ],
    [
+    "shoulder",
+    8.2
+   ],
+   [
     "xiao",
     7.0
    ],
    [
     "speaker",
-    6.9
+    6.8
    ],
    [
     "hubcap",
@@ -3564,7 +3564,7 @@
    ],
    [
     "pan",
-    3.2
+    3.7
    ],
    [
     "bms",
@@ -3638,68 +3638,68 @@
    "riposo": {
     "cog": [
      0.2,
-     12.9,
-     95.9
+     13.0,
+     96.0
     ],
-    "forward": 26.2,
-    "backward": 37.2,
+    "forward": 26.1,
+    "backward": 37.3,
     "side": 32.1
    },
    "presa": {
     "cog": [
      0.2,
-     22.4,
-     80.6
+     22.6,
+     80.5
     ],
-    "forward": 25.0,
-    "backward": 45.6,
+    "forward": 24.9,
+    "backward": 45.7,
     "side": 36.8
    },
    "presa_2x50g": {
     "cog": [
      0.2,
-     28.2,
-     76.5
+     28.5,
+     76.4
     ],
-    "forward": 22.5,
-    "backward": 49.1,
-    "side": 38.2
+    "forward": 22.4,
+    "backward": 49.2,
+    "side": 38.3
    },
    "mostra": {
     "cog": [
      0.2,
-     22.3,
-     83.1
+     22.5,
+     83.0
     ],
-    "forward": 24.4,
-    "backward": 44.7,
+    "forward": 24.3,
+    "backward": 44.8,
     "side": 36.0
    },
    "mostra_2x50g": {
     "cog": [
      0.2,
-     28.4,
+     28.7,
      89.0
     ],
-    "forward": 19.5,
-    "backward": 44.8,
+    "forward": 19.4,
+    "backward": 44.9,
     "side": 34.1
    },
    "braccia_su": {
     "cog": [
      0.2,
-     19.3,
+     19.4,
      96.7
     ],
-    "forward": 22.8,
-    "backward": 39.3,
+    "forward": 22.7,
+    "backward": 39.4,
     "side": 31.9
    },
    "braccia_aperte": {
     "cog": [
      0.2,
-     2.6,
-     81.7
+     2.7,
+     81.6
     ],
     "forward": 35.1,
     "backward": 37.5,
@@ -3812,7 +3812,7 @@
   "track_links": 69,
   "wheelbase": 120.0,
   "track_gauge": 85.0,
-  "pivot_turn_torque_per_motor_kgcm": 0.498,
+  "pivot_turn_torque_per_motor_kgcm": 0.494,
   "n20_rated_torque_kgcm": 0.6,
   "motor": "N20 1:150 HP 6 V con encoder (stallo \u22482.4 kg\u00b7cm)",
   "track_width": 36.0,
@@ -4226,32 +4226,12 @@
   [
    "Lamiera di alluminio 5052 spessore 2 mm",
    1,
-   "scheletro: piastra base, 2 pareti spalle, 2 staffe spalla (CNC, pieghe a 90\u00b0)",
-   18.0,
-   "lastra 300 \u00d7 300 mm",
+   "2 staffe spalla, tagliate al CNC e piegate a U",
+   4.0,
+   "2 sagome \u2248 70 \u00d7 120 mm",
    "",
    "standard",
    "shoulder_bracket"
-  ],
-  [
-   "Blocchetto di alluminio 6061 30 \u00d7 30 \u00d7 15 mm",
-   1,
-   "sede dei cuscinetti del collo, fresata al CNC",
-   3.0,
-   "",
-   "",
-   "standard",
-   "neck_housing"
-  ],
-  [
-   "Distanziali in nylon M2.5 \u00d7 4 mm",
-   12,
-   "schede sulla piastra in alluminio",
-   0.1,
-   "",
-   "isolano le schede dall'alluminio",
-   "standard",
-   "torso_plate"
   ],
   [
    "Acrilico fum\u00e9 2 mm",
@@ -4454,7 +4434,7 @@
    ""
   ]
  ],
- "cost_eur": 408.0,
+ "cost_eur": 390.0,
  "print_parts": [
   {
    "stl": "antenna",
@@ -4707,10 +4687,10 @@
   {
    "stl": "neck_housing",
    "qty": 1,
-   "mat": "Al",
-   "g": 9.3,
+   "mat": "PETG",
+   "g": 4.0,
    "part": "neck_housing",
-   "note": "alluminio 6061 fresato da blocco 30 \u00d7 30 \u00d7 15 mm: sede dei 6800ZZ a h7, fori M2"
+   "note": "PETG, ponte sul piatto e sede dei cuscinetti in alto, 5 perimetri, sede a misura (prova con un cuscinetto)"
   },
   {
    "stl": "neck_tblock",
@@ -4724,7 +4704,7 @@
    "stl": "pan_deck",
    "qty": 1,
    "mat": "PETG",
-   "g": 1.2,
+   "g": 1.7,
    "part": "pan_deck",
    "note": "PETG 100%, di piatto"
   },
@@ -4747,10 +4727,10 @@
   {
    "stl": "shoulder_plate",
    "qty": 2,
-   "mat": "Al",
-   "g": 7.3,
+   "mat": "PETG",
+   "g": 4.1,
    "part": "shoulder_plate_L",
-   "note": "alluminio 2 mm: taglio CNC (shoulder_plate_piano.dxf, specchiare per il destro), piega a 90\u00b0 della linguetta in basso"
+   "note": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid"
   },
   {
    "stl": "spacer",
@@ -4764,7 +4744,7 @@
    "stl": "speaker_bracket",
    "qty": 1,
    "mat": "PETG",
-   "g": 3.3,
+   "g": 3.2,
    "part": "speaker_bracket",
    "note": "PETG, di schiena, supporti sotto la tazza"
   },
@@ -4779,10 +4759,10 @@
   {
    "stl": "torso_plate",
    "qty": 1,
-   "mat": "Al",
-   "g": 14.9,
+   "mat": "PETG",
+   "g": 13.4,
    "part": "torso_plate",
-   "note": "alluminio 2 mm: taglio CNC della sagoma piana (torso_plate_piano.dxf)"
+   "note": "PETG, di piatto con le nervature in basso, 5 perimetri, 40% gyroid"
   },
   {
    "stl": "track_link",
@@ -4950,8 +4930,8 @@
     "cable_neck_base",
     "screws"
    ],
-   "text": "Lo scheletro porta tutto, il guscio della pancia niente. Piastra base in alluminio sul telaio con 4 viti M3 negli inserti. Sopra: i due regolatori, uno per lato, l'IMU e l'ampli su distanziali in nylon M2.5 (l'alluminio conduce); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti in alluminio: ogni servo spalla si avvita sulla sua parete con 4 viti M2 nella faccia posteriore; tra le pareti la piastra stampata del servo collo (2 viti M2 per lato) e in alto la sede in alluminio dei due 6800ZZ (1 vite M2 per lato). Le linguette delle pareti si avvitano alla piastra base con 2 viti M3 e dado per lato. Molle: gancio basso nell'aggancio del telaio, filo Dyneema dal gancio alto al perno a spalla avvitato nella squadretta folle del servo spalla (perno in alto con il braccio gi\u00f9).",
-   "hw": "8 viti M3\u00d78 (4 con dado), 18 viti M2\u00d76, 2 viti a spalla M2.5, 12 distanziali in nylon M2.5"
+   "text": "Lo scheletro porta tutto, il guscio della pancia niente; \u00e8 tutto stampato in PETG, con nervature triangolari dove serve rigidezza. Piastra base sul telaio con 4 viti M3 negli inserti (teste incassate). Sopra: i due regolatori, uno per lato, l'IMU e l'ampli avvitati sulle torrette stampate (viti M2.5 autofilettanti); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti: prima avvita ogni servo spalla sulla sua parete (4 viti M2\u00d710 dall'interno), poi avvita le due pareti alla piastra base da sotto (2 viti M2.5 per parete). Il servo collo si avvita da sotto alla sua piastra (2 viti M2), la piastra scende dall'alto nelle guide delle pareti; il ponte del collo, con i due 6800ZZ, si appoggia sopra le pareti, blocca la piastra e si avvita alle pareti con 2 viti M2 per lato.",
+   "hw": "4 viti M3\u00d78, 4 viti M2.5\u00d710, 12 viti M2.5\u00d76 autofilettanti, 8 viti M2\u00d710, 10 viti M2\u00d76, 2 viti a spalla M2.5"
   },
   {
    "title": "Guscio della pancia",
@@ -6334,7 +6314,7 @@
   ],
   "torso_plate": [
    "print",
-   "Al"
+   "PETG"
   ],
   "speaker_bracket": [
    "print",
@@ -6362,11 +6342,11 @@
   ],
   "shoulder_plate_L": [
    "print",
-   "Al"
+   "PETG"
   ],
   "shoulder_plate_R": [
    "print",
-   "Al"
+   "PETG"
   ],
   "pan_deck": [
    "print",
@@ -6374,7 +6354,7 @@
   ],
   "neck_housing": [
    "print",
-   "Al"
+   "PETG"
   ],
   "servo_pan_sts3032": [
    "buy",

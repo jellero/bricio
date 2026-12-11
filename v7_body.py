@@ -180,9 +180,29 @@ X_SC = BE['w'] / 2 - 2.4 - ST_T               # shoulder STS3215 mid-plane |X|: 
 
 # ---------------------------------------------------------------- BELLY (sits on the core, above the tracks)
 Z_SPK = 50.0 + DZ; Z_TOF = 73.0 + DZ
-TB_Z = (CORE['z1'] + 0.05, CORE['z1'] + 2.05)   # torso base plate: 2 mm aluminium (CNC) right on the core, under the open bottom of the belly shell
-EL_Z = BE['z0'] + 6.4                            # electronics on nylon standoffs above the plate
-SP_X, SP_T = 9.6, 2.0                            # aluminium side plates of the shoulder/neck frame: inner face |X|, thickness
+TB_Z = (CORE['z1'] + 0.05, CORE['z1'] + 4.05)   # torso base plate: 4 mm printed PETG with a triangular rib grid underneath, right on the core
+EL_Z = BE['z0'] + 6.4                            # electronics on printed bosses above the plate
+SP_X, SP_T = 7.0, 4.6                            # printed side walls of the shoulder/neck frame: inner face |X|, thickness (outer face = shoulder servo rear face)
+GR_X = SP_X + 1.2                                # depth of the deck guide grooves in the walls
+def tri_prism(pts, plane, a0, a1):               # triangle (u, v) extruded along the plane normal from a0 to a1
+    if plane == "XY": return cq.Workplane("XY", origin=(0, 0, a0)).polyline(pts).close().extrude(a1 - a0)
+    return cq.Workplane("YZ", origin=(a0, 0, 0)).polyline(pts).close().extrude(a1 - a0)
+def iso_pockets(u0, u1, v0, v1, a, rib, keep, plane, d0, d1):
+    """triangular isogrid pockets inside the (u, v) rectangle, skipping any closer than r to a keep-out point (u, v, r)"""
+    h = a * 3 ** 0.5 / 2; rin = a / (2 * 3 ** 0.5); k = (rin - rib / 2) / rin; out = None
+    for j in range(int((v1 - v0) / h) + 1):
+        vb = v0 + j * h
+        for i in range(-1, int(2 * (u1 - u0) / a) + 2):
+            ub = u0 + i * a / 2
+            up = (i + j) % 2 == 0
+            tri = [(ub, vb), (ub + a, vb), (ub + a / 2, vb + h)] if up else [(ub, vb + h), (ub + a, vb + h), (ub + a / 2, vb)]
+            cu = sum(p[0] for p in tri) / 3; cv = sum(p[1] for p in tri) / 3
+            tri = [(cu + (p[0] - cu) * k, cv + (p[1] - cv) * k) for p in tri]
+            if not all(u0 <= p[0] <= u1 and v0 <= p[1] <= v1 for p in tri): continue
+            rc = 2 * rin * k
+            if any(((cu - ku) ** 2 + (cv - kv) ** 2) ** 0.5 < kr + rc for ku, kv, kr in keep): continue
+            t = tri_prism(tri, plane, d0, d1); out = t if out is None else out.union(t)
+    return out
 H_FL = BE['z1'] - P['wall'] - 0.1                # top of the neck bearing housing flange (just under the shell top)
 zb = Z_PAN_OUT - mg['top']; fl0 = zb + mg['fl_z']; DECK_Z = (fl0 + mg['fl_t'], fl0 + mg['fl_t'] + 2.5)
 Z_BRG = BE['z1'] - 11.0                       # lower face of the two stacked 6800ZZ
@@ -219,17 +239,24 @@ yfw = BE['d'] / 2 - P['wall']
 add("vl53l0x_front", box(-6.35, 6.35, yfw - 3.2, yfw - 0.2, Z_TOF - 9.0, Z_TOF + 4.0), C_BLK, mass=0.6)
 add("speaker_28mm", cylY(14.0, yfw - 6.0, yfw - 1.3, 0, Z_SPK), C_BLK, mass=3.5)
 # torso skeleton, base: 2 mm aluminium plate bolted to the core (4 M3), carries the electronics and the frame; speaker cup + ToF holder printed on it
+WALL_SCR = [(-18.0), (5.0)]                    # vertical M2.5 from under the base plate into each side wall
+BOSS = [(14.3, -2.7), (34.7, -2.7), (34.7, -23.1), (14.3, -16.0), (-14.3, -2.7), (-34.7, -2.7), (-34.7, -23.1), (-14.3, -16.0),   # regulators
+        (-35.8, 18.3), (-20.3, 18.3), (22.0, 19.4), (34.9, 19.4)]                                                                     # IMU, amplifier
 def torso_plate():
     zp0, zp1 = TB_Z
     f = rbox(-36.5, 36.5, -27.5, 27.5, zp0, zp1, 8.0)
-    f = f.cut(rbox(-15.0, 15.0, -19.0, 19.0, zp0 - 1, zp1 + 1, 3.0))                                   # cable opening into the core
+    keep = [(sx * 9.3, py, 3.5) for sx in (-1, 1) for py in WALL_SCR] + [(sx * SPR_X, SH['y'], 3.0) for sx in (-1, 1)] + [(bx, by, 3.5) for bx, by in BOSS]
+    pk = iso_pockets(-17.0, 17.0, -22.0, 22.0, 13.0, 2.4, keep, "XY", zp0 - 0.1, zp1 - 1.6)              # rib grid underneath, 1.6 mm top skin
+    if pk is not None: f = f.cut(pk)
+    f = f.cut(rbox(-6.5, 6.5, -19.0, 19.0, zp0 - 1, zp1 + 1, 3.0)).cut(rbox(-15.0, 15.0, 17.5, 21.5, zp0 - 1, zp1 + 1, 2.0))   # cable openings into the core
     for sx in (-1, 1):
-        for sy in (-1, 1): f = f.cut(cylZ(1.7, zp0 - 1, zp1 + 1, sx * TB_SCREW[0], sy * TB_SCREW[1]))   # M3 into the core inserts
-        for py in (-15.0, 3.0): f = f.cut(cylZ(1.7, zp0 - 1, zp1 + 1, sx * 16.5, py))                    # M3 + nut: side plate flanges
+        for sy in (-1, 1): f = f.cut(cylZ(1.7, zp0 - 1, zp1 + 1, sx * TB_SCREW[0], sy * TB_SCREW[1])).cut(cylZ(3.0, zp1 - 2.5, zp1 + 1, sx * TB_SCREW[0], sy * TB_SCREW[1]))   # M3 into the core, head sunk
+        for py in WALL_SCR: f = f.cut(cylZ(1.4, zp0 - 1, zp1 + 1, sx * 9.3, py)).cut(cylZ(2.5, zp0 - 1, zp0 + 1.6, sx * 9.3, py))    # M2.5 up into the walls
         f = f.cut(cylZ(1.0, zp0 - 1, zp1 + 1, sx * SPR_X, SH['y']))                                       # spring hook
         for py in (24.5, 26.5): f = f.cut(cylZ(1.1, zp0 - 1, zp1 + 1, sx * 15.25, py))                   # speaker bracket
+    for bx, by in BOSS: f = f.union(cylZ(2.5, zp1 - 0.1, EL_Z, bx, by)).cut(cylZ(1.0, zp1 - 1, EL_Z + 1, bx, by))   # printed board bosses (M2.5 self-tapping)
     return f
-add("torso_plate", torso_plate(), C_METAL, kind="print", mat="Al", export="torso_plate")
+add("torso_plate", torso_plate(), C_FRAME, kind="print", mat="PETG", export="torso_plate")
 def speaker_bracket():
     zp1 = TB_Z[1]
     cup = cylY(15.4, yfw - 8.0, yfw - 0.9, 0, Z_SPK).cut(cylY(14.15, yfw - 6.1, yfw + 1, 0, Z_SPK)).cut(cylY(10.5, yfw - 9, yfw, 0, Z_SPK))   # speaker cup
@@ -255,40 +282,49 @@ for s, nm in ((1, "L"), (-1, "R")):
     SHOULDER_HORNS[nm] = (hf_, hb_)
     xb = X_SC - HORN_F + 0.4                                               # rear idler horn face (inside the belly)
     add(f"spring_comp_{nm}", cylZ(2.5, 71.0, 88.5, s * SPR_X, SH['y']).union(cylZ(0.8, TB_Z[0] - 1.0, 89.4, s * SPR_X, SH['y'])), C_METAL, mass=1.5)
-# shoulder/neck frame: 2 aluminium side plates (2 mm, CNC, bottom flange bent outwards) screwed to the rear faces of the shoulder servos and to the base plate;
-# a printed deck between them carries the pan servo; a milled aluminium housing on top carries the two 6800ZZ of the neck
+# shoulder/neck frame, printed PETG: 2 side walls 4.6 mm thick (inner face ribbed below the deck), each screwed to its shoulder servo first;
+# the pan deck drops into guide grooves in the walls from above; the neck bridge on top clamps it and closes the frame; the walls stand on the base plate
+DECK_T = DECK_Z[0] + 5.0
 def shoulder_plate(s):
     xi, xo = SP_X, SP_X + SP_T
-    p = box(s * xi, s * xo, -20.8, 8.0, TB_Z[1] + 0.05, 112.6)
-    p = p.union(box(s * xo, s * 20.0, -20.8, 8.0, TB_Z[1] + 0.05, TB_Z[1] + 2.05))                       # bottom flange
+    z0 = TB_Z[1] + 0.05
+    p = box(s * xi, s * xo, -20.8, 8.0, z0, 112.6)
+    keep = [(py, z0 + 4, 1.5) for py in WALL_SCR] + [(SH['y'] - l, SH['z'] - st['hw'], 1.5) for l in st['holes_b']]
+    xa, xb = (xi - 0.1, xi + 2.4) if s > 0 else (-(xi + 2.4), -(xi - 0.1))
+    pk = iso_pockets(-20.0, 7.2, z0 + 0.8, 88.0, 8.5, 1.8, keep, "YZ", xa, xb)               # rib grid on the inner face, 2.2 mm outer skin
+    if pk is not None: p = p.cut(pk)
+    p = p.cut(box(s * xi - s * 0.1, s * GR_X, -16.2, 3.0, 89.0, 113))                                  # deck guide groove, open at the top
     p = p.cut(cylX(10.8, s * 5, s * 14, SH['y'], SH['z']))                                               # idler horn + spring pin
+    p = p.cut(cylZ(9.8, 102.0, 109.7, 0, 0))                                                             # pan horn + coupler
     p = p.cut(box(s * 5, s * 14, SH['y'] - st['conn'][1] - 0.6, SH['y'] - st['conn'][0] + 0.6, SH['z'] - st['conn'][2] - 0.6, SH['z'] + st['conn'][2] + 0.6))   # connectors
+    p = p.cut(box(s * 5, s * 14, -21.0, -18.3, 78.0, 86.0))                                              # servo bus cable notch
     for l in st['holes_b']:
-        for dz in (-st['hw'], st['hw']): p = p.cut(cylX(1.1, s * 5, s * 14, SH['y'] - l, SH['z'] + dz))
-    for py in (-15.0, 3.0): p = p.cut(cylZ(1.7, TB_Z[1] - 1, TB_Z[1] + 3, s * 16.5, py))                 # M3 to the base plate
-    for py, pz in ((-15.0, 92.0), (-6.5, 92.0), (-16.4, 106.3)): p = p.cut(cylX(1.1, s * 5, s * 14, py, pz))   # M2 into the deck and the housing lugs
+        for dz in (-st['hw'], st['hw']): p = p.cut(cylX(1.1, s * 5, s * 14, SH['y'] - l, SH['z'] + dz))  # 4 M2 into the servo rear face
+    for py in WALL_SCR: p = p.cut(cylZ(1.0, z0 - 1, z0 + 9, s * 9.3, py))                                # from the base plate
+    for py in (-19.5, -8.0): p = p.cut(cylZ(0.9, 105.0, 113, s * 10.0, py))                              # from the neck bridge
     return p
 for s, nm in ((1, "L"), (-1, "R")):
-    add(f"shoulder_plate_{nm}", shoulder_plate(s), C_METAL, kind="print", mat="Al", export="shoulder_plate" if s > 0 else None)
+    add(f"shoulder_plate_{nm}", shoulder_plate(s), C_FRAME, kind="print", mat="PETG", export="shoulder_plate" if s > 0 else None)
 def pan_deck():
-    f = box(-(SP_X - 0.1), SP_X - 0.1, -22.35, -2.8, *DECK_Z).union(box(-8.2, 8.2, -3.0, 3.0, *DECK_Z)).union(box(-7.1, 7.1, 2.0, 10.5, *DECK_Z))   # narrower beside the servo connectors
-    for s in (1, -1):
-        f = f.union(box(s * 7.5, s * (SP_X - 0.1), -20.8, -2.8, DECK_Z[0] - 8.0, DECK_Z[1]))             # side flanges against the aluminium plates (clear of the servo connectors)
-        for py in (-15.0, -6.5): f = f.cut(cylX(0.8, s * 6, s * 10, py, 92.0))
-    f = f.cut(box(-mg['W'] / 2 - 0.3, mg['W'] / 2 + 0.3, -(mg['L'] - mg['out_off']) - 0.3, mg['out_off'] + 0.3, 0, 300))
+    f = box(-(SP_X - 0.1), SP_X - 0.1, -22.35, 3.0, DECK_Z[0], DECK_T).union(box(-7.1 + 0.2, 7.1 - 0.2, 2.0, 10.5, DECK_Z[0], DECK_T))
+    for s in (1, -1): f = f.union(box(s * (SP_X - 0.2), s * (GR_X - 0.1), -16.1, 2.9, 89.1, DECK_T))     # rails in the wall grooves
+    f = f.union(box(-(SP_X - 0.1), SP_X - 0.1, -22.35, -18.6, DECK_T - 0.1, 109.5))                      # rear column up to the neck bridge (clamped)
+    f = f.cut(box(-mg['W'] / 2 - 0.3, mg['W'] / 2 + 0.3, -(mg['L'] - mg['out_off']) - 0.3, mg['out_off'] + 0.3, 0, 300)).cut(box(-2.0, 2.0, 0, mg['out_off'] + 1.0, 98.5, 101))   # body + output hump
     bxc = mg['L'] / 2 - mg['out_off']
-    for py in (-bxc - mg['hole_pitch'] / 2, -bxc + mg['hole_pitch'] / 2): f = f.cut(cylZ(0.9, 0, 300, 0, py))
+    for py in (-bxc - mg['hole_pitch'] / 2, -bxc + mg['hole_pitch'] / 2): f = f.cut(cylZ(0.9, 0, 300, 0, py))   # flange screws from below
     return f
 add("pan_deck", pan_deck(), C_FRAME, kind="print", mat="PETG", export="pan_deck")
 def neck_housing():
-    f = box(-(SP_X - 0.1), SP_X - 0.1, -20.8, 8.0, 109.6, 112.6)                                         # bridge between the side plates
-    for s in (1, -1):
-        f = f.union(box(s * 7.6, s * (SP_X - 0.1), -20.8, -12.0, 103.0, 109.7)).cut(cylX(0.8, s * 6, s * 10, -16.4, 106.3))   # rear lugs, M2 from the plates
-    f = f.union(cylZ(11.6, 112.6, H_FL, 0, 0)).union(cylZ(14.0, H_FL - 4.0, H_FL, 0, 0)).union(cylZ(10.6, H_FL, BE['z1'] - 0.05, 0, 0))
+    top = 115.6; r_h = 12.5
+    f = box(-(SP_X - 0.1), SP_X - 0.1, -20.8, 8.0, 109.6, 112.7).union(box(-(SP_X + SP_T), SP_X + SP_T, -20.8, 13.0, 112.6, top))   # infill between the walls + bridge on their tops
+    f = f.union(cylZ(r_h, top - 0.1, H_FL, 0, 0)).union(cylZ(14.0, H_FL - 4.0, H_FL, 0, 0)).union(cylZ(10.6, H_FL, BE['z1'] - 0.05, 0, 0))
+    f = f.union(tri_prism([(-20.8, top - 0.1), (-r_h + 0.5, top - 0.1), (-r_h + 0.5, H_FL - 4.0)], "YZ", -1.2, 1.2))   # rear gusset
     f = f.cut(cylZ(8.0, 100, Z_BRG, 0, 0)).cut(cylZ(P['b6800'][1] / 2 + 0.05, Z_BRG - 0.1, 300, 0, 0))
     for sy in (-1, 1): f = f.cut(cylZ(0.8, H_FL - 4.5, H_FL + 1, 0, sy * 12.6))
+    for sx in (-1, 1):
+        for py in (-19.5, -8.0): f = f.cut(cylZ(1.1, 105, top + 1, sx * 10.0, py)).cut(cylZ(2.1, top - 1.2, top + 1, sx * 10.0, py))   # M2 down into the walls
     return f
-add("neck_housing", neck_housing(), C_METAL, kind="print", mat="Al", export="neck_housing")
+add("neck_housing", neck_housing(), C_FRAME, kind="print", mat="PETG", export="neck_housing")
 
 # ---------------------------------------------------------------- PAN (neck): STS3032 standing, body towards the back (between the shoulder servos)
 def pan_servo():
