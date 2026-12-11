@@ -34,7 +34,7 @@ p.lead{max-width:72ch;margin:0;color:var(--mut)}
 input[type=range]{width:100%;accent-color:var(--red);height:30px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
 .chk input{width:18px;height:18px;accent-color:var(--red)}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.vis{display:grid;padding:12px 14px!important;border:2px solid var(--line);border-bottom:0!important;margin-top:14px!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 24px;margin-top:14px;padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}.vh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.vh button,.vq button{min-height:36px}.vl{display:flex;flex-wrap:wrap;gap:4px 14px}.vl label{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}.vl input{width:18px;height:18px;accent-color:#e4002b}.vl i{display:inline-block;width:12px;height:12px;border-radius:3px}.vl small{opacity:.65}.vq{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button{font:600 14px Archivo,system-ui;min-height:44px;padding:0 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -69,6 +69,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <p class="lead">Quattro servo STS3215 per braccio (spalla, apertura, gomito, polso), con squadretta su tutte e due le facce, una molla che regge metà del peso del braccio e la staffa della spalla in alluminio tagliata al CNC. Tutti i servo dicono posizione, sforzo e temperatura. Il volto è un display da 2,4" dietro una visiera fumé. Baricentro e ribaltamento si aggiornano mentre muovi i giunti.</p>
 </section>
 <section class="band" style="padding-top:0">
+<div id="vis" class="vis"><div class="vg"><div class="vh"><b>Da fabbricare</b><button data-vq="m">Solo questi</button></div><div id="vis_m" class="vl"></div></div><div class="vg"><div class="vh"><b>Da comprare</b><button data-vq="b">Solo questi</button></div><div id="vis_b" class="vl"></div></div><div class="vg vq"><button data-vq="all">Mostra tutto</button><button id="bcol" aria-pressed="false">Colora per tipo</button></div></div>
 <div class="stage">
 <div class="view" id="view"><div id="load">Caricamento modello…</div><div id="live"></div><div id="pick"></div><div class="tag">Trascina per ruotare · rotella o pizzico per zoom · tasto destro per spostare · clic su un pezzo per il nome</div></div>
 <div class="side" id="side"></div>
@@ -142,9 +143,9 @@ function setV(k,v){val[k]=v;const i=$('#j_'+k);if(i){i.value=v;$('#o_'+k).textCo
 UI.forEach(([,js])=>js.forEach(([k])=>{$('#o_'+k).textContent=val[k]+'°';$('#j_'+k).addEventListener('input',e=>{anim=null;wave=null;const v=+e.target.value;setV(k,v);
  if($('#twin').checked&&/[LR]$/.test(k)&&k!=='pan'){const o=k.slice(0,-1)+(k.endsWith('L')?'R':'L');setV(o,/^ro/.test(k)?-v:v)}live()})}));
 const meshes=[],shells=[],cables=[];
-$('#bcab').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);cables.forEach(m=>m.visible=on)};
+$('#bcab').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);cables.forEach(m=>m.visible=on&&visOK(m))};
 $('#bx').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);meshes.forEach(m=>{const mt=m.material;mt.transparent=on||m.userData.a<1;mt.opacity=on?(m.userData.shell?.12:.6):m.userData.a;mt.depthWrite=!(on&&m.userData.shell)})};
-$('#bshell').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);shells.forEach(m=>m.visible=!on)};
+$('#bshell').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);shells.forEach(m=>m.visible=!on&&visOK(m))};
 // CoG marker + support polygon
 const cogM=new THREE.Group();{const s=new THREE.Mesh(new THREE.SphereGeometry(4.5,20,14),new THREE.MeshBasicMaterial({color:0xe4002b,depthTest:false}));s.renderOrder=9;cogM.add(s);
  const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-1)]),new THREE.LineDashedMaterial({color:0xe4002b,dashSize:3,gapSize:2,depthTest:false}));ln.renderOrder=9;cogM.add(ln);cogM.userData.ln=ln}
@@ -167,23 +168,23 @@ Promise.all([fetch('report.json').then(r=>r.json()),new Promise((res,rej)=>ld.lo
  REP=rep;$('#load').remove();
  const holder=new THREE.Group();holder.rotation.x=Math.PI/2;holder.add(g.scene);S.add(holder);HOLD=holder;HQ0=holder.quaternion.clone();   // undo the glTF Y-up root rotation
  g.scene.traverse(o=>{if(rep.joints[o.name]&&!J[o.name]&&!o.isMesh)J[o.name]={node:o,q0:o.quaternion.clone()};
-  if(o.isMesh){meshes.push(o);let p=o;if(p.parent&&p.parent.name&&p.name.startsWith(p.parent.name+'_'))p=p.parent;while(p&&!(p.name&&!rep.joints[p.name]&&p.name!=='bricio'))p=p.parent;const part=(p||o).name;o.userData.part=part;partNode[part]=o;
+  if(o.isMesh){meshes.push(o);let p=o;if(p.parent&&p.parent.name&&p.name.startsWith(p.parent.name+'_'))p=p.parent;while(p&&!(p.name&&!rep.joints[p.name]&&p.name!=='bricio'))p=p.parent;const part=(p||o).name;o.userData.part=part;o.userData.cat=catOf(part);o.userData.col0=o.material.color.clone();partNode[part]=o;
    const a=/^visor/.test(part)?.35:/^ear_cap/.test(part)?.85:1;o.userData.a=a;
    o.material=new THREE.MeshStandardMaterial({color:o.material.color,roughness:/^visor/.test(part)?.1:.55,metalness:/motor|mr63|axle|bearing|tube|torso_plate|shoulder_plate|shoulder_bracket|neck_housing/.test(part)?.5:.03,transparent:a<1,opacity:a,side:THREE.DoubleSide});
    if(/^(belly|head_shell|core_lid|shoulder_hood|face_bezel)/.test(part)){o.userData.shell=true;shells.push(o)}if(/^cable/.test(part))cables.push(o)}});
  Object.keys(val).forEach(k=>setV(k,val[k]));
  if(rep.stability){const s=rep.stability.support;poly.geometry.setFromPoints([[s.x,s.y_rear],[s.x,s.y_front],[-s.x,s.y_front],[-s.x,s.y_rear]].map(([x,y])=>new THREE.Vector3(x,y,.3)))}
- if(rep.mass)tables(rep);live();
+ if(rep.mass)tables(rep);visInit();live();
 }).catch(err=>{$('#load').textContent='Modello non caricato: '+err});
 let ASM=-1,ISO=null;
 const hit=(part,prefs)=>prefs.some(p=>part===p||part.startsWith(p));
 function restore(){ASM=-1;ISO=null;const sh=$('#bshell').getAttribute('aria-pressed')==='true',cb=$('#bcab').getAttribute('aria-pressed')==='true';
- meshes.forEach(m=>{m.visible=!((m.userData.shell&&sh)||(cables.includes(m)&&!cb));m.material.opacity=m.userData.a;m.material.transparent=m.userData.a<1;m.material.depthWrite=true});
+ meshes.forEach(m=>{m.visible=visOK(m)&&!((m.userData.shell&&sh)||(cables.includes(m)&&!cb));m.material.opacity=m.userData.a;m.material.transparent=m.userData.a<1;m.material.depthWrite=true});
  $('#anum').textContent='—';document.querySelectorAll('[data-iso].on').forEach(b=>b.classList.remove('on'))}
 function frame(ms){const b=new THREE.Box3();ms.forEach(m=>b.expandByObject(m));if(b.isEmpty())return;const c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());tgt.copy(c);rad=Math.min(1600,Math.max(120,Math.max(z.x,z.y,z.z)*3.2))}
 function showStep(i){const st=REP.steps;ASM=Math.max(0,Math.min(st.length-1,i));ISO=null;
  const done=st.slice(0,ASM).flatMap(s=>s.parts),now=st[ASM].parts,all=now.length===0;
- meshes.forEach(m=>{const p=m.userData.part,n=all||hit(p,now),d=hit(p,done);m.visible=n||d;m.material.transparent=!n||m.userData.a<1;m.material.opacity=n?m.userData.a:.16;m.material.depthWrite=n});
+ meshes.forEach(m=>{const p=m.userData.part,n=all||hit(p,now),d=hit(p,done);m.visible=(n||d)&&visOK(m);m.material.transparent=!n||m.userData.a<1;m.material.opacity=n?m.userData.a:.16;m.material.depthWrite=n});
  $('#anum').textContent=`${ASM+1} / ${st.length}`;$('#atitle').textContent=st[ASM].title;$('#atext').textContent=st[ASM].text;$('#ahw').textContent=st[ASM].hw?'Viteria: '+st[ASM].hw:'';
  const names=[...new Set(meshes.filter(m=>hit(m.userData.part,now)).map(m=>m.userData.part))];
  const grp={};names.forEach(n=>{const l=label(n).replace(/ (sx|dx)$/,'');(grp[l]=grp[l]||[]).push(n)});
@@ -221,6 +222,7 @@ const CHANGES=[
 ['↥','Molla sulla spalla','Una molla a trazione dentro la pancia, con un filo sulla squadretta folle del servo spalla, regge circa metà del peso del braccio: il servo lavora meno e scalda meno a braccio teso.'],
 ['▭','Staffa spalla in alluminio','Lamiera da 2 mm tagliata al CNC (file DXF incluso) e piegata a U: rigida dove il braccio fa più leva.'],
 ['⇲','Corpo più grande','Pancia larga 92 mm e profonda 72 per far stare i servo grandi delle spalle.'],
+['☑','Mostra e nascondi per gruppi','Sopra la vista: pezzi da fabbricare per materiale (alluminio, PETG, PLA, TPU, acrilico) e componenti da comprare per tipo (servo, schede, motori e batteria, meccanica, cavi). «Solo questi» isola un gruppo, «Colora per tipo» colora ogni pezzo secondo il suo gruppo.'],
 ['⟷','Base più lunga','Ruote basse a ±60 mm invece di ±44 (appoggio 120 mm), ruote alte 12 mm più avanti per salire sugli ostacoli, batteria 16 mm più indietro: le braccia forti non ribaltano più il robot.'],
 ['☺','Volto nuovo','Display da 2,4" dietro una visiera di acrilico fumé tagliata al CNC: si vede solo il volto acceso, senza cornice. Occhi arrotondati, guance e sorriso; la camera sta sopra la visiera.'],
 ['⌂','Scheletro e gusci','Busto e testa hanno uno scheletro che porta tutto (nel busto piastra base e pareti delle spalle in alluminio da 2 mm tagliate al CNC, sede del collo in alluminio fresato): servo, cuscinetti del collo, regolatori, IMU, ampli, altoparlante, ToF, display, XIAO con camera e microfono. I gusci di pancia e testa non reggono niente: si infilano sopra e si fissano con 2 viti, si possono ristampare o cambiare senza toccare l\'elettronica. Il collare corallo del collo blocca il guscio della pancia.'],
@@ -232,6 +234,22 @@ function loop(t){requestAnimationFrame(loop);
  else if(wave&&t>wave.t0){setV('roR',Math.sin((t-wave.t0)/200)*50);live()}
  behFrame(t);
  place();R.render(S,cam)}
+// ---- show / hide by group: made (by material) vs bought (by type)
+const VCAT=[['m_al','Alluminio (CNC)','#a9b4c2'],['m_petg','PETG','#4f8fd9'],['m_pla','PLA','#f2e6c9'],['m_tpu','TPU','#3a3a3a'],['m_acr','Acrilico (CNC)','#6b6f78'],
+ ['b_servo','Servo','#e4002b'],['b_elec','Schede, sensori, display','#2e9e5b'],['b_power','Motori e batteria','#f2a400'],['b_mech','Cuscinetti, viti, molle, squadrette','#8a5a2b'],['b_cable','Cavi','#1f5fbf']];
+const VIS={};VCAT.forEach(([k])=>VIS[k]=true);
+function catOf(n){const k=REP&&REP.meta&&REP.meta[n];if(!k)return'b_elec';if(k[0]==='print')return'm_'+({Al:'al',PETG:'petg',PLA:'pla',TPU:'tpu',acrylic:'acr'}[k[1]]||'petg');
+ if(/^cable/.test(n))return'b_cable';if(/^servo_/.test(n))return'b_servo';if(/^(motor|cell|foam)/.test(n))return'b_power';
+ if(/^(axle|b624|bearing|bolt|coupler|grip_horn|roll_horn|pan_horn|tilt_horn|tilt_pin|neck_tube|horn_|screws|spring|pivot)/.test(n))return'b_mech';return'b_elec'}
+const visOK=m=>VIS[m.userData.cat]!==false;
+function applyVis(){if(ISO)return;if(ASM>=0){showStep(ASM);return}const sh=$('#bshell').getAttribute('aria-pressed')==='true',cb=$('#bcab').getAttribute('aria-pressed')==='true';
+ meshes.forEach(m=>m.visible=visOK(m)&&!((m.userData.shell&&sh)||(cables.includes(m)&&!cb)))}
+function visInit(){const cnt={};const seen=new Set();meshes.forEach(m=>{const p=m.userData.part;if(seen.has(p))return;seen.add(p);cnt[m.userData.cat]=(cnt[m.userData.cat]||0)+1});
+ ['m','b'].forEach(g=>{$('#vis_'+g).innerHTML=VCAT.filter(([k])=>k[0]===g&&cnt[k]).map(([k,l,c])=>`<label><input type="checkbox" data-vc="${k}" checked><i style="background:${c}"></i>${esc(l)} <small>${cnt[k]}</small></label>`).join('')});
+ $('#vis').addEventListener('change',e=>{const c=e.target.dataset.vc;if(!c)return;VIS[c]=e.target.checked;applyVis()});
+ $('#vis').addEventListener('click',e=>{const q=e.target.dataset.vq;if(!q)return;VCAT.forEach(([k])=>VIS[k]=q==='all'||k[0]===q);document.querySelectorAll('[data-vc]').forEach(i=>i.checked=VIS[i.dataset.vc]);applyVis()});
+ $('#bcol').addEventListener('click',e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);const C={};VCAT.forEach(([k,,c])=>C[k]=new THREE.Color(c));
+  meshes.forEach(m=>{if(/^(eye_|cheek_|smile)/.test(m.userData.part))return;m.material.color.copy(on?C[m.userData.cat]:m.userData.col0)})})}
 // ---- behaviours: face expressions, moods, touch reactions, a ball, a little dance (animation only, built from the checked poses)
 let BT=0,HOLD=null,HQ0=null,FN=null,ball=null,bs=null,blinkT=-1e9,nextBlink=2000,spin=null,TOUCH=false,SLEEP=false,lastAct=performance.now(),nextZ=0,busy=false;
 const osc={},wob={yaw:0,pitch:0,turn:0},SPR=[],TEX={},POKES=[];

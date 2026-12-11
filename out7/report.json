@@ -5474,5 +5474,1395 @@
    "gaR": 8,
    "gbR": -8
   }
+ },
+ "meta": {
+  "core": [
+   "print",
+   "PETG"
+  ],
+  "core_tray": [
+   "print",
+   "PETG"
+  ],
+  "core_lid_front": [
+   "print",
+   "PETG"
+  ],
+  "core_lid_rear": [
+   "print",
+   "PETG"
+  ],
+  "cell_0": [
+   "buy",
+   ""
+  ],
+  "cell_1": [
+   "buy",
+   ""
+  ],
+  "cell_2": [
+   "buy",
+   ""
+  ],
+  "cell_3": [
+   "buy",
+   ""
+  ],
+  "foam_pad": [
+   "buy",
+   ""
+  ],
+  "cell_strap": [
+   "buy",
+   ""
+  ],
+  "motor_L": [
+   "buy",
+   ""
+  ],
+  "motor_clamp_L": [
+   "print",
+   "PETG"
+  ],
+  "bearing_mr105_L": [
+   "buy",
+   ""
+  ],
+  "coupler_L": [
+   "buy",
+   ""
+  ],
+  "motor_R": [
+   "buy",
+   ""
+  ],
+  "motor_clamp_R": [
+   "print",
+   "PETG"
+  ],
+  "bearing_mr105_R": [
+   "buy",
+   ""
+  ],
+  "coupler_R": [
+   "buy",
+   ""
+  ],
+  "bms_2s_ip2326": [
+   "buy",
+   ""
+  ],
+  "tb6612": [
+   "buy",
+   ""
+  ],
+  "buck_5v_logic_mp1584": [
+   "buy",
+   ""
+  ],
+  "vl53l0x_cliff": [
+   "buy",
+   ""
+  ],
+  "optical_flow_paa5100je": [
+   "buy",
+   ""
+  ],
+  "power_switch": [
+   "buy",
+   ""
+  ],
+  "wheel_L_rt": [
+   "print",
+   "PETG"
+  ],
+  "hubcap_L_rt": [
+   "print",
+   "PLA"
+  ],
+  "wheel_L_ft": [
+   "print",
+   "PETG"
+  ],
+  "hubcap_L_ft": [
+   "print",
+   "PLA"
+  ],
+  "b624_L_ft_24": [
+   "buy",
+   ""
+  ],
+  "b624_L_ft_55": [
+   "buy",
+   ""
+  ],
+  "axle_m4_L_ft": [
+   "buy",
+   ""
+  ],
+  "spacer_L_ft": [
+   "print",
+   "PETG"
+  ],
+  "wheel_L_fb": [
+   "print",
+   "PETG"
+  ],
+  "hubcap_L_fb": [
+   "print",
+   "PLA"
+  ],
+  "b624_L_fb_24": [
+   "buy",
+   ""
+  ],
+  "b624_L_fb_55": [
+   "buy",
+   ""
+  ],
+  "axle_m4_L_fb": [
+   "buy",
+   ""
+  ],
+  "spacer_L_fb": [
+   "print",
+   "PETG"
+  ],
+  "wheel_L_rb": [
+   "print",
+   "PETG"
+  ],
+  "hubcap_L_rb": [
+   "print",
+   "PLA"
+  ],
+  "b624_L_rb_24": [
+   "buy",
+   ""
+  ],
+  "b624_L_rb_55": [
+   "buy",
+   ""
+  ],
+  "axle_m4_L_rb": [
+   "buy",
+   ""
+  ],
+  "spacer_L_rb": [
+   "print",
+   "PETG"
+  ],
+  "wheel_R_rt": [
+   "print",
+   "PETG"
+  ],
+  "hubcap_R_rt": [
+   "print",
+   "PLA"
+  ],
+  "b624_R_rt_24": [
+   "buy",
+   ""
+  ],
+  "b624_R_rt_55": [
+   "buy",
+   ""
+  ],
+  "axle_m4_R_rt": [
+   "buy",
+   ""
+  ],
+  "spacer_R_rt": [
+   "print",
+   "PETG"
+  ],
+  "wheel_R_ft": [
+   "print",
+   "PETG"
+  ],
+  "hubcap_R_ft": [
+   "print",
+   "PLA"
+  ],
+  "wheel_R_fb": [
+   "print",
+   "PETG"
+  ],
+  "hubcap_R_fb": [
+   "print",
+   "PLA"
+  ],
+  "b624_R_fb_24": [
+   "buy",
+   ""
+  ],
+  "b624_R_fb_55": [
+   "buy",
+   ""
+  ],
+  "axle_m4_R_fb": [
+   "buy",
+   ""
+  ],
+  "spacer_R_fb": [
+   "print",
+   "PETG"
+  ],
+  "wheel_R_rb": [
+   "print",
+   "PETG"
+  ],
+  "hubcap_R_rb": [
+   "print",
+   "PLA"
+  ],
+  "b624_R_rb_24": [
+   "buy",
+   ""
+  ],
+  "b624_R_rb_55": [
+   "buy",
+   ""
+  ],
+  "axle_m4_R_rb": [
+   "buy",
+   ""
+  ],
+  "spacer_R_rb": [
+   "print",
+   "PETG"
+  ],
+  "link_L_00": [
+   "print",
+   "TPU"
+  ],
+  "link_L_01": [
+   "print",
+   "TPU"
+  ],
+  "link_L_02": [
+   "print",
+   "TPU"
+  ],
+  "link_L_03": [
+   "print",
+   "TPU"
+  ],
+  "link_L_04": [
+   "print",
+   "TPU"
+  ],
+  "link_L_05": [
+   "print",
+   "TPU"
+  ],
+  "link_L_06": [
+   "print",
+   "TPU"
+  ],
+  "link_L_07": [
+   "print",
+   "TPU"
+  ],
+  "link_L_08": [
+   "print",
+   "TPU"
+  ],
+  "link_L_09": [
+   "print",
+   "TPU"
+  ],
+  "link_L_10": [
+   "print",
+   "TPU"
+  ],
+  "link_L_11": [
+   "print",
+   "TPU"
+  ],
+  "link_L_12": [
+   "print",
+   "TPU"
+  ],
+  "link_L_13": [
+   "print",
+   "TPU"
+  ],
+  "link_L_14": [
+   "print",
+   "TPU"
+  ],
+  "link_L_15": [
+   "print",
+   "TPU"
+  ],
+  "link_L_16": [
+   "print",
+   "TPU"
+  ],
+  "link_L_17": [
+   "print",
+   "TPU"
+  ],
+  "link_L_18": [
+   "print",
+   "TPU"
+  ],
+  "link_L_19": [
+   "print",
+   "TPU"
+  ],
+  "link_L_20": [
+   "print",
+   "TPU"
+  ],
+  "link_L_21": [
+   "print",
+   "TPU"
+  ],
+  "link_L_22": [
+   "print",
+   "TPU"
+  ],
+  "link_L_23": [
+   "print",
+   "TPU"
+  ],
+  "link_L_24": [
+   "print",
+   "TPU"
+  ],
+  "link_L_25": [
+   "print",
+   "TPU"
+  ],
+  "link_L_26": [
+   "print",
+   "TPU"
+  ],
+  "link_L_27": [
+   "print",
+   "TPU"
+  ],
+  "link_L_28": [
+   "print",
+   "TPU"
+  ],
+  "link_L_29": [
+   "print",
+   "TPU"
+  ],
+  "link_L_30": [
+   "print",
+   "TPU"
+  ],
+  "link_L_31": [
+   "print",
+   "TPU"
+  ],
+  "link_L_32": [
+   "print",
+   "TPU"
+  ],
+  "link_L_33": [
+   "print",
+   "TPU"
+  ],
+  "link_L_34": [
+   "print",
+   "TPU"
+  ],
+  "link_L_35": [
+   "print",
+   "TPU"
+  ],
+  "link_L_36": [
+   "print",
+   "TPU"
+  ],
+  "link_L_37": [
+   "print",
+   "TPU"
+  ],
+  "link_L_38": [
+   "print",
+   "TPU"
+  ],
+  "link_L_39": [
+   "print",
+   "TPU"
+  ],
+  "link_L_40": [
+   "print",
+   "TPU"
+  ],
+  "link_L_41": [
+   "print",
+   "TPU"
+  ],
+  "link_L_42": [
+   "print",
+   "TPU"
+  ],
+  "link_L_43": [
+   "print",
+   "TPU"
+  ],
+  "link_L_44": [
+   "print",
+   "TPU"
+  ],
+  "link_L_45": [
+   "print",
+   "TPU"
+  ],
+  "link_L_46": [
+   "print",
+   "TPU"
+  ],
+  "link_L_47": [
+   "print",
+   "TPU"
+  ],
+  "link_L_48": [
+   "print",
+   "TPU"
+  ],
+  "link_L_49": [
+   "print",
+   "TPU"
+  ],
+  "link_L_50": [
+   "print",
+   "TPU"
+  ],
+  "link_L_51": [
+   "print",
+   "TPU"
+  ],
+  "link_L_52": [
+   "print",
+   "TPU"
+  ],
+  "link_L_53": [
+   "print",
+   "TPU"
+  ],
+  "link_L_54": [
+   "print",
+   "TPU"
+  ],
+  "link_L_55": [
+   "print",
+   "TPU"
+  ],
+  "link_L_56": [
+   "print",
+   "TPU"
+  ],
+  "link_L_57": [
+   "print",
+   "TPU"
+  ],
+  "link_L_58": [
+   "print",
+   "TPU"
+  ],
+  "link_L_59": [
+   "print",
+   "TPU"
+  ],
+  "link_L_60": [
+   "print",
+   "TPU"
+  ],
+  "link_L_61": [
+   "print",
+   "TPU"
+  ],
+  "link_L_62": [
+   "print",
+   "TPU"
+  ],
+  "link_L_63": [
+   "print",
+   "TPU"
+  ],
+  "link_L_64": [
+   "print",
+   "TPU"
+  ],
+  "link_L_65": [
+   "print",
+   "TPU"
+  ],
+  "link_L_66": [
+   "print",
+   "TPU"
+  ],
+  "link_L_67": [
+   "print",
+   "TPU"
+  ],
+  "link_L_68": [
+   "print",
+   "TPU"
+  ],
+  "link_R_00": [
+   "print",
+   "TPU"
+  ],
+  "link_R_01": [
+   "print",
+   "TPU"
+  ],
+  "link_R_02": [
+   "print",
+   "TPU"
+  ],
+  "link_R_03": [
+   "print",
+   "TPU"
+  ],
+  "link_R_04": [
+   "print",
+   "TPU"
+  ],
+  "link_R_05": [
+   "print",
+   "TPU"
+  ],
+  "link_R_06": [
+   "print",
+   "TPU"
+  ],
+  "link_R_07": [
+   "print",
+   "TPU"
+  ],
+  "link_R_08": [
+   "print",
+   "TPU"
+  ],
+  "link_R_09": [
+   "print",
+   "TPU"
+  ],
+  "link_R_10": [
+   "print",
+   "TPU"
+  ],
+  "link_R_11": [
+   "print",
+   "TPU"
+  ],
+  "link_R_12": [
+   "print",
+   "TPU"
+  ],
+  "link_R_13": [
+   "print",
+   "TPU"
+  ],
+  "link_R_14": [
+   "print",
+   "TPU"
+  ],
+  "link_R_15": [
+   "print",
+   "TPU"
+  ],
+  "link_R_16": [
+   "print",
+   "TPU"
+  ],
+  "link_R_17": [
+   "print",
+   "TPU"
+  ],
+  "link_R_18": [
+   "print",
+   "TPU"
+  ],
+  "link_R_19": [
+   "print",
+   "TPU"
+  ],
+  "link_R_20": [
+   "print",
+   "TPU"
+  ],
+  "link_R_21": [
+   "print",
+   "TPU"
+  ],
+  "link_R_22": [
+   "print",
+   "TPU"
+  ],
+  "link_R_23": [
+   "print",
+   "TPU"
+  ],
+  "link_R_24": [
+   "print",
+   "TPU"
+  ],
+  "link_R_25": [
+   "print",
+   "TPU"
+  ],
+  "link_R_26": [
+   "print",
+   "TPU"
+  ],
+  "link_R_27": [
+   "print",
+   "TPU"
+  ],
+  "link_R_28": [
+   "print",
+   "TPU"
+  ],
+  "link_R_29": [
+   "print",
+   "TPU"
+  ],
+  "link_R_30": [
+   "print",
+   "TPU"
+  ],
+  "link_R_31": [
+   "print",
+   "TPU"
+  ],
+  "link_R_32": [
+   "print",
+   "TPU"
+  ],
+  "link_R_33": [
+   "print",
+   "TPU"
+  ],
+  "link_R_34": [
+   "print",
+   "TPU"
+  ],
+  "link_R_35": [
+   "print",
+   "TPU"
+  ],
+  "link_R_36": [
+   "print",
+   "TPU"
+  ],
+  "link_R_37": [
+   "print",
+   "TPU"
+  ],
+  "link_R_38": [
+   "print",
+   "TPU"
+  ],
+  "link_R_39": [
+   "print",
+   "TPU"
+  ],
+  "link_R_40": [
+   "print",
+   "TPU"
+  ],
+  "link_R_41": [
+   "print",
+   "TPU"
+  ],
+  "link_R_42": [
+   "print",
+   "TPU"
+  ],
+  "link_R_43": [
+   "print",
+   "TPU"
+  ],
+  "link_R_44": [
+   "print",
+   "TPU"
+  ],
+  "link_R_45": [
+   "print",
+   "TPU"
+  ],
+  "link_R_46": [
+   "print",
+   "TPU"
+  ],
+  "link_R_47": [
+   "print",
+   "TPU"
+  ],
+  "link_R_48": [
+   "print",
+   "TPU"
+  ],
+  "link_R_49": [
+   "print",
+   "TPU"
+  ],
+  "link_R_50": [
+   "print",
+   "TPU"
+  ],
+  "link_R_51": [
+   "print",
+   "TPU"
+  ],
+  "link_R_52": [
+   "print",
+   "TPU"
+  ],
+  "link_R_53": [
+   "print",
+   "TPU"
+  ],
+  "link_R_54": [
+   "print",
+   "TPU"
+  ],
+  "link_R_55": [
+   "print",
+   "TPU"
+  ],
+  "link_R_56": [
+   "print",
+   "TPU"
+  ],
+  "link_R_57": [
+   "print",
+   "TPU"
+  ],
+  "link_R_58": [
+   "print",
+   "TPU"
+  ],
+  "link_R_59": [
+   "print",
+   "TPU"
+  ],
+  "link_R_60": [
+   "print",
+   "TPU"
+  ],
+  "link_R_61": [
+   "print",
+   "TPU"
+  ],
+  "link_R_62": [
+   "print",
+   "TPU"
+  ],
+  "link_R_63": [
+   "print",
+   "TPU"
+  ],
+  "link_R_64": [
+   "print",
+   "TPU"
+  ],
+  "link_R_65": [
+   "print",
+   "TPU"
+  ],
+  "link_R_66": [
+   "print",
+   "TPU"
+  ],
+  "link_R_67": [
+   "print",
+   "TPU"
+  ],
+  "link_R_68": [
+   "print",
+   "TPU"
+  ],
+  "belly_back": [
+   "print",
+   "PLA"
+  ],
+  "belly_main": [
+   "print",
+   "PLA"
+  ],
+  "belly_badge": [
+   "print",
+   "PLA"
+  ],
+  "neck_collar": [
+   "print",
+   "PLA"
+  ],
+  "bus_interface_2ch": [
+   "buy",
+   ""
+  ],
+  "esp32s3_zero": [
+   "buy",
+   ""
+  ],
+  "reg_6v_L_d36v50f6": [
+   "buy",
+   ""
+  ],
+  "reg_6v_R_d36v50f6": [
+   "buy",
+   ""
+  ],
+  "mpu6050": [
+   "buy",
+   ""
+  ],
+  "max98357a": [
+   "buy",
+   ""
+  ],
+  "vl53l0x_front": [
+   "buy",
+   ""
+  ],
+  "speaker_28mm": [
+   "buy",
+   ""
+  ],
+  "torso_plate": [
+   "print",
+   "Al"
+  ],
+  "speaker_bracket": [
+   "print",
+   "PETG"
+  ],
+  "screws_inserts": [
+   "buy",
+   ""
+  ],
+  "servo_shoulder_sts3215_L": [
+   "buy",
+   ""
+  ],
+  "spring_comp_L": [
+   "buy",
+   ""
+  ],
+  "servo_shoulder_sts3215_R": [
+   "buy",
+   ""
+  ],
+  "spring_comp_R": [
+   "buy",
+   ""
+  ],
+  "shoulder_plate_L": [
+   "print",
+   "Al"
+  ],
+  "shoulder_plate_R": [
+   "print",
+   "Al"
+  ],
+  "pan_deck": [
+   "print",
+   "PETG"
+  ],
+  "neck_housing": [
+   "print",
+   "Al"
+  ],
+  "servo_pan_sts3032": [
+   "buy",
+   ""
+  ],
+  "bearing_6800_0": [
+   "buy",
+   ""
+  ],
+  "bearing_6800_1": [
+   "buy",
+   ""
+  ],
+  "pan_horn_alu": [
+   "buy",
+   ""
+  ],
+  "neck_coupler": [
+   "print",
+   "PETG"
+  ],
+  "neck_tube_al10x8": [
+   "buy",
+   ""
+  ],
+  "neck_tblock": [
+   "print",
+   "PETG"
+  ],
+  "head_shell_back": [
+   "print",
+   "PLA"
+  ],
+  "head_shell_main": [
+   "print",
+   "PLA"
+  ],
+  "servo_tilt_sts3032": [
+   "buy",
+   ""
+  ],
+  "tilt_horn": [
+   "buy",
+   ""
+  ],
+  "bearing_683": [
+   "buy",
+   ""
+  ],
+  "tilt_pin_m3": [
+   "buy",
+   ""
+  ],
+  "display_ili9341_2in4": [
+   "buy",
+   ""
+  ],
+  "head_frame": [
+   "print",
+   "PETG"
+  ],
+  "xiao_esp32s3_sense": [
+   "buy",
+   ""
+  ],
+  "camera_ov3660": [
+   "buy",
+   ""
+  ],
+  "antenna_ufl": [
+   "buy",
+   ""
+  ],
+  "visor_acrylic": [
+   "print",
+   "acrylic"
+  ],
+  "eye_L": [
+   "buy",
+   ""
+  ],
+  "eye_glint_L": [
+   "buy",
+   ""
+  ],
+  "cheek_L": [
+   "buy",
+   ""
+  ],
+  "eye_R": [
+   "buy",
+   ""
+  ],
+  "eye_glint_R": [
+   "buy",
+   ""
+  ],
+  "cheek_R": [
+   "buy",
+   ""
+  ],
+  "smile": [
+   "buy",
+   ""
+  ],
+  "ear_L": [
+   "print",
+   "PLA"
+  ],
+  "ear_R": [
+   "print",
+   "PLA"
+  ],
+  "antenna": [
+   "print",
+   "PLA"
+  ],
+  "horn_shoulder_L": [
+   "buy",
+   ""
+  ],
+  "horn_shoulder_idler_L": [
+   "buy",
+   ""
+  ],
+  "spring_pin_L": [
+   "buy",
+   ""
+  ],
+  "shoulder_bracket_L": [
+   "print",
+   "Al"
+  ],
+  "servo_abd_sts3215_L": [
+   "buy",
+   ""
+  ],
+  "horn_abd_L": [
+   "buy",
+   ""
+  ],
+  "horn_abd_idler_L": [
+   "buy",
+   ""
+  ],
+  "upper_arm_hb_L": [
+   "print",
+   "PETG"
+  ],
+  "upper_arm_hf_L": [
+   "print",
+   "PETG"
+  ],
+  "servo_elbow_sts3215_L": [
+   "buy",
+   ""
+  ],
+  "horn_elbow_L": [
+   "buy",
+   ""
+  ],
+  "horn_elbow_idler_L": [
+   "buy",
+   ""
+  ],
+  "forearm_hb_L": [
+   "print",
+   "PETG"
+  ],
+  "forearm_hf_L": [
+   "print",
+   "PETG"
+  ],
+  "servo_wrist_sts3215_L": [
+   "buy",
+   ""
+  ],
+  "horn_wrist_L": [
+   "buy",
+   ""
+  ],
+  "horn_wrist_idler_L": [
+   "buy",
+   ""
+  ],
+  "wrist_block_hb_L": [
+   "print",
+   "PETG"
+  ],
+  "wrist_block_hf_L": [
+   "print",
+   "PETG"
+  ],
+  "servo_roll_L": [
+   "buy",
+   ""
+  ],
+  "roll_horn_L": [
+   "buy",
+   ""
+  ],
+  "hand_cover_L": [
+   "print",
+   "PLA"
+  ],
+  "hand_body_L": [
+   "print",
+   "PLA"
+  ],
+  "hand_spacer_0_L": [
+   "print",
+   "PLA"
+  ],
+  "bolt_m2x35_hand_0_L": [
+   "buy",
+   ""
+  ],
+  "hand_spacer_1_L": [
+   "print",
+   "PLA"
+  ],
+  "bolt_m2x35_hand_1_L": [
+   "buy",
+   ""
+  ],
+  "servo_grip_sts3032_L": [
+   "buy",
+   ""
+  ],
+  "finger_a_L": [
+   "print",
+   "PETG"
+  ],
+  "finger_pad_a0_L": [
+   "print",
+   "TPU"
+  ],
+  "finger_b_L": [
+   "print",
+   "PETG"
+  ],
+  "finger_pad_b0_L": [
+   "print",
+   "TPU"
+  ],
+  "finger_pad_b1_L": [
+   "print",
+   "TPU"
+  ],
+  "grip_horn_L": [
+   "buy",
+   ""
+  ],
+  "horn_shoulder_R": [
+   "buy",
+   ""
+  ],
+  "horn_shoulder_idler_R": [
+   "buy",
+   ""
+  ],
+  "spring_pin_R": [
+   "buy",
+   ""
+  ],
+  "shoulder_bracket_R": [
+   "print",
+   "Al"
+  ],
+  "servo_abd_sts3215_R": [
+   "buy",
+   ""
+  ],
+  "horn_abd_R": [
+   "buy",
+   ""
+  ],
+  "horn_abd_idler_R": [
+   "buy",
+   ""
+  ],
+  "upper_arm_hb_R": [
+   "print",
+   "PETG"
+  ],
+  "upper_arm_hf_R": [
+   "print",
+   "PETG"
+  ],
+  "servo_elbow_sts3215_R": [
+   "buy",
+   ""
+  ],
+  "horn_elbow_R": [
+   "buy",
+   ""
+  ],
+  "horn_elbow_idler_R": [
+   "buy",
+   ""
+  ],
+  "forearm_hb_R": [
+   "print",
+   "PETG"
+  ],
+  "forearm_hf_R": [
+   "print",
+   "PETG"
+  ],
+  "servo_wrist_sts3215_R": [
+   "buy",
+   ""
+  ],
+  "horn_wrist_R": [
+   "buy",
+   ""
+  ],
+  "horn_wrist_idler_R": [
+   "buy",
+   ""
+  ],
+  "wrist_block_hb_R": [
+   "print",
+   "PETG"
+  ],
+  "wrist_block_hf_R": [
+   "print",
+   "PETG"
+  ],
+  "servo_roll_R": [
+   "buy",
+   ""
+  ],
+  "roll_horn_R": [
+   "buy",
+   ""
+  ],
+  "hand_body_R": [
+   "print",
+   "PLA"
+  ],
+  "hand_cover_R": [
+   "print",
+   "PLA"
+  ],
+  "hand_spacer_0_R": [
+   "print",
+   "PLA"
+  ],
+  "bolt_m2x35_hand_0_R": [
+   "buy",
+   ""
+  ],
+  "hand_spacer_1_R": [
+   "print",
+   "PLA"
+  ],
+  "bolt_m2x35_hand_1_R": [
+   "buy",
+   ""
+  ],
+  "servo_grip_sts3032_R": [
+   "buy",
+   ""
+  ],
+  "finger_a_R": [
+   "print",
+   "PETG"
+  ],
+  "finger_pad_a0_R": [
+   "print",
+   "TPU"
+  ],
+  "finger_b_R": [
+   "print",
+   "PETG"
+  ],
+  "finger_pad_b0_R": [
+   "print",
+   "TPU"
+  ],
+  "finger_pad_b1_R": [
+   "print",
+   "TPU"
+  ],
+  "grip_horn_R": [
+   "buy",
+   ""
+  ],
+  "cable_battery": [
+   "buy",
+   ""
+  ],
+  "cable_switch": [
+   "buy",
+   ""
+  ],
+  "cable_power_rails": [
+   "buy",
+   ""
+  ],
+  "cable_servo_rail": [
+   "buy",
+   ""
+  ],
+  "cable_motor_L": [
+   "buy",
+   ""
+  ],
+  "cable_motor_R": [
+   "buy",
+   ""
+  ],
+  "cable_core_to_belly": [
+   "buy",
+   ""
+  ],
+  "cable_arm_base_L": [
+   "buy",
+   ""
+  ],
+  "cable_arm_loop_L": [
+   "buy",
+   ""
+  ],
+  "cable_arm_upper_L": [
+   "buy",
+   ""
+  ],
+  "cable_arm_fore_L": [
+   "buy",
+   ""
+  ],
+  "cable_hand_L": [
+   "buy",
+   ""
+  ],
+  "cable_hand_loop_L": [
+   "buy",
+   ""
+  ],
+  "cable_arm_wrist_L": [
+   "buy",
+   ""
+  ],
+  "cable_arm_base_R": [
+   "buy",
+   ""
+  ],
+  "cable_arm_loop_R": [
+   "buy",
+   ""
+  ],
+  "cable_arm_upper_R": [
+   "buy",
+   ""
+  ],
+  "cable_arm_fore_R": [
+   "buy",
+   ""
+  ],
+  "cable_hand_R": [
+   "buy",
+   ""
+  ],
+  "cable_hand_loop_R": [
+   "buy",
+   ""
+  ],
+  "cable_arm_wrist_R": [
+   "buy",
+   ""
+  ],
+  "cable_neck_base": [
+   "buy",
+   ""
+  ],
+  "cable_neck_tube": [
+   "buy",
+   ""
+  ],
+  "cable_head": [
+   "buy",
+   ""
+  ],
+  "cable_display": [
+   "buy",
+   ""
+  ]
  }
 }

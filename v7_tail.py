@@ -261,8 +261,9 @@ build_assy().export(os.path.join(OUT, "bricio.glb"), tolerance=0.08, angularTole
 report['joints'] = {k: dict(parent=v[0], pivot=v[1], axis=v[2]) for k, v in JOINTS.items()}
 report['poses'] = {k: {j: round(a, 2) for j, a in v.items()} for k, v in POSES.items()}
 report['cables'] = CABLES
+report['meta'] = {p['name']: [p['kind'], p.get('mat') or ''] for p in PARTS}   # viewer: made vs bought, material
 json.dump(report, open(rp, "w", encoding="utf-8"), indent=1)
-print(json.dumps({k: v for k, v in report.items() if k not in ('parts', 'joints', 'poses', 'bom_buy', 'interferences')}, indent=1)[:6000])
+print(json.dumps({k: v for k, v in report.items() if k not in ('parts', 'joints', 'poses', 'bom_buy', 'interferences', 'meta')}, indent=1)[:6000])
 print("interferences:", len(report.get('interferences', [])))
 for i in report.get('interferences', []): print(" ", i)
 print(f"done in {time.time() - t0:.0f}s")
