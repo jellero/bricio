@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bricio v7, braccia forti</title>
+<meta name="claude:search" content="Modello 3D interattivo di un piccolo robot cingolato con due braccia a 6 assi su servo seriali STS3215 con ritorno di posizione e sforzo, molla di compensazione e staffe in alluminio, testa con display dietro visiera fumé, con guida al montaggio passo per passo. Si ruota il modello, si muovono i giunti, si vedono baricentro, coppie e distinta">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tavola tecnica sobria, con un robot tenero al centro
+   IDEA: un foglio di disegno meccanico con cartiglio, che però si muove
+   PICTURE: il modello CAD vero, grande, articolato, con baricentro e poligono d'appoggio
+   COLOUR and TYPE: bianco, nero, rosso segnale; Archivo espanso per i numeri
+   LAYOUT: vista 3D in alto con i giunti accanto, poi tavole numeriche */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mut:light-dark(#666,#9a9a9a);--line:light-dark(#111,#ddd);--soft:light-dark(#f2f2f2,#1b1b1b);--red:#e4002b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px);max-width:1340px;margin:0 auto}
+h1,h2,.num{font-family:Archivo,system-ui;font-stretch:112%;font-weight:800}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:24px;line-height:1.1;margin:0 0 14px;border-top:4px solid var(--line);padding-top:12px}
+h3{font-size:15px;margin:14px 0 4px}
+p.lead{max-width:72ch;margin:0;color:var(--mut)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0;border:2px solid var(--line)}
+.view{position:relative;height:min(74vh,680px);min-height:380px;background:var(--soft)}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
+.tag{position:absolute;left:10px;bottom:8px;font-size:13px;color:var(--mut);pointer-events:none}
+#pick{position:absolute;right:10px;top:10px;max-width:calc(100% - 290px);background:var(--bg);border:1px solid var(--line);padding:4px 10px;font-size:14px;display:none}
+#live{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);padding:6px 10px;font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}
+#live b{font-size:15px}
+.side{border-left:2px solid var(--line);padding:12px 14px;overflow:auto;max-height:min(74vh,680px)}
+.side label.j{display:grid;grid-template-columns:5.2em 1fr 3.2em;align-items:center;gap:6px;font-size:14px}
+.side output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--red);height:30px}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}
+.chk input{width:18px;height:18px;accent-color:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:600 14px Archivo,system-ui;min-height:44px;padding:0 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.asm{border:2px solid var(--line);border-top:0;padding:12px 16px}
+.asmbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.asmbar #anum{font:800 18px Archivo,system-ui;font-stretch:112%;min-width:5.5em;text-align:center;font-variant-numeric:tabular-nums}
+.asm h3{font-size:20px;margin:12px 0 4px}.asm p{max-width:80ch;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button,td button{min-height:32px;padding:0 10px;font-size:13px;border-width:1px}
+button.on{background:var(--red);border-color:var(--red);color:#fff}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:4px solid var(--line);margin-top:22px}
+.kpi div{padding:12px 14px 14px 0;border-bottom:1px solid var(--line)}
+.kpi .num{font-size:clamp(28px,3.2vw,38px);line-height:1;display:block;white-space:nowrap}
+.kpi small{font-size:15px;font-weight:600}
+.kpi span{font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px 48px}
+.ch{list-style:none;margin:0;padding:0}
+.ch li{display:grid;grid-template-columns:3.8em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft)}
+.ch b{display:block}
+.ch .num{font-size:28px;line-height:1;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--soft);vertical-align:top}
+th{border-bottom:2px solid var(--line);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;background:var(--ink);display:block}
+.ok{color:light-dark(#0a7a36,#5fd38a);font-weight:600}.bad{color:var(--red);font-weight:600}
+.note{font-size:13px;color:var(--mut)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.side{border-left:0;border-top:2px solid var(--line);max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 20px}.view{height:62vh}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<section class="band">
+<h1>Bricio v7: braccia forti</h1>
+<p class="lead">Quattro servo STS3215 per braccio (spalla, apertura, gomito, polso), con squadretta su tutte e due le facce, una molla che regge metà del peso del braccio e la staffa della spalla in alluminio tagliata al CNC. Tutti i servo dicono posizione, sforzo e temperatura. Il volto è un display da 2,4" dietro una visiera fumé. Baricentro e ribaltamento si aggiornano mentre muovi i giunti.</p>
+</section>
+<section class="band" style="padding-top:0">
+<div class="stage">
+<div class="view" id="view"><div id="load">Caricamento modello…</div><div id="live"></div><div id="pick"></div><div class="tag">Trascina per ruotare · rotella o pizzico per zoom · tasto destro per spostare · clic su un pezzo per il nome</div></div>
+<div class="side" id="side"></div>
+</div>
+<div class="btns" id="poses">
+<button data-pose="riposo">Riposo</button><button data-pose="presa">Prendi da terra</button><button data-pose="mostra">Mostra alla camera</button><button data-pose="saluta">Saluta</button><button data-pose="braccia_aperte">Braccia aperte</button><button data-pose="abbraccio">Abbraccio</button><button data-pose="presa_ruotata">Pinza ruotata</button><button data-pose="braccia_su">Braccia su</button>
+</div>
+<div id="beh">
+<div class="btns"><span style="align-self:center;font-weight:600;margin-right:4px">Comportamenti</span><button data-beh="saluto" aria-pressed="false">Saluto carino</button><button data-beh="palla" aria-pressed="false">Prende la palla</button><button data-beh="ballo" aria-pressed="false">Balletto</button><button data-beh="noia" aria-pressed="false">Si annoia</button><button data-beh="rabbia" aria-pressed="false">Si arrabbia</button></div>
+<div class="btns"><span style="align-self:center;font-weight:600;margin-right:4px">Toccalo</span><button data-beh="carezza" data-touch="1">Carezza sulla testa</button><button data-beh="solletico" data-touch="1">Solletico</button><button data-beh="mano" data-touch="1">Stretta di mano</button><button data-beh="pungola" data-touch="1">Pungola la pancia</button><button id="btouch" aria-pressed="false">Clicca direttamente sul robot</button><span id="mood" style="align-self:center;margin-left:6px"></span></div>
+<p class="note" id="touchhint" style="display:none">Clic sulla testa = carezza, sulle braccia o sui cingoli = solletico, sulla mano = stretta di mano, sulla pancia = colpetto. Tre colpetti di fila lo fanno arrabbiare; se lo lasci stare 20 secondi si annoia e si addormenta.</p>
+</div>
+<div class="btns">
+<button id="bx" aria-pressed="false">Raggi X</button><button id="bshell" aria-pressed="false">Nascondi gusci</button><button id="bcog" aria-pressed="true">Baricentro</button><button id="bcab" aria-pressed="true">Cavi</button>
+</div>
+<div class="asm" id="asm"><div class="asmbar"><strong>Montaggio</strong><button id="aprev" aria-label="Passo precedente">◀</button><span id="anum">—</span><button id="anext" aria-label="Passo successivo">▶</button><button id="aall">Robot completo</button></div>
+<h3 id="atitle">Premi ▶ per montarlo passo per passo</h3><p id="atext">Ogni passo mostra i pezzi nuovi a colori pieni e quelli già montati in trasparenza. Clicca un pezzo nell’elenco per vederlo da solo.</p><p class="note" id="ahw"></p><div class="chips" id="aparts"></div></div>
+<div class="kpi" id="kpi"></div>
+</section>
+<section class="band grid2">
+<div><h2>Cosa è cambiato</h2><ul class="ch" id="changes"></ul></div>
+<div><h2>Braccia: coppie per giunto</h2><div class="scroll"><table id="arm"></table></div>
+<p class="note">Caso peggiore: braccio tutto disteso in orizzontale. "Oggetto max" lascia al servo un margine 2× sulla coppia di stallo; "In continuo" è quello che il servo tiene a lungo senza scaldare (≈6,5 kg·cm). Sulla spalla la molla toglie la parte indicata.</p>
+<h2 style="margin-top:26px">Stabilità</h2><div class="scroll"><table id="stab"></table></div>
+<p class="note">Pendenza oltre la quale si ribalta. Appoggio: cingoli da Y <span id="supy"></span>, fianchi a ±<span id="supx"></span> mm.</p></div>
+</section>
+<section class="band grid2">
+<div><h2>Masse</h2><table id="mass"></table><h2 style="margin-top:26px">Autonomia</h2><table id="power"></table></div>
+<div><h2>Verifiche</h2><div id="inter"></div><h2 style="margin-top:26px">Trazione</h2><table id="drive"></table></div>
+</section>
+<section class="band"><h2>Parti da stampare, una per una</h2><div class="scroll"><table class="stack" id="bom"></table></div>
+<p class="note">Gli STL sono nella cartella del progetto (cad/out5). Cingoli: <span id="nl"></span> maglie da 6 mm per lato, larghe 36 mm, in TPU 95A con perni Ø1.8 mm.</p></section>
+<section class="band"><div><h2>Cablaggio</h2><div class="scroll"><table id="wires"></table></div><p class="note">Lunghezze misurate sul percorso del modello, aggiungi 30–40 mm per le asole ai giunti.</p></div></section><section class="band"><h2>Da comprare: misure e interassi verificati</h2><div class="scroll"><table class="stack" id="buy"></table></div><p class="note">Misure da datasheet e disegni dei produttori (Pololu, Adafruit, Waveshare, Seeed, EMAX) o dalle schede dei rivenditori. Dove i cloni variano c’è scritto: misura il tuo pezzo con il calibro prima di stampare le sedi. Prezzi indicativi da venditori online economici, dicembre 2026.</p></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES={core:'Telaio centrale',belly:'Pancia',wheel:'Ruota cingolo',b624:'Cuscinetto 624ZZ',axle:'Asse M4 + dado',spacer:'Distanziale',coupler:'Giunto 3→5 mm',link:'Maglia cingolo',motor:'Motoriduttore N20 1:150 + encoder',cell:'Cella 18650',foam:'Spessore schiuma',power:'Interruttore',esp32s3:'ESP32-S3 Zero',tb6612:'Driver motori TB6612FNG',bus:'Interfaccia bus servo (2 canali)',reg:'Regolatore 6 V Pololu D36V50F6',bms:'BMS 2S IP2326 (USB-C)',buck:'Buck',mpu6050:'IMU MPU6050',face:'Cornice faccia',visor:'Visiera acrilico fumé',head:'Testa',cheek:'Guancia (sul display)',horn:'Squadretta',spring:'Molla',eye:'Occhio (sul display)',smile:'Sorriso (sul display)',ear:'Orecchio',antenna:'Antennina',hubcap:'Coprimozzo',neck:'Collo',max98357a:'Ampli MAX98357A',vl53l0x:'ToF anti-caduta',optical:'Sensore flusso ottico PAA5100JE',speaker:'Altoparlante 28 mm',pan:'Piastra servo collo',bearing:'Cuscinetto',neck:'Collo',head:'Testa',tilt:'Supporto servo testa',display:'Display 2.4" ILI9341',xiao:'XIAO ESP32S3 Sense',camera:'Camera OV3660',shoulder:'Staffa spalla',abd:'Apertura spalla',upper:'Braccio',forearm:'Avambraccio',elbow:'Squadretta gomito',pivot:'Perno interno',bolt:'Vite passante M2',grip:'Squadretta pinza',wrist:'Polso',roll:'Squadretta rotazione',hand:'Mano',finger:'Dito',tof:'ToF palmo',screws:'Viti e inserti',cable:'Cavo',arms:'Braccia (12 servo)'};
+const CABN={battery:'batteria',switch:'interruttore',power:'alimentazioni',servo:'linea 6 V servo',motor:'motore',core:'telaio → pancia',arm:'braccio',neck:'collo',head:'testa',display:'display'};
+const label=n=>{const p=n.split('_'),k=p[0];let s=NAMES[k]||n;if(k==='servo')s='Servo '+({pan:'collo STS3032',tilt:'testa STS3032',shoulder:'spalla STS3215',abd:'apertura spalla STS3215',elbow:'gomito STS3215',wrist:'polso STS3215',roll:'rotazione polso SCS0009',grip:'pinza STS3032'}[p[1]]||'');if(k==='horn')s='Squadretta '+({shoulder:'spalla',abd:'apertura',elbow:'gomito',wrist:'polso'}[p[1]]||'')+(p[2]==='idler'?' (folle, dietro)':'');if(k==='spring')s=p[1]==='pin'?'Perno molla M2.5':'Molla di compensazione';if(k==='neck'&&p[1]==='frame')s='Telaio collo (lega i servo spalla)';if(k==='head'&&p[1]==='frame')s='Scheletro testa (porta servo, display, XIAO)';if(k==='head'&&p[1]==='shell')s='Guscio testa';if(k==='cable')s='Cavo '+(CABN[p[1]]||p[1])+(p[2]==='loop'?' (asola spalla)':'');if(k==='buck')s='MP1584 a 5 V (logica)';if(k==='reg')s='Regolatore 6 V Pololu, lato '+(p[2]==='L'?'sinistro':'destro');if(k==='antenna'&&p[1]==='ufl')s='Antenna u.FL';if(k==='belly'&&p[1]==='badge')s='Anello altoparlante';if(k==='neck'&&p[1]==='collar')s='Collare collo';if(k==='shoulder'&&p[1]==='hood')s='Spallina';if(k==='shoulder'&&p[1]==='bracket')s='Staffa spalla (alluminio 2 mm)';if(k==='wrist'&&p[1]==='horn')s='Squadretta polso';if(k==='roll')s='Squadretta rotazione';if(k==='hand'&&p[1]==='cover')s='Mano, coperchio interno';if(k==='hand'&&p[1]==='body')s='Mano';if(k==='hand'&&p[1]==='spacer')s='Distanziale mano';if(k==='pivot'&&p[1]==='washer')s='Rondella perno';if(k==='pivot'&&p[1]==='screw')s='Vite M2 perno';if(k==='bolt')s=p[1]==='m2x35'?'Vite M2×35 mano':'Vite M2×25 braccio';if(k==='cable'&&p[1]==='hand')s=p[2]==='loop'?'Cavo bus pinza (asola rotazione)':'Cavo bus servo pinza';if(k==='eye'&&p[1]==='glint')s='Riflesso occhio (sul display)';if(k==='vl53l0x')s=p[1]==='front'?'ToF frontale VL53L0X':'ToF anti-caduta VL53L0X';if(k==='abd')s=p[1]==='horn'?'Squadretta apertura spalla':'Perno apertura spalla';if(k==='motor'&&p[1]==='clamp')s='Staffa motore';if(k==='core'&&p[1]==='tray')s='Ripiano schede';if(k==='core'&&p[1]==='lid')s='Coperchio telaio';if(k==='bearing')s='Cuscinetto '+({mr105:'MR105ZZ pignone','6800':'6800ZZ collo','683':'683ZZ tilt'}[p[1]]||'');if(k==='pan'&&p[1]==='horn')s='Squadretta alluminio pan';if(k==='tilt'&&p[1]==='pin')s='Perno M3 tilt';if(k==='tilt'&&p[1]==='horn')s='Squadretta alluminio tilt';if(k==='neck'&&p[1]==='tube')s='Tubo collo alluminio 10×8';if(k==='neck'&&p[1]==='coupler')s='Flangia collo';if(k==='wheel')s=(n.endsWith('_rt')&&/_L_/.test(n))||(n.endsWith('_ft')&&/_R_/.test(n))?'Ruota motrice':'Ruota folle';if(k==='finger'&&p[1]==='pad')s='Gommino dito';if(k==='wrist'&&p[1]==='block')s='Polso con sede rotazione';if(/_hf(_|$)/.test(n))s+=', metà davanti';if(/_hb(_|$)/.test(n))s+=', metà dietro';if(/_back(_|$)/.test(n))s+=', coperchio dietro';if(k==='motor'&&p[1]==='clamp')s='Staffa motore';if(k==='spacer')s='Distanziale ruota';if(/_L(_|$)/.test(n))s+=' sx';if(/_R(_|$)/.test(n))s+=' dx';return s};
+const view=$('#view');
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;view.prepend(R.domElement);
+const dark=()=>document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+R.setClearColor(dark()?0x1b1b1b:0xf2f2f2);
+const S=new THREE.Scene();const cam=new THREE.PerspectiveCamera(30,1,1,5000);
+S.add(new THREE.HemisphereLight(0xffffff,0x707888,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.7);dl.position.set(220,260,320);S.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,0.3);dl2.position.set(-200,-100,120);S.add(dl2);
+const grid=new THREE.GridHelper(400,40,0x9a9a9a,0xd0d0d0);grid.rotation.x=Math.PI/2;grid.material.transparent=true;grid.material.opacity=.45;S.add(grid);
+let tgt=new THREE.Vector3(0,0,100),th=2.5,ph=1.25,rad=720;
+function place(){cam.up.set(0,0,1);cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y-rad*Math.sin(ph)*Math.cos(th),tgt.z+rad*Math.cos(ph));cam.lookAt(tgt)}
+function size(){const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(view);
+let drag=null;const el=R.domElement;
+el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,b:e.button,m:0};el.setPointerCapture(e.pointerId)});
+el.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;drag.m+=Math.abs(dx)+Math.abs(dy);
+ if(drag.b===2||e.shiftKey){const k=rad/700,r=new THREE.Vector3().setFromMatrixColumn(cam.matrix,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrix,1);tgt.addScaledVector(r,-dx*k).addScaledVector(u,dy*k)}
+ else{th-=dx*.008;ph=Math.min(3.0,Math.max(.1,ph-dy*.008))}});
+el.addEventListener('pointerup',e=>{if(drag&&drag.m<4)pickAt(e);drag=null});
+el.addEventListener('contextmenu',e=>e.preventDefault());
+el.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(1600,Math.max(120,rad*Math.exp(e.deltaY*.001)))},{passive:false});
+let pinch=0;el.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)rad=Math.min(1600,Math.max(120,rad*pinch/d));pinch=d}},{passive:true});el.addEventListener('touchend',()=>pinch=0);
+// joints: UI values; gripper "g" drives ga (+g) and gb (-g)
+const UI=[['Testa',[['pan','Collo',-90,90],['tilt','Testa',-35,20]]],['Braccio sinistro',[['shL','Spalla',-10,170],['abL','Apertura',-5,95],['elL','Gomito',-110,110],['wrL','Polso',-95,95],['roL','Rotazione',-90,90],['gL','Pinza',0,45]]],['Braccio destro',[['shR','Spalla',-10,170],['abR','Apertura',-5,95],['elR','Gomito',-110,110],['wrR','Polso',-95,95],['roR','Rotazione',-90,90],['gR','Pinza',0,45]]]];
+const val={pan:0,tilt:0,shL:108,abL:0,elL:80,wrL:-16,roL:0,gL:8,shR:108,abR:0,elR:80,wrR:-16,roR:0,gR:8};
+$('#side').innerHTML=UI.map(([h,js])=>`<div><h3>${h}</h3>${js.map(([k,l,a,b])=>`<label class="j">${l}<input type="range" id="j_${k}" min="${a}" max="${b}" value="${val[k]}"><output id="o_${k}"></output></label>`).join('')}</div>`).join('')+'<div><label class="chk"><input type="checkbox" id="twin" checked> Braccia gemelle</label></div>';
+const J={};let REP=null,anim=null,wave=null;
+const quat=(ax,deg)=>new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...ax),deg*Math.PI/180);
+function apply(k,v){const n=J[k];if(n)n.node.quaternion.copy(n.q0).multiply(quat(REP.joints[k].axis,v))}
+function setV(k,v){val[k]=v;const i=$('#j_'+k);if(i){i.value=v;$('#o_'+k).textContent=Math.round(v)+'°'}
+ if(!REP)return;if(k==='gL'||k==='gR'){const s=k[1];apply('ga'+s,v);apply('gb'+s,-v)}else apply(k,v)}
+UI.forEach(([,js])=>js.forEach(([k])=>{$('#o_'+k).textContent=val[k]+'°';$('#j_'+k).addEventListener('input',e=>{anim=null;wave=null;const v=+e.target.value;setV(k,v);
+ if($('#twin').checked&&/[LR]$/.test(k)&&k!=='pan'){const o=k.slice(0,-1)+(k.endsWith('L')?'R':'L');setV(o,/^ro/.test(k)?-v:v)}live()})}));
+const meshes=[],shells=[],cables=[];
+$('#bcab').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);cables.forEach(m=>m.visible=on)};
+$('#bx').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);meshes.forEach(m=>{const mt=m.material;mt.transparent=on||m.userData.a<1;mt.opacity=on?(m.userData.shell?.12:.6):m.userData.a;mt.depthWrite=!(on&&m.userData.shell)})};
+$('#bshell').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);shells.forEach(m=>m.visible=!on)};
+// CoG marker + support polygon
+const cogM=new THREE.Group();{const s=new THREE.Mesh(new THREE.SphereGeometry(4.5,20,14),new THREE.MeshBasicMaterial({color:0xe4002b,depthTest:false}));s.renderOrder=9;cogM.add(s);
+ const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,0,-1)]),new THREE.LineDashedMaterial({color:0xe4002b,dashSize:3,gapSize:2,depthTest:false}));ln.renderOrder=9;cogM.add(ln);cogM.userData.ln=ln}
+S.add(cogM);const poly=new THREE.LineLoop(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xe4002b}));S.add(poly);
+$('#bcog').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);cogM.visible=poly.visible=on;$('#live').style.display=on?'':'none'};
+const partNode={};
+function live(){if(!REP||!REP.parts)return;let M=0;const c=new THREE.Vector3(),v=new THREE.Vector3();
+ S.updateMatrixWorld(true);
+ REP.parts.forEach(p=>{const n=partNode[p.n];if(!n)return;const pv=p.g==='base'?[0,0,0]:REP.joints[p.g].pivot;v.set(p.c[0]-pv[0],p.c[1]-pv[1],p.c[2]-pv[2]).applyMatrix4(n.matrixWorld);c.addScaledVector(v,p.m);M+=p.m});
+ c.multiplyScalar(1/M);cogM.position.copy(c);cogM.userData.ln.scale.set(1,1,c.z);cogM.userData.ln.computeLineDistances();
+ const s=REP.stability.support,deg=r=>(Math.atan2(r,c.z)*180/Math.PI).toFixed(1);
+ const f=deg(s.y_front-c.y),b=deg(c.y-s.y_rear),sd=deg(s.x-Math.abs(c.x));
+ $('#live').innerHTML=`<b>Baricentro</b> ${c.y.toFixed(1)} avanti · ${c.z.toFixed(1)} alto<br>Ribalta a: avanti <b class="${f<15?'bad':''}">${f}°</b> · indietro ${b}° · lato ${sd}°`}
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+function pickAt(e){const r=el.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0];const p=$('#pick');if(!h){p.style.display='none';return}p.textContent=label(h.object.userData.part);p.style.display='block';if(TOUCH)touch(zone(h.object.userData.part))}
+function toPose(name,ms=900){const P=REP.poses[name];if(!P)return;const t={};Object.entries(P).forEach(([k,v])=>{if(/^ga/.test(k))t['g'+k[2]]=v;else if(!/^gb/.test(k))t[k]=v});anim={from:{...val},t,t0:performance.now(),ms}}
+$('#poses').addEventListener('click',e=>{const b=e.target.closest('[data-pose]');if(!b||!REP)return;wave=null;const n=b.dataset.pose;toPose(n);if(n==='saluta')wave={t0:performance.now()+900}});
+const ld=new THREE.GLTFLoader();
+Promise.all([fetch('report.json').then(r=>r.json()),new Promise((res,rej)=>ld.load('bricio.gltf.json',res,x=>{if(x.loaded)$('#load').textContent='Caricamento modello… '+(x.loaded/1048576).toFixed(1)+' MB'},rej))]).then(([rep,g])=>{
+ REP=rep;$('#load').remove();
+ const holder=new THREE.Group();holder.rotation.x=Math.PI/2;holder.add(g.scene);S.add(holder);HOLD=holder;HQ0=holder.quaternion.clone();   // undo the glTF Y-up root rotation
+ g.scene.traverse(o=>{if(rep.joints[o.name]&&!J[o.name]&&!o.isMesh)J[o.name]={node:o,q0:o.quaternion.clone()};
+  if(o.isMesh){meshes.push(o);let p=o;if(p.parent&&p.parent.name&&p.name.startsWith(p.parent.name+'_'))p=p.parent;while(p&&!(p.name&&!rep.joints[p.name]&&p.name!=='bricio'))p=p.parent;const part=(p||o).name;o.userData.part=part;partNode[part]=o;
+   const a=/^visor/.test(part)?.35:/^ear_cap/.test(part)?.85:1;o.userData.a=a;
+   o.material=new THREE.MeshStandardMaterial({color:o.material.color,roughness:/^visor/.test(part)?.1:.55,metalness:/motor|mr63|axle|bearing|tube/.test(part)?.5:.03,transparent:a<1,opacity:a,side:THREE.DoubleSide});
+   if(/^(belly|head_shell|core_lid|shoulder_hood|face_bezel)/.test(part)){o.userData.shell=true;shells.push(o)}if(/^cable/.test(part))cables.push(o)}});
+ Object.keys(val).forEach(k=>setV(k,val[k]));
+ if(rep.stability){const s=rep.stability.support;poly.geometry.setFromPoints([[s.x,s.y_rear],[s.x,s.y_front],[-s.x,s.y_front],[-s.x,s.y_rear]].map(([x,y])=>new THREE.Vector3(x,y,.3)))}
+ if(rep.mass)tables(rep);live();
+}).catch(err=>{$('#load').textContent='Modello non caricato: '+err});
+let ASM=-1,ISO=null;
+const hit=(part,prefs)=>prefs.some(p=>part===p||part.startsWith(p));
+function restore(){ASM=-1;ISO=null;const sh=$('#bshell').getAttribute('aria-pressed')==='true',cb=$('#bcab').getAttribute('aria-pressed')==='true';
+ meshes.forEach(m=>{m.visible=!((m.userData.shell&&sh)||(cables.includes(m)&&!cb));m.material.opacity=m.userData.a;m.material.transparent=m.userData.a<1;m.material.depthWrite=true});
+ $('#anum').textContent='—';document.querySelectorAll('[data-iso].on').forEach(b=>b.classList.remove('on'))}
+function frame(ms){const b=new THREE.Box3();ms.forEach(m=>b.expandByObject(m));if(b.isEmpty())return;const c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());tgt.copy(c);rad=Math.min(1600,Math.max(120,Math.max(z.x,z.y,z.z)*3.2))}
+function showStep(i){const st=REP.steps;ASM=Math.max(0,Math.min(st.length-1,i));ISO=null;
+ const done=st.slice(0,ASM).flatMap(s=>s.parts),now=st[ASM].parts,all=now.length===0;
+ meshes.forEach(m=>{const p=m.userData.part,n=all||hit(p,now),d=hit(p,done);m.visible=n||d;m.material.transparent=!n||m.userData.a<1;m.material.opacity=n?m.userData.a:.16;m.material.depthWrite=n});
+ $('#anum').textContent=`${ASM+1} / ${st.length}`;$('#atitle').textContent=st[ASM].title;$('#atext').textContent=st[ASM].text;$('#ahw').textContent=st[ASM].hw?'Viteria: '+st[ASM].hw:'';
+ const names=[...new Set(meshes.filter(m=>hit(m.userData.part,now)).map(m=>m.userData.part))];
+ const grp={};names.forEach(n=>{const l=label(n).replace(/ (sx|dx)$/,'');(grp[l]=grp[l]||[]).push(n)});
+ $('#aparts').innerHTML=Object.entries(grp).map(([l,ns])=>`<button data-iso="${esc(ns[0])}">${esc(l)}${ns.length>1?' ×'+ns.length:''}</button>`).join('');
+ if(!all)frame(meshes.filter(m=>m.visible));}
+function isolate(name,btn){if(ISO===name){restore();$('#pick').style.display='none';return}restore();ISO=name;const exact=meshes.some(m=>m.userData.part===name);
+ const ms=meshes.filter(m=>exact?m.userData.part===name:m.userData.part.startsWith(name));meshes.forEach(m=>m.visible=ms.includes(m));frame(ms);
+ if(btn)btn.classList.add('on');$('#pick').textContent=label(ms[0]?ms[0].userData.part:name)+(ms.length>1&&!exact?' ×'+ms.length:'')+' · clicca di nuovo per tornare';$('#pick').style.display='block';$('#view').scrollIntoView({behavior:'smooth',block:'center'})}
+function asmInit(r){if(!r.steps)return;$('#anext').onclick=()=>showStep(ASM+1);$('#aprev').onclick=()=>showStep(ASM<0?0:ASM-1);$('#aall').onclick=()=>{restore();tgt.set(0,0,100);rad=720;$('#atitle').textContent='Robot completo';$('#atext').textContent='';$('#ahw').textContent='';$('#aparts').innerHTML=''};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-iso]');if(b&&REP)isolate(b.dataset.iso,b)})}
+function tables(r){
+ const m=r.mass,st=r.stability.poses,a=r.arm,d=r.drive,pw=r.power;
+ $('#kpi').innerHTML=[[m.total.toFixed(0),'g','massa totale, cavi compresi'],[a.dof,'assi','per braccio + pinza'],[a.torques.sh.max_obj_2x,'g','oggetto max (margine 2×)'],[a.grip_force_N,'N','forza per dito'],[pw.pack_Wh,'Wh','batteria 2S2P'],[r.cost_eur,'€','costo pezzi stimato']].map(([v,u,l])=>`<div><span class="num">${esc(v)}<small> ${u}</small></span><span>${l}</span></div>`).join('');
+ const JN={sh:'Spalla avanti/indietro (STS3215 + molla)',ab:'Apertura spalla (STS3215)',el:'Gomito (STS3215)',wr:'Polso (STS3215)'};
+ $('#arm').innerHTML='<tr><th>Giunto</th><th class="n">Vuoto</th><th class="n">Con 50 g</th><th class="n">Molla</th><th class="n">Servo</th><th class="n">Margine</th><th class="n">Oggetto max</th><th class="n">In continuo</th></tr>'+Object.entries(a.torques).map(([k,t])=>`<tr><td>${JN[k]}</td><td class="n">${t.empty} kg·cm</td><td class="n">${t.g50}</td><td class="n">${t.spring?'−'+t.spring:'—'}</td><td class="n">${t.servo}</td><td class="n ${t.margin50<2?'bad':''}">${t.margin50}×</td><td class="n">${t.max_obj_2x} g</td><td class="n">${t.max_obj_cont} g</td></tr>`).join('')+
+  `<tr><td>Rotazione polso (SCS0009)</td><td class="n" colspan="7">${esc(a.roll_torque_kgcm)} kg·cm su 2.3</td></tr><tr><td>Pinza a 3 dita, pollice contro due (STS3032, ingranaggi 1:1, a stallo)</td><td class="n" colspan="7">${a.grip_force_N} N per dito · apertura ${a.grip_open_mm} mm</td></tr><tr><td>Lunghezze</td><td class="n" colspan="7">${a.L1} + ${a.L2} + ${a.LG} = ${a.reach} mm · massa braccio ${a.arm_mass_g} g</td></tr><tr><td>Presa da terra</td><td class="n" colspan="7">a ${a.pick.y} mm davanti, pinza inclinata ${a.pick.grip_abs}°</td></tr>`;
+ const SN={braccia_aperte:'Braccia aperte',riposo:'Riposo',presa:'Presa a terra',presa_2x50g:'… con 2 oggetti da 50 g',mostra:'Mostra alla camera',mostra_2x50g:'… con 2 oggetti da 50 g',braccia_su:'Braccia su'};
+ $('#stab').innerHTML='<tr><th>Posa</th><th class="n">Avanti</th><th class="n">Indietro</th><th class="n">Lato</th></tr>'+Object.entries(st).map(([k,t])=>`<tr><td>${SN[k]||k}</td><td class="n ${t.forward<15?'bad':''}">${t.forward}°</td><td class="n ${t.backward<15?'bad':''}">${t.backward}°</td><td class="n">${t.side}°</td></tr>`).join('');
+ const s=r.stability.support;$('#supy').textContent=`${s.y_rear} a ${s.y_front} mm`;$('#supx').textContent=s.x;
+ const mx=Math.max(...m.breakdown.map(x=>x[1]));
+ $('#mass').innerHTML='<tr><th>Gruppo</th><th class="n">g</th><th style="width:40%"></th></tr>'+m.breakdown.slice(0,14).map(([k,v])=>`<tr><td>${esc(k==='cell'?'Celle 18650 (4)':k==='link'?'Maglie cingoli (100)':k==='wheel'?'Ruote (8)':k==='servo'?'Servo collo e testa':k==='cable'?'Cavi':NAMES[k]||k)}</td><td class="n">${v}</td><td><span class="bar" style="width:${(v/mx*100).toFixed(1)}%"></span></td></tr>`).join('');
+ $('#power').innerHTML=`<tr><td>Batteria ${esc(pw.pack)}</td><td class="n">${pw.pack_Wh} Wh</td></tr><tr><td>Linee</td><td class="n">${esc(pw.rails.logic)} · ${esc(pw.rails.servo)}</td></tr><tr><td>Consumo medio (WiFi + camera, guida e gesti leggeri)</td><td class="n">${pw.avg_W} W</td></tr><tr><td>Picco totale</td><td class="n">${pw.peak_A_5V6V} A</td></tr><tr><td>Autonomia tipica</td><td class="n">${pw.hours} h</td></tr>`;
+ const g=r.ground,bad=Object.entries(g).filter(([,v])=>v[1]<0.5),I=r.interferences;
+ $('#inter').innerHTML=(I.length?`<p class="bad">${I.length} interferenze</p><div class="scroll"><table><tr><th>Posa</th><th>Pezzi</th><th class="n">mm³</th></tr>${I.map(i=>`<tr><td>${esc(i.pose)}</td><td>${esc(label(i.a))} ↔ ${esc(label(i.b))}</td><td class="n">${i.vol}</td></tr>`).join('')}</table></div>`:`<p class="ok">Nessuna compenetrazione tra ${r.parts.length} pezzi in ${Object.keys(r.poses).length} pose.</p>`)+
+  `<p>${bad.length?`<span class="bad">Tocca terra in: ${bad.map(([k])=>esc(k)).join(', ')}</span>`:'<span class="ok">Niente tocca il pavimento</span> tranne i cingoli, in tutte le pose.'}</p>`;
+ $('#drive').innerHTML=`<tr><td>Modulo cingolo (L × A × larghezza)</td><td class="n">${d.track_length} × ${d.track_height} × ${d.track_width} mm</td></tr><tr><td>Gradino superabile (stima)</td><td class="n">≈ ${d.obstacle_mm} mm</td></tr><tr><td>Luce sotto il telaio / spazio tra cingolo e telaio</td><td class="n">${d.core_clearance} / ${d.gap} mm</td></tr><tr><td>Motori</td><td class="n">${esc(d.motor)}</td></tr><tr><td>Maglie per cingolo</td><td class="n">${d.track_links} × 6 mm</td></tr><tr><td>Passo ruote / carreggiata</td><td class="n">${d.wheelbase} / ${d.track_gauge} mm</td></tr><tr><td>Velocità a ${d.rpm} rpm</td><td class="n">${d.speed_mm_s} mm/s</td></tr><tr><td>Coppia per girare sul posto</td><td class="n">${d.pivot_turn_torque_per_motor_kgcm} kg·cm</td></tr><tr><td>Coppia continua per motore</td><td class="n">${d.n20_rated_torque_kgcm} kg·cm</td></tr>`;
+ $('#nl').textContent=d.track_links;
+ $('#wires').innerHTML='<tr><th>Fascio</th><th>Conduttori</th><th class="n">AWG</th><th class="n">mm</th></tr>'+r.cables.map(c=>`<tr><td>${esc(label(c.name))}</td><td>${esc(c.conductors)}</td><td class="n">${c.awg}</td><td class="n">${c.length_mm}</td></tr>`).join('');
+ $('#buy').innerHTML='<thead><tr><th>Componente</th><th>Q.tà</th><th>Dove</th><th>Misure reali</th><th>Fori / interfaccia</th><th>Verifica</th><th class="n">≈ €</th><th></th></tr></thead><tbody>'+r.bom_buy.map(([n,q,w,p,d,h,v,pre])=>`<tr><td>${esc(n)}</td><td>${q}</td><td>${esc(w)}</td><td>${esc(d)}</td><td>${esc(h)}</td><td class="${/misur|variano|scegliere|verificare/.test(v)?'bad':''}">${esc(v)}</td><td class="n">${(q*p).toFixed(1)}</td><td>${pre?`<button data-iso="${esc(pre)}">isola</button>`:''}</td></tr>`).join('')+`<tr><td><b>Totale</b></td><td></td><td></td><td></td><td></td><td></td><td class="n"><b>${r.cost_eur}</b></td><td></td></tr></tbody>`;
+ $('#bom').innerHTML='<thead><tr><th>File STL</th><th>Pezzo</th><th>Q.tà</th><th>Materiale</th><th class="n">g</th><th>Come stamparlo</th><th></th></tr></thead><tbody>'+r.print_parts.map(c=>`<tr><td>${esc(c.stl)}.stl</td><td>${esc(label(c.part).replace(/ (sx|dx)$/,'')+(/_sx$/.test(c.stl)?' sinistro':/_dx$/.test(c.stl)?' destro':''))}</td><td>${c.qty}</td><td>${esc(c.mat)}</td><td class="n">${c.g}</td><td>${esc(c.note)}</td><td><button data-iso="${esc(c.part)}">isola</button></td></tr>`).join('')+'</tbody>';
+ asmInit(r);
+}
+const CHANGES=[
+['16','Braccia forti','Spalla, apertura, gomito e polso su servo STS3215: 16,5 kg·cm a 6 V invece di 4,5. Ogni servo ha due squadrette, quella con l\'uscita e una folle dietro, e ogni forcella si avvita su tutte e due: niente perni stampati, niente gioco. Il peso sollevabile in mano sale di circa 4 volte.'],
+['↥','Molla sulla spalla','Una molla a trazione dentro la pancia, con un filo sulla squadretta folle del servo spalla, regge circa metà del peso del braccio: il servo lavora meno e scalda meno a braccio teso.'],
+['▭','Staffa spalla in alluminio','Lamiera da 2 mm tagliata al CNC (file DXF incluso) e piegata a U: rigida dove il braccio fa più leva.'],
+['⇲','Corpo più grande','Pancia larga 92 mm e profonda 72 per far stare i servo grandi delle spalle, legati tra loro dal telaio del collo. I regolatori stanno sul fondo, uno per lato.'],
+['☺','Volto nuovo','Display da 2,4" dietro una visiera di acrilico fumé tagliata al CNC: si vede solo il volto acceso, senza cornice. Occhi arrotondati, guance e sorriso; la camera sta sopra la visiera.'],
+['⌂','Testa con scheletro','Uno scheletro in PETG porta servo tilt, cuscinetto, display, XIAO con camera e microfono. Il guscio non regge niente: si infila sopra e si fissa con 2 viti, si può ristampare o cambiare senza toccare l\'elettronica.'],
+['✋','Pinza a 3 dita','Un pollice contro due dita, con le punte tonde e un gommino ciascuna. Si chiude del tutto, prende anche cose sottili e tiene ferme quelle tonde. Servo STS3032: circa 18 N per dito, apertura 46 mm.'],
+['▶','Comportamenti animati','Pulsanti per vederlo vivere: saluto, raccolta e lancio di una palla, balletto, noia (sbadiglia e si addormenta), rabbia (pugni, vapore dalle orecchie, poi si offende e si gira). Lo puoi accarezzare, fargli il solletico, stringergli la mano o punzecchiarlo, anche cliccando direttamente sul robot. Sono costruiti sulle pose verificate.']];
+$('#changes').innerHTML=CHANGES.map(([n,t,d])=>`<li><span class="num">${esc(n)}</span><div><b>${esc(t)}</b>${esc(d)}</div></li>`).join('');
+function loop(t){requestAnimationFrame(loop);
+ if(anim){const k=Math.min(1,(t-anim.t0)/anim.ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;Object.keys(anim.t).forEach(j=>setV(j,anim.from[j]+(anim.t[j]-anim.from[j])*e));live();if(k>=1)anim=null}
+ else if(wave&&t>wave.t0){setV('roR',Math.sin((t-wave.t0)/200)*50);live()}
+ behFrame(t);
+ place();R.render(S,cam)}
+// ---- behaviours: face expressions, moods, touch reactions, a ball, a little dance (animation only, built from the checked poses)
+let BT=0,HOLD=null,HQ0=null,FN=null,ball=null,bs=null,blinkT=-1e9,nextBlink=2000,spin=null,TOUCH=false,SLEEP=false,lastAct=performance.now(),nextZ=0,busy=false;
+const osc={},wob={yaw:0,pitch:0,turn:0},SPR=[],TEX={},POKES=[];
+const FACE={norm:{ex:1,ez:1,ey:0,sm:1,smz:1,ck:1,wL:1,wR:1,rot:0,red:0},
+ happy:{ex:1.05,ez:.34,ey:2.5,sm:1.6,smz:1.7,ck:1.35},surp:{ex:1.18,ez:1.18,ey:1,sm:.55,smz:1.9},
+ shy:{ex:1.05,ez:.34,ey:2.5,sm:1.3,smz:1.4,ck:1.7,wR:.12,red:.5},love:{ex:1.05,ez:.3,ey:2.5,sm:1.5,smz:1.6,ck:1.7,red:.7},
+ laugh:{ex:1.05,ez:.22,ey:2.5,sm:1.9,smz:2.4,ck:1.5,red:.4},bored:{ez:.42,ey:-2,sm:.9,smz:.25,ck:.9},
+ yawn:{ez:.1,ey:-1,sm:1.3,smz:3.2},sleepy:{ez:.1,ey:-2,sm:.7,smz:.25},annoyed:{ez:.6,ey:-1,rot:12,sm:.9,smz:-.6},
+ angry:{ex:1.05,ez:.7,rot:24,sm:1.1,smz:-1.4,ck:1.3,red:1},pout:{ez:.55,ey:-1,rot:14,sm:.6,smz:-.8,ck:1.2,red:.5}};
+const face={...FACE.norm,lx:0,lz:0},faceT={...face};
+function faceSet(n,o){Object.assign(faceT,FACE.norm,FACE[n]||{},o||{})}
+const YAX=new THREE.Vector3(0,1,0),ZAX=new THREE.Vector3(0,0,1),XAX=new THREE.Vector3(1,0,0),RED=new THREE.Color(0xff2a2a);
+function faceInit(){FN={};meshes.forEach(m=>{const p=m.userData.part;if(!/^(eye_|cheek_|smile)/.test(p))return;const n=m.parent&&m.parent.name===p?m.parent:m;
+  if(!FN[p])FN[p]={n,b:new THREE.Box3(),p0:n.position.clone(),ms:[]};FN[p].ms.push(m);m.userData.c0=m.material.color.clone();m.geometry.computeBoundingBox();FN[p].b.union(m.geometry.boundingBox)});
+ Object.values(FN).forEach(f=>f.c=f.b.getCenter(new THREE.Vector3()));['L','R'].forEach(s=>{if(FN['eye_glint_'+s]&&FN['eye_'+s])FN['eye_glint_'+s].c=FN['eye_'+s].c})}
+function sc(p,sx,sz,dx,dz,rot){const f=FN[p];if(!f)return;const q=new THREE.Quaternion().setFromAxisAngle(YAX,(rot||0)*Math.PI/180);
+ f.n.quaternion.copy(q);f.n.scale.set(sx,1,sz);const v=f.c.clone().multiply(new THREE.Vector3(sx,1,sz)).applyQuaternion(q);
+ f.n.position.set(f.p0.x+f.c.x-v.x+dx,f.p0.y+f.c.y-v.y,f.p0.z+f.c.z-v.z+dz)}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function boxOf(re){const b=new THREE.Box3();meshes.forEach(m=>{if(re.test(m.userData.part))b.expandByObject(m)});return b}
+const padC=side=>boxOf(new RegExp('^finger_pad_.*_'+side+'$')).getCenter(new THREE.Vector3());
+function headTop(dx=0,dz=0){S.updateMatrixWorld(true);const b=boxOf(/^head_shell/),c=b.getCenter(new THREE.Vector3());return new THREE.Vector3(c.x+dx,c.y,b.max.z+dz)}
+function earPos(s){S.updateMatrixWorld(true);return boxOf(new RegExp('^ear_.*'+(s>0?'L':'R')+'$')).getCenter(new THREE.Vector3())}
+function txtTex(t,col){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.font='bold 92px system-ui,"Segoe UI Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.fillText(t,64,70);return new THREE.CanvasTexture(c)}
+function puff(t,col,pos,o={}){const k=t+col;TEX[k]=TEX[k]||txtTex(t,col);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX[k],transparent:true,depthTest:false}));
+ s.renderOrder=10;const sz=o.size||20;s.scale.set(sz,sz,1);s.position.copy(pos);S.add(s);SPR.push({s,t0:performance.now(),ms:o.ms||1600,v:o.v||new THREE.Vector3(0,0,40),sz,grow:o.grow||0})}
+function at(p,fn){const sv={...val};Object.entries(p).forEach(([k,v])=>setV(k,v));S.updateMatrixWorld(true);const r=fn();Object.entries(sv).forEach(([k,v])=>setV(k,v));S.updateMatrixWorld(true);return r}
+function P(name,side){const o={};Object.entries(REP.poses[name]||{}).forEach(([k,v])=>{if(/^gb/.test(k))return;const kk=/^ga/.test(k)?'g'+k[2]:k;if(!side||(side!=='H'&&kk.endsWith(side))||(side==='H'&&(kk==='pan'||kk==='tilt')))o[kk]=v});return o}
+const REST=()=>({...P('riposo','L'),...P('riposo','R'),pan:0,tilt:0});
+function mix(a,b,k){const o={};for(const j in b)o[j]=(a[j]??val[j])+(b[j]-(a[j]??val[j]))*k;return o}
+const tick=()=>new Promise(r=>requestAnimationFrame(r));
+async function go(t,ms,id){wave=null;anim={from:{...val},t,t0:performance.now(),ms};while(anim){await tick();if(id!==BT)throw 0}}
+async function wait(ms,id){const t0=performance.now();while(performance.now()-t0<ms){await tick();if(id!==BT)throw 0}}
+function ease(t0,ms,a,b){return t=>{const k=clamp((t-t0)/ms,0,1),e=k<.5?2*k*k:1-(-2*k+2)**2/2;return a+(b-a)*e}}
+function moodTxt(t){const m=$('#mood');if(m)m.textContent=t}
+function stopBeh(){BT++;busy=false;Object.keys(osc).forEach(k=>delete osc[k]);faceSet('norm');faceT.lx=faceT.lz=0;spin=null;wob.yaw=wob.pitch=wob.turn=0;SLEEP=false;
+ if(ball){S.remove(ball);ball=null;bs=null}document.querySelectorAll('[data-beh]').forEach(b=>b.setAttribute('aria-pressed','false'));moodTxt(TOUCH?'Umore: tranquillo':'')}
+async function run(name,btn){if(!REP)return;stopBeh();if(typeof restore==='function')restore();anim=null;const id=BT;busy=true;lastAct=performance.now();if(btn)btn.setAttribute('aria-pressed','true');
+ try{await BEH[name](id)}catch(e){if(e!==0)console.error(e)}
+ if(id===BT){busy=false;lastAct=performance.now();Object.keys(osc).forEach(k=>delete osc[k]);wob.yaw=wob.pitch=0;if(!SLEEP){faceSet('norm');faceT.lx=faceT.lz=0;moodTxt(TOUCH?'Umore: tranquillo':'')}if(btn)btn.setAttribute('aria-pressed','false')}}
+function zone(p){if(/^(head|visor|ear|antenna|eye|cheek|smile|display|camera|xiao)/.test(p))return'carezza';if(/^(hand|finger|grip|wrist_block|servo_(grip|roll))/.test(p))return'mano';
+ if(/^(upper_arm|forearm|shoulder|horn|servo_(shoulder|abd|elbow|wrist)|link|wheel|hubcap|track)/.test(p))return'solletico';return'pungola'}
+function touch(kind){lastAct=performance.now();if(SLEEP){run('sveglia');return}run(kind)}
+const BEH={
+ async saluto(id){const rest=REST();await go(rest,500,id);moodTxt('Umore: contento');
+  faceSet('happy');await go({...P('saluta','R'),pan:20,tilt:12},900,id);
+  const t0=performance.now();osc.roR=t=>-45+Math.sin((t-t0)/170)*45;osc.pan=t=>20+Math.sin((t-t0)/400)*8;
+  await wait(1500,id);faceSet('shy');puff('♥','#ff6b6b',headTop(20,4),{size:16});await wait(700,id);faceSet('happy');await wait(1300,id);
+  delete osc.roR;delete osc.pan;faceSet('norm');await go(rest,900,id)},
+ async palla(id){const rest=REST(),pg=P('presa','R'),gG=pg.gR;moodTxt('Umore: curioso');
+  const gc=at({...rest,...pg},()=>padC('R')),r=clamp(gc.z,11,22);
+  const hi=[-14,14].map(d=>({...pg,shR:pg.shR+d})).map(p=>({p,z:at({...rest,...p},()=>padC('R').z)})).sort((a,b)=>b.z-a.z)[0].p;
+  ball=new THREE.Mesh(new THREE.SphereGeometry(r,32,20),new THREE.MeshStandardMaterial({color:0x2f80ed,roughness:.35}));ball.userData.r=r;S.add(ball);
+  ball.position.set(gc.x,gc.y,r);bs={mode:'rest',v:new THREE.Vector3(),look:true};
+  await go(rest,500,id);faceSet('surp');puff('!','#e4002b',headTop(0,6));await go({tilt:-30},700,id);await wait(500,id);faceSet('happy');moodTxt('Umore: contento');
+  await go({...hi,gR:45},1000,id);await go({...pg,gR:45},600,id);await go({gR:gG},350,id);bs.mode='held';bs.last=null;
+  await go({...P('mostra','R'),tilt:-10},1300,id);
+  let t0=performance.now();osc.roR=t=>P('mostra','R').roR+Math.sin((t-t0)/220)*35;await wait(1700,id);delete osc.roR;
+  faceSet('norm');const mo=P('mostra','R'),thr={};for(const k in pg)if(k!=='gR')thr[k]=mo[k]+(pg[k]-mo[k])*.6;
+  const g=go(thr,420,id);await wait(230,id);bs.mode='fly';bs.v.set(-ball.position.x*.4,520,480);bs.lt=performance.now();setV('gR',45);faceSet('surp');await g;
+  await go({tilt:-25},500,id);await wait(2200,id);faceSet('happy');
+  await go({...P('braccia_su','L'),...P('braccia_su','R'),tilt:10},700,id);await wait(700,id);faceSet('norm',{lx:faceT.lx});await go(rest,1000,id)},
+ async ballo(id){const rest=REST(),uL=P('braccia_su','L'),uR=P('braccia_su','R'),rL=P('riposo','L'),rR=P('riposo','R');
+  faceSet('happy');moodTxt('Umore: in festa');await go(rest,500,id);
+  for(let i=0;i<6;i++){const a=i%2===0;await go({...(a?uL:rL),...(a?rR:uR),pan:a?25:-25,tilt:a?10:-6},430,id);if(i===1||i===4)puff('♪','#2f80ed',headTop(a?-30:30,0),{size:18});if(i===3)faceSet('shy');if(i===4)faceSet('happy')}
+  await go({...P('braccia_aperte'),pan:0,tilt:5},600,id);
+  const t0=performance.now();osc.roL=t=>Math.sin((t-t0)/120)*40;osc.roR=t=>-Math.sin((t-t0)/120)*40;spin={t0,ms:1800};await wait(1900,id);spin=null;
+  delete osc.roL;delete osc.roR;faceSet('surp');await go({gL:45,gR:45,tilt:15},350,id);puff('★','#f2b705',headTop(0,8),{size:24});await wait(500,id);faceSet('happy');await wait(900,id);
+  faceSet('norm');await go(rest,900,id)},
+ async carezza(id){moodTxt('Umore: coccolato');POKES.length=0;faceSet('love');await go({tilt:14,pan:0},450,id);
+  const t0=performance.now();osc.pan=t=>Math.sin((t-t0)/260)*10;osc.tilt=t=>14+Math.sin((t-t0)/180)*3;
+  for(let i=0;i<4;i++){puff('♥','#ff6b6b',headTop((i%2?1:-1)*18,2),{size:14+i*3,v:new THREE.Vector3(0,0,35)});await wait(450,id)}
+  delete osc.pan;delete osc.tilt;faceSet('happy');await go({tilt:0,pan:0},500,id);await wait(400,id)},
+ async solletico(id){moodTxt('Umore: ride');POKES.length=0;const rest=REST();faceSet('laugh');await go(rest,300,id);
+  const t0=performance.now();osc._yaw=t=>Math.sin((t-t0)/55)*6;osc.shL=t=>rest.shL+Math.sin((t-t0)/90)*12;osc.shR=t=>rest.shR-Math.sin((t-t0)/90)*12;osc.tilt=t=>8+Math.sin((t-t0)/70)*4;
+  const W=['ih','ah','ih','ah','eh'];for(let i=0;i<5;i++){puff(W[i],'#e4002b',headTop((i%2?1:-1)*(26+i*2),0),{size:20,ms:900,v:new THREE.Vector3((i%2?1:-1)*25,0,45)});await wait(360,id)}
+  delete osc._yaw;delete osc.shL;delete osc.shR;delete osc.tilt;faceSet('happy');await go(rest,500,id);await wait(500,id)},
+ async mano(id){moodTxt('Umore: socievole');const rest=REST(),mo=P('mostra','R'),pg=P('presa','R'),hs={};for(const k in pg)if(k!=='gR')hs[k]=mo[k]+(pg[k]-mo[k])*.6;
+  faceSet('happy');await go({...hs,gR:45,pan:-10,tilt:-5},900,id);await go({gR:14},300,id);
+  const t0=performance.now(),e0=val.elR;osc.elR=t=>e0+Math.sin((t-t0)/110)*7;await wait(1400,id);delete osc.elR;
+  await go({gR:45},250,id);faceSet('shy');puff('♥','#ff6b6b',headTop(-18,4),{size:16});await go(rest,900,id)},
+ async pungola(id){const now=performance.now();POKES.push(now);while(POKES.length&&now-POKES[0]>8000)POKES.shift();const n=POKES.length;
+  if(n>=3){POKES.length=0;return BEH.rabbia(id)}
+  if(n===1){moodTxt('Umore: sorpreso');faceSet('surp');puff('!','#e4002b',headTop(0,6));osc._pitch=ease(now,180,0,-4);await wait(220,id);osc._pitch=ease(performance.now(),400,-4,0);await wait(700,id);return}
+  moodTxt('Umore: seccato');faceSet('annoyed');puff('…','#555',headTop(22,4),{size:22});const t0=performance.now();osc.pan=t=>Math.sin((t-t0)/90)*14*Math.max(0,1-(t-t0)/900);
+  await wait(950,id);delete osc.pan;await wait(500,id)},
+ async rabbia(id){moodTxt('Umore: arrabbiato!');const rest=REST(),mL=P('mostra','L'),mR=P('mostra','R');
+  faceSet('angry');puff('💢','#e4002b',headTop(26,6),{size:26,ms:2200,v:new THREE.Vector3(0,0,8)});
+  await go({...mL,...mR,gL:0,gR:0,tilt:-8,pan:0},500,id);
+  let t0=performance.now();osc.elL=t=>mL.elL+Math.sin((t-t0)/60)*9;osc.elR=t=>mR.elR-Math.sin((t-t0)/60)*9;osc.pan=t=>Math.sin((t-t0)/85)*12;osc._pitch=t=>Math.abs(Math.sin((t-t0)/110))*-2.5;
+  for(let i=0;i<9;i++){const s=i%2?1:-1,e=earPos(s);puff('●','#9aa0a6',e.add(new THREE.Vector3(s*6,0,4)),{size:8,grow:22,ms:1100,v:new THREE.Vector3(s*25,0,55)});await wait(190,id)}
+  delete osc.elL;delete osc.elR;delete osc.pan;delete osc._pitch;
+  moodTxt('Umore: offeso');faceSet('pout');await go(rest,500,id);t0=performance.now();osc._turn=ease(t0,700,0,-55);await go({pan:-35,tilt:6},700,id);
+  puff('hmpf','#555',headTop(-30,6),{size:26,ms:1500});await wait(2000,id);
+  faceSet('annoyed');await wait(500,id);t0=performance.now();osc._turn=ease(t0,700,-55,0);await go({pan:0,tilt:0},700,id);faceSet('norm');await wait(300,id)},
+ async noia(id){moodTxt('Umore: annoiato');const rest=REST();faceSet('bored');await go(rest,400,id);
+  await go({pan:-30},1200,id);faceT.lx=-2.5;await wait(600,id);await go({pan:30},1600,id);faceT.lx=2.5;await wait(600,id);faceT.lx=0;await go({pan:0,tilt:-6},900,id);
+  let t0=performance.now();osc.gL=t=>8+Math.max(0,Math.sin((t-t0)/80))*14;osc.gR=t=>8+Math.max(0,Math.sin((t-t0)/80+1.6))*14;puff('…','#555',headTop(22,4),{size:22});await wait(1800,id);delete osc.gL;delete osc.gR;
+  faceSet('yawn');moodTxt('Umore: sbadiglia');await go({...P('braccia_su','L'),...P('braccia_su','R'),tilt:15},900,id);await wait(900,id);
+  faceSet('sleepy');moodTxt('Umore: dorme');await go({...rest,tilt:-15},1400,id);SLEEP=true;nextZ=0},
+ async sveglia(id){SLEEP=false;moodTxt('Umore: svegliato di colpo');faceSet('surp');puff('!','#e4002b',headTop(0,6));osc._pitch=ease(performance.now(),150,0,-5);
+  await go({tilt:8},250,id);osc._pitch=ease(performance.now(),400,-5,0);await wait(700,id);faceSet('pout');moodTxt('Umore: assonnato');puff('…','#555',headTop(22,4),{size:22});await go({tilt:0},500,id);await wait(1200,id)}};
+let wobOn=false;
+function behFrame(t){if(!REP)return;if(!FN)faceInit();
+ const ks=Object.keys(osc);ks.forEach(k=>{const v=osc[k](t);if(k[0]==='_')wob[k.slice(1)]=v;else setV(k,v)});
+ let yaw=wob.yaw+wob.turn,pitch=wob.pitch;if(spin){const k=Math.min(1,(t-spin.t0)/spin.ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;yaw+=e*360}
+ if(SLEEP)pitch+=Math.sin(t/700)*1.2;
+ if(HOLD&&HQ0&&(yaw||pitch||wobOn)){HOLD.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(ZAX,yaw*Math.PI/180)).multiply(new THREE.Quaternion().setFromAxisAngle(XAX,pitch*Math.PI/180))
+  .multiply(HQ0);wobOn=!!(yaw||pitch)}
+ if(ks.length||spin||wobOn)live();
+ if(SLEEP){faceSet('sleepy');if(t>nextZ){puff('Z','#5b6b8c',headTop(18,4),{size:14+Math.random()*8,ms:2200,v:new THREE.Vector3(14,0,30)});nextZ=t+900}}
+ else if(TOUCH&&!busy&&t-lastAct>20000){run('noia')}
+ if(!SLEEP&&!busy&&t>nextBlink){blinkT=t;nextBlink=t+2200+Math.random()*3000}else if(busy&&t>nextBlink){blinkT=t;nextBlink=t+2200+Math.random()*3000}
+ if(ball&&bs){const r=ball.userData.r;
+  if(bs.mode==='held'){S.updateMatrixWorld(true);const c=padC('R');ball.position.copy(c)}
+  else if(bs.mode==='fly'){const dt=Math.min(.033,(t-bs.lt)/1000);bs.lt=t;bs.v.z-=9810*dt;ball.position.addScaledVector(bs.v,dt);
+   if(ball.position.z<r){ball.position.z=r;if(bs.v.z<0)bs.v.z*=-.55;if(Math.abs(bs.v.z)<80)bs.v.z=0}
+   if(ball.position.z<=r+.01&&bs.v.z===0){bs.v.x*=.97;bs.v.y*=.97}
+   ball.rotation.x-=bs.v.y*dt/r;ball.rotation.y+=bs.v.x*dt/r}
+  if(bs.look){faceT.lx=clamp(ball.position.x*.05,-3.5,3.5);faceT.lz=clamp((ball.position.z-120)*.02,-3,2)}}
+ for(let i=SPR.length-1;i>=0;i--){const p=SPR[i],k=(t-p.t0)/p.ms;if(k>=1){S.remove(p.s);p.s.material.dispose();SPR.splice(i,1);continue}
+  p.s.position.addScaledVector(p.v,1/60);p.s.material.opacity=1-k*k;const z=p.sz+p.grow*k;p.s.scale.set(z,z,1)}
+ for(const k in faceT)face[k]+=(faceT[k]-face[k])*.18;
+ const bl=t-blinkT<130?.08:1;
+ ['L','R'].forEach((s,i)=>{const ez=face.ez*bl*face['w'+s],ro=(i?1:-1)*face.rot;sc('eye_'+s,face.ex,ez,face.lx,face.ey+face.lz,ro);sc('eye_glint_'+s,face.ex,ez,face.lx,face.ey+face.lz,ro);
+  if(FN['eye_glint_'+s])FN['eye_glint_'+s].n.visible=ez>.6&&face.rot<6;sc('cheek_'+s,face.ck,face.ck,face.lx*.4,face.lz*.4);
+  if(FN['cheek_'+s])FN['cheek_'+s].ms.forEach(m=>m.material.color.copy(m.userData.c0).lerp(RED,clamp(face.red,0,1)))});
+ sc('smile',face.sm,face.smz,face.lx*.4,face.lz*.4)}
+$('#beh').addEventListener('click',e=>{const b=e.target.closest('[data-beh]');if(!b)return;if(b.dataset.touch){touch(b.dataset.beh);return}run(b.dataset.beh,b)});
+$('#btouch').addEventListener('click',e=>{TOUCH=!TOUCH;e.target.setAttribute('aria-pressed',TOUCH);lastAct=performance.now();moodTxt(TOUCH?'Umore: tranquillo':'');$('#touchhint').style.display=TOUCH?'':'none'});
+$('#poses').addEventListener('click',e=>{if(e.target.closest('[data-pose]'))stopBeh()},true);
+$('#side').addEventListener('input',stopBeh,true);
+size();requestAnimationFrame(loop);
+}
+</script>
+</body></html>
