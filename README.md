@@ -8,16 +8,16 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 
 | | |
 |---|---|
-| Dimensioni | circa 22 cm di altezza, 1650 g con cavi |
+| Dimensioni | circa 22 cm di altezza, 1610 g con cavi |
 | Trazione | 2 cingoli larghi 36 mm (69 maglie, appoggio 120 mm), 2 motoriduttori N20 1:150 con encoder, circa 25 cm/s, gradini fino a 34 mm |
-| Braccia | 2 × 6 assi: spalla, apertura, gomito e polso su **STS3215** (16,5 kg·cm a 6 V), rotazione del polso su SCS0009, pinza su STS3215. Portata 213 mm. Staffa spalla stampata in PETG da 8,4 mm con fori triangolari |
-| Pinza | stile SO-100/SO-101: STS3215 coricato subito sotto la rotazione del polso, ganascia fissa con due dita, ganascia mobile a forcella con un pollice lungo; punte a sfera di TPU morbido da 12 mm. Circa 38 N sul pollice, apertura 43 mm |
+| Braccia | 2 × 6 assi: spalla, apertura, gomito e polso su **STS3215** (16,5 kg·cm a 6 V), rotazione del polso su SCS0009, pinza su STS3032. Portata 204 mm. Staffa spalla stampata in PETG da 8,4 mm con fori triangolari |
+| Pinza | parallela, un solo servo STS3032 coricato dentro la mano; pignone da 12 denti e due cremagliere muovono insieme due ganasce lunghe 30 mm con cuscinetti di TPU. Circa 37 N per ganascia, apertura 44 mm |
 | Senso del corpo | tutti i servo sono seriali con ritorno di posizione, carico e temperatura; bus ST (STS3215 + STS3032) e bus SC (SCS0009) |
 | Scheletro e gusci | scheletro stampato in PETG con fori triangolari a reticolo. Busto in 4 pezzi: piastra base da 5 mm con la tazza dell'altoparlante, due pareti delle spalle da 4,6 mm con fazzoletti, ponte del collo con piastrina del servo e sede dei cuscinetti; pareti avvitate in inserti di ottone. Testa: telaio per servo, display, XIAO e camera. I gusci di pancia e testa sono coperture e si tolgono con 2 viti |
 | Testa | display 2,4" ILI9341 dietro una visiera stampata in PETG trasparente fumé, XIAO ESP32S3 Sense (camera + microfono) |
 | Sensori | flusso ottico PAA5100JE, encoder dei motori, 2 ToF (frontale e anti-caduta), IMU MPU6050, altoparlante con ampli I2S |
 | Energia | 2S2P 18650 (43 Wh), circa 6 ore di uso normale; servo su 2 regolatori Pololu da 6 V 5,5 A, uno per lato |
-| Costo | circa 392 € di componenti; 49 file da stampare (215 pezzi) |
+| Costo | circa 387 € di componenti; 49 file da stampare (215 pezzi) |
 
 ## Contenuto
 
@@ -61,8 +61,8 @@ cd out7 && python -m http.server 8765
 ## Verifiche (ultima esecuzione)
 
 - **Collisioni:** 0 tra 340 pezzi in tutte le 11 pose (riposo, presa, presa ruotata, mostra, saluta ×2, braccia su, braccia aperte, abbraccio, testa su, testa giù), viti, squadrette, molle e scheletro della testa compresi.
-- **Coppie (braccio teso in orizzontale):** con 50 g in mano la spalla ha margine 4,4×, l'apertura 4,3×, il gomito 7,2×, il polso 15×. Oggetto massimo con margine 2× sullo stallo: circa 255 g per mano (limite: apertura spalla); in continuo, a temperatura di lavoro, circa 175 g.
-- **Stabilità:** a riposo ribalta a 21,1° avanti, 37,6° indietro, 30,1° di lato. Mostrando 50 g per mano alla camera: 14,2° avanti. In piano, a braccia tese, regge circa 230 g per mano prima di ribaltarsi: è questo il limite pratico, appena sotto quello dei servo (255 g).
+- **Coppie (braccio teso in orizzontale):** con 50 g in mano la spalla ha margine 5,0×, l'apertura 4,8×, il gomito 8,3×, il polso 18×. Oggetto massimo con margine 2× sullo stallo: circa 285 g per mano (limite: apertura spalla); in continuo, a temperatura di lavoro, circa 200 g.
+- **Stabilità:** a riposo ribalta a 22,8° avanti, 37,6° indietro, 30,9° di lato. Mostrando 50 g per mano alla camera: 17,3° avanti. In piano, a braccia tese, regge circa 290 g per mano prima di ribaltarsi.
 - **Rotazione sul posto:** con la base più lunga ogni motore deve dare circa 0,5 kg·cm sui 0,6 nominali; su moquette o gomma conviene girare con un piccolo raggio invece che sul posto.
 
 ## Da sapere prima di costruirlo

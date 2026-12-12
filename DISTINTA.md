@@ -21,14 +21,14 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Tubo alluminio 10 × 8 mm | 1 | collo, 55 mm | Ø10 / Ø8 |  | standard | 1.5 |
 | Cuscinetto 683ZZ | 1 | perno tilt | 3 × 7 × 3 mm | ISO | standard | 0.3 |
 | Squadretta in alluminio per STS3032 | 2 | pan e tilt | disco Ø18–20 | denti come lo scanalato dell'STS3032 | da verificare sul servo | 3.0 |
-| Squadretta folle posteriore per STS3215 | 10 | lato opposto all'uscita di ogni STS3215 | disco Ø20, 4 fori a 7 mm dal centro | si avvita sul perno posteriore del servo | inclusa in alcune confezioni: controlla prima di ordinarla | 15.0 |
+| Squadretta folle posteriore per STS3215 | 8 | lato opposto all'uscita di ogni STS3215 | disco Ø20, 4 fori a 7 mm dal centro | si avvita sul perno posteriore del servo | inclusa in alcune confezioni: controlla prima di ordinarla | 12.0 |
 | Inserti a caldo in ottone M2.5 × 4 | 6 | pareti delle spalle: 3 per parete, dove si avvitano alla piastra base | Ø esterno 3.5 |  | standard | 0.6 |
 | Epossidica bicomponente 5 minuti | 1 | blocca i 6800ZZ nella loro sede stampata |  |  | standard | 4.0 |
 | Vite M3 × 14 + inserto a caldo M3 | 1 | perno tilt (6 mm nel blocco a T) |  | gira nel 683ZZ | standard | 0.1 |
 | Grano M3 × 4 | 2 | tubo collo: flangia e blocco a T |  |  | standard | 0.1 |
 | Filamento 1.75 mm (spezzoni da 36 mm) | 138 | perni dei cingoli |  |  | standard | 0.0 |
-| Servo seriale Feetech STS3215 (versione 7.4 V) | 10 | 2 spalle, 2 aperture, 2 gomiti, 2 polsi, 2 pinze | 45.2 × 24.7 × 35 mm, 55 g; 16.5 kg·cm stallo a 6 V (19.5 a 7.4 V), ≈6.5 continui | doppia squadretta (uscita + folle), fori M2 sulle due facce; bus TTL, ritorno posizione (12 bit), carico, velocità, tensione, temperatura | verificato (STEP ufficiale del braccio SO-ARM100) | 160.0 |
-| Servo seriale Feetech STS3032 | 2 | collo, testa | 23.2 × 12.1 × 28.5 mm, ≈20 g, 4.5 kg·cm stallo / 1.5 continui a 6 V | bus TTL half-duplex; ritorno posizione (12 bit), carico, velocità, tensione, temperatura. Alette e fori come MG90S nel modello | misure da distributore: verificare alette e fori | 30.0 |
+| Servo seriale Feetech STS3215 (versione 7.4 V) | 8 | 2 spalle, 2 aperture, 2 gomiti, 2 polsi | 45.2 × 24.7 × 35 mm, 55 g; 16.5 kg·cm stallo a 6 V (19.5 a 7.4 V), ≈6.5 continui | doppia squadretta (uscita + folle), fori M2 sulle due facce; bus TTL, ritorno posizione (12 bit), carico, velocità, tensione, temperatura | verificato (STEP ufficiale del braccio SO-ARM100) | 128.0 |
+| Servo seriale Feetech STS3032 | 4 | collo, testa, 2 pinze | 23.2 × 12.1 × 28.5 mm, ≈20 g, 4.5 kg·cm stallo / 1.5 continui a 6 V | bus TTL half-duplex; ritorno posizione (12 bit), carico, velocità, tensione, temperatura. Alette e fori come MG90S nel modello | misure da distributore: verificare alette e fori | 60.0 |
 | Servo seriale Feetech SCS0009 | 2 | 2 rotazioni del polso | 23.25 × 12.1 × 25.2 mm (28.3 con albero), flangia 32.5 mm, ≈13 g, 2.3 kg·cm stallo | fori flangia a 28.4 mm; 4–6 V; ritorno posizione (10 bit), carico, tensione | verificato (STEP ufficiale SC09) | 18.0 |
 | Interfaccia bus a 2 canali (74HC126 + 74HC04 su millefori) | 1 | coperchio pancia | 40 × 20 mm | 2 linee DATA half-duplex dall'ESP32 (UART1, UART2): bus ST (STS3215 + STS3032), bus SC (SCS0009) | schema Feetech/Waveshare | 2.0 |
 | ESP32-S3 Zero (Waveshare) | 1 | coperchio pancia | 23.5 × 18 mm (24.8 con USB-C) | bordi castellati da saldare | verificato | 4.5 |
@@ -42,11 +42,11 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Inserti a caldo M2/M2.5/M3 + viti (M2 × 6 per gli STS3215, M2.5 × 6 per le squadrette) | 110 |  |  |  | standard | 5.5 |
 | Cavo siliconico + connettori JST/Dupont | 1 | vedi tabella cablaggio |  |  |  | 4.0 |
 | Filamento: PLA crema e corallo, PETG crema e grigio, TPU 95A | 1 | circa 750 g |  |  |  | 14.0 |
-| **Totale** | | | | | | **392.0** |
+| **Totale** | | | | | | **387.0** |
 
 ## Da stampare e da fresare
 
-44 file in `out7/`, 207 pezzi, circa 595 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
+47 file in `out7/`, 211 pezzi, circa 634 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
 
 | File | Q.tà | Materiale | g | Come stamparlo |
 |---|---:|---|---:|---|
@@ -58,16 +58,19 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `core_lid.stl` | 2 | PETG | 6.4 | PETG o PLA crema, faccia sopra in basso |
 | `core_tray.stl` | 1 | PETG | 4.1 | PETG, piatto |
 | `ear.stl` | 2 | PLA | 2.2 | PLA corallo |
-| `finger_a.stl` | 2 | PETG | 7.4 | PETG, una gamba della forcella sul piatto, supporti sotto il pollice, 5 perimetri 50% |
+| `finger_a.stl` | 2 | PETG | 6.1 |  |
+| `finger_b.stl` | 2 | PETG | 5.6 |  |
 | `finger_pad_a0.stl` | 2 | TPU | 1.0 | TPU |
 | `finger_pad_b0.stl` | 2 | TPU | 1.0 | TPU |
-| `finger_pad_b1.stl` | 2 | TPU | 1.0 | TPU |
 | `forearm_hb_dx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hb_sx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hf_dx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hf_sx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `hand_dx.stl` | 1 | PETG | 10.1 | PETG, tetto sul piatto, supporti sotto le dita, 5 perimetri 50% |
-| `hand_sx.stl` | 1 | PETG | 10.1 | PETG, tetto sul piatto, supporti sotto le dita, 5 perimetri 50% |
+| `grip_pinion.stl` | 2 | PETG | 0.7 | PETG 100%, modulo 1, 12 denti |
+| `hand_dx.stl` | 1 | PETG | 19.2 | PETG, fondo sul piatto, 5 perimetri 40% |
+| `hand_lid_dx.stl` | 1 | PETG | 6.5 | PETG, fondo sul piatto, 5 perimetri 40% |
+| `hand_lid_sx.stl` | 1 | PETG | 6.5 | PETG, fondo sul piatto, 5 perimetri 40% |
+| `hand_sx.stl` | 1 | PETG | 19.2 | PETG, fondo sul piatto, 5 perimetri 40% |
 | `head_frame.stl` | 1 | PETG | 14.1 | PETG 100%, piastra frontale sul piatto |
 | `head_shell_back.stl` | 1 | PLA | 15.4 | PLA crema |
 | `head_shell_main.stl` | 1 | PLA | 41.0 | PLA crema, apertura dietro sul piatto, supporti |
@@ -159,9 +162,9 @@ Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla gua
 
 ### 11. Pinze e polsi
 
-Pinza come nei bracci SO-100/SO-101: un STS3215 coricato subito sotto la rotazione del polso; la ganascia fissa è la mano, la ganascia mobile è una forcella sulle due squadrette del servo che finisce in un pollice lungo. Centra il servo pinza (posizione 2048). Infila il servo nella mano dal lato aperto, con il corpo verso le due dita fisse, e avvitalo con 2 viti M2 per faccia. Monta la forcella con il pollice chiuso contro le due dita: 4 viti M2.5 per squadretta, come nelle altre forcelle. Le sfere di TPU si infilano sui perni in punta alle tre dita con una goccia di cianoacrilato. Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due metà). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo del bus esce dal tetto della mano e rientra nel polso: lascia un'asola che permetta ±90°.
+Pinza elettrica parallela con un solo servo, incassato nella mano. Lo STS3032 sta capovolto dentro il corpo mano, con l'uscita in basso, e si avvita con 2 viti M2 sui due ponticelli sotto le alette. Sull'uscita va il pignone a 12 denti (vite centrale del servo). Le due ganasce hanno ciascuna una cremagliera: infilale dal basso nelle asole del fondo, una per lato del pignone, chiuse al centro, con il servo centrato (posizione 2048). Ruotando, il pignone muove le due ganasce insieme, in versi opposti e sempre parallele. Incolla i cuscinetti di TPU sulla faccia interna delle ganasce. Chiudi con il coperchio (2 viti M2 di traverso) e avvita il coperchio alla squadretta di rotazione con la vite centrale + 2 viti M2. Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette. Il cavo del bus esce dal foro nel coperchio: lascia un'asola che permetta ±90°.
 
-*Viteria:* per lato: 4 viti M2×6, 8 viti M2.5×6, squadrette dei servo
+*Viteria:* per lato: 6 viti M2×6, colla per TPU (cianoacrilato con primer)
 
 ### 12. Avambracci e braccia
 
