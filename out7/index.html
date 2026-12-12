@@ -161,7 +161,7 @@ function live(){if(!REP||!REP.parts)return;let M=0;const c=new THREE.Vector3(),v
  $('#live').innerHTML=`<b>Baricentro</b> ${c.y.toFixed(1)} avanti · ${c.z.toFixed(1)} alto<br>Ribalta a: avanti <b class="${f<15?'bad':''}">${f}°</b> · indietro ${b}° · lato ${sd}°`}
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
 function pickAt(e){const r=el.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0];const p=$('#pick');if(!h){p.style.display='none';return}p.textContent=label(h.object.userData.part);p.style.display='block';if(TOUCH)touch(zone(h.object.userData.part))}
-function toPose(name,ms=900){const P=REP.poses[name];if(!P)return;const t={};Object.entries(P).forEach(([k,v])=>{if(/^ga/.test(k))t['g'+k[2]]=v;else if(!/^gb/.test(k))t[k]=v});anim={from:{...val},t,t0:performance.now(),ms}}
+function toPose(name,ms=900){const P=REP.poses[name];if(!P)return;const t={};Object.entries(P).forEach(([k,v])=>{if(/^ga/.test(k))t['g'+k[2]]=v;else if(!/^(gb|da|db)/.test(k))t[k]=v});anim={from:{...val},t,t0:performance.now(),ms}}
 $('#poses').addEventListener('click',e=>{const b=e.target.closest('[data-pose]');if(!b||!REP)return;wave=null;const n=b.dataset.pose;toPose(n);if(n==='saluta')wave={t0:performance.now()+900}});
 const ld=new THREE.GLTFLoader();
 Promise.all([fetch('report.json').then(r=>r.json()),new Promise((res,rej)=>ld.load('bricio.gltf.json',res,x=>{if(x.loaded)$('#load').textContent='Caricamento modello… '+(x.loaded/1048576).toFixed(1)+' MB'},rej))]).then(([rep,g])=>{
@@ -276,7 +276,7 @@ function txtTex(t,col){const c=document.createElement('canvas');c.width=c.height
 function puff(t,col,pos,o={}){const k=t+col;TEX[k]=TEX[k]||txtTex(t,col);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:TEX[k],transparent:true,depthTest:false}));
  s.renderOrder=10;const sz=o.size||20;s.scale.set(sz,sz,1);s.position.copy(pos);S.add(s);SPR.push({s,t0:performance.now(),ms:o.ms||1600,v:o.v||new THREE.Vector3(0,0,40),sz,grow:o.grow||0})}
 function at(p,fn){const sv={...val};Object.entries(p).forEach(([k,v])=>setV(k,v));S.updateMatrixWorld(true);const r=fn();Object.entries(sv).forEach(([k,v])=>setV(k,v));S.updateMatrixWorld(true);return r}
-function P(name,side){const o={};Object.entries(REP.poses[name]||{}).forEach(([k,v])=>{if(/^gb/.test(k))return;const kk=/^ga/.test(k)?'g'+k[2]:k;if(!side||(side!=='H'&&kk.endsWith(side))||(side==='H'&&(kk==='pan'||kk==='tilt')))o[kk]=v});return o}
+function P(name,side){const o={};Object.entries(REP.poses[name]||{}).forEach(([k,v])=>{if(/^(gb|da|db)/.test(k))return;const kk=/^ga/.test(k)?'g'+k[2]:k;if(!side||(side!=='H'&&kk.endsWith(side))||(side==='H'&&(kk==='pan'||kk==='tilt')))o[kk]=v});return o}
 const REST=()=>({...P('riposo','L'),...P('riposo','R'),pan:0,tilt:0});
 function mix(a,b,k){const o={};for(const j in b)o[j]=(a[j]??val[j])+(b[j]-(a[j]??val[j]))*k;return o}
 const tick=()=>new Promise(r=>requestAnimationFrame(r));
