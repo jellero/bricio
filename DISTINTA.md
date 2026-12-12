@@ -48,7 +48,7 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 
 ## Da stampare e da fresare
 
-57 file in `out7/`, 231 pezzi, circa 616 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
+57 file in `out7/`, 231 pezzi, circa 649 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
 
 | File | Q.tà | Materiale | g | Come stamparlo |
 |---|---:|---|---:|---|
@@ -60,18 +60,18 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `core_lid.stl` | 2 | PETG | 6.4 | PETG o PLA crema, faccia sopra in basso |
 | `core_tray.stl` | 1 | PETG | 4.1 | PETG, piatto |
 | `ear.stl` | 2 | PLA | 2.2 | PLA corallo |
-| `finger_a0.stl` | 2 | PETG | 1.5 |  |
-| `finger_a1.stl` | 2 | PETG | 1.5 |  |
-| `finger_b0.stl` | 2 | PETG | 1.5 |  |
-| `finger_pad_a0d.stl` | 2 | TPU | 0.1 |  |
-| `finger_pad_a0p.stl` | 2 | TPU | 0.1 |  |
-| `finger_pad_a1d.stl` | 2 | TPU | 0.1 |  |
-| `finger_pad_a1p.stl` | 2 | TPU | 0.1 |  |
-| `finger_pad_b0d.stl` | 2 | TPU | 0.1 |  |
-| `finger_pad_b0p.stl` | 2 | TPU | 0.1 |  |
-| `finger_tip_a0.stl` | 2 | PETG | 1.1 |  |
-| `finger_tip_a1.stl` | 2 | PETG | 1.1 |  |
-| `finger_tip_b0.stl` | 2 | PETG | 1.1 |  |
+| `finger_a0.stl` | 2 | PETG | 2.4 |  |
+| `finger_a1.stl` | 2 | PETG | 2.4 |  |
+| `finger_b0.stl` | 2 | PETG | 2.4 |  |
+| `finger_pad_a0d.stl` | 2 | TPU | 0.2 |  |
+| `finger_pad_a0p.stl` | 2 | TPU | 0.2 |  |
+| `finger_pad_a1d.stl` | 2 | TPU | 0.2 |  |
+| `finger_pad_a1p.stl` | 2 | TPU | 0.2 |  |
+| `finger_pad_b0d.stl` | 2 | TPU | 0.2 |  |
+| `finger_pad_b0p.stl` | 2 | TPU | 0.2 |  |
+| `finger_tip_a0.stl` | 2 | PETG | 1.3 |  |
+| `finger_tip_a1.stl` | 2 | PETG | 1.3 |  |
+| `finger_tip_b0.stl` | 2 | PETG | 1.3 |  |
 | `forearm_hb_dx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hb_sx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hf_dx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
@@ -80,8 +80,8 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `grip_gear_b.stl` | 2 | PETG | 1.9 |  |
 | `grip_gear_s.stl` | 2 | PETG | 0.5 | PETG 100%, modulo 1, 10 denti |
 | `hand_dx.stl` | 1 | PETG | 13.5 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
-| `hand_lid_dx.stl` | 1 | PETG | 5.2 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
-| `hand_lid_sx.stl` | 1 | PETG | 5.2 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
+| `hand_lid_dx.stl` | 1 | PETG | 4.5 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
+| `hand_lid_sx.stl` | 1 | PETG | 4.5 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
 | `hand_sx.stl` | 1 | PETG | 13.5 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
 | `head_frame.stl` | 1 | PETG | 14.1 | PETG 100%, piastra frontale sul piatto |
 | `head_shell_back.stl` | 1 | PLA | 15.4 | PLA crema |
@@ -105,10 +105,10 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `upper_arm_hf_dx.stl` | 1 | PETG | 6.0 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `upper_arm_hf_sx.stl` | 1 | PETG | 6.0 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `visor_acrylic.stl` | 1 | PETG | 4.4 |  |
-| `wrist_block_hb_dx.stl` | 1 | PETG | 5.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `wrist_block_hb_sx.stl` | 1 | PETG | 5.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `wrist_block_hf_dx.stl` | 1 | PETG | 5.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `wrist_block_hf_sx.stl` | 1 | PETG | 5.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
+| `wrist_block_hb_dx.stl` | 1 | PETG | 11.7 | PETG, piano di taglio sul piatto, 4 pareti 40% |
+| `wrist_block_hb_sx.stl` | 1 | PETG | 11.7 | PETG, piano di taglio sul piatto, 4 pareti 40% |
+| `wrist_block_hf_dx.stl` | 1 | PETG | 12.1 | PETG, piano di taglio sul piatto, 4 pareti 40% |
+| `wrist_block_hf_sx.stl` | 1 | PETG | 12.1 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 
 ## Montaggio
 
