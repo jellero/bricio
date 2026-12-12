@@ -4,7 +4,7 @@
   "yt": 72.68,
   "L1": 56.0,
   "L2": 56.0,
-  "LG": 92.0
+  "LG": 100.6
  },
  "interferences": [],
  "ground": {
@@ -13,12 +13,12 @@
    4.7
   ],
   "presa": [
-   "finger_b_L",
-   -7.3
+   "finger_tip_b0_L",
+   -6.6
   ],
   "presa_ruotata": [
-   "finger_a_L",
-   -1.6
+   "finger_tip_a0_L",
+   -6.5
   ],
   "mostra": [
    "wheel_L_fb",
@@ -2689,79 +2689,199 @@
    "g": "roL",
    "m": 20.0,
    "c": [
-    64.1,
-    19.72,
-    -74.3
+    63.1,
+    20.72,
+    -70.1
    ]
   },
   {
-   "n": "grip_pinion_L",
+   "n": "grip_gear_s_L",
    "g": "roL",
-   "m": 0.71,
+   "m": 0.53,
    "c": [
-    80.66,
-    14.1,
-    -74.3
+    80.08,
+    15.1,
+    -70.1
+   ]
+  },
+  {
+   "n": "grip_gear_a_L",
+   "g": "gaL",
+   "m": 1.89,
+   "c": [
+    80.0,
+    24.1,
+    -82.1
+   ]
+  },
+  {
+   "n": "shaft_grip_a_L",
+   "g": "gaL",
+   "m": 1.5,
+   "c": [
+    64.95,
+    24.1,
+    -82.1
+   ]
+  },
+  {
+   "n": "grip_gear_b_L",
+   "g": "gbL",
+   "m": 1.89,
+   "c": [
+    80.0,
+    4.1,
+    -82.1
+   ]
+  },
+  {
+   "n": "shaft_grip_b_L",
+   "g": "gbL",
+   "m": 1.5,
+   "c": [
+    64.95,
+    4.1,
+    -82.1
    ]
   },
   {
    "n": "hand_L",
    "g": "roL",
-   "m": 19.23,
+   "m": 13.49,
    "c": [
-    68.31,
-    14.54,
-    -78.47
+    65.35,
+    15.79,
+    -80.17
    ]
   },
   {
    "n": "hand_lid_L",
    "g": "roL",
-   "m": 6.51,
+   "m": 5.16,
    "c": [
-    68.68,
-    14.38,
+    65.03,
+    15.24,
     -62.45
    ]
   },
   {
-   "n": "finger_a_L",
+   "n": "finger_a0_L",
    "g": "gaL",
-   "m": 6.15,
+   "m": 1.47,
    "c": [
-    75.21,
-    16.36,
-    -95.14
+    54.5,
+    29.16,
+    -89.32
    ]
   },
   {
-   "n": "finger_pad_a0_L",
+   "n": "finger_tip_a0_L",
+   "g": "daL",
+   "m": 1.06,
+   "c": [
+    54.5,
+    43.25,
+    -109.45
+   ]
+  },
+  {
+   "n": "finger_pad_a0p_L",
    "g": "gaL",
-   "m": 1.02,
+   "m": 0.1,
    "c": [
-    73.2,
-    14.95,
-    -104.0
+    54.5,
+    26.81,
+    -94.24
    ]
   },
   {
-   "n": "finger_b_L",
-   "g": "gbL",
-   "m": 5.6,
+   "n": "finger_pad_a0d_L",
+   "g": "daL",
+   "m": 0.13,
    "c": [
-    74.23,
-    11.02,
-    -99.8
+    54.5,
+    39.57,
+    -112.47
    ]
   },
   {
-   "n": "finger_pad_b0_L",
-   "g": "gbL",
-   "m": 1.02,
+   "n": "finger_a1_L",
+   "g": "gaL",
+   "m": 1.47,
    "c": [
-    73.2,
-    13.25,
-    -104.0
+    70.5,
+    29.16,
+    -89.32
+   ]
+  },
+  {
+   "n": "finger_tip_a1_L",
+   "g": "daL",
+   "m": 1.06,
+   "c": [
+    70.5,
+    43.25,
+    -109.45
+   ]
+  },
+  {
+   "n": "finger_pad_a1p_L",
+   "g": "gaL",
+   "m": 0.1,
+   "c": [
+    70.5,
+    26.81,
+    -94.24
+   ]
+  },
+  {
+   "n": "finger_pad_a1d_L",
+   "g": "daL",
+   "m": 0.13,
+   "c": [
+    70.5,
+    39.57,
+    -112.47
+   ]
+  },
+  {
+   "n": "finger_b0_L",
+   "g": "gbL",
+   "m": 1.47,
+   "c": [
+    62.5,
+    -0.96,
+    -89.32
+   ]
+  },
+  {
+   "n": "finger_tip_b0_L",
+   "g": "dbL",
+   "m": 1.06,
+   "c": [
+    62.5,
+    -15.05,
+    -109.45
+   ]
+  },
+  {
+   "n": "finger_pad_b0p_L",
+   "g": "gbL",
+   "m": 0.1,
+   "c": [
+    62.5,
+    1.39,
+    -94.24
+   ]
+  },
+  {
+   "n": "finger_pad_b0d_L",
+   "g": "dbL",
+   "m": 0.13,
+   "c": [
+    62.5,
+    -11.37,
+    -112.47
    ]
   },
   {
@@ -2969,79 +3089,199 @@
    "g": "roR",
    "m": 20.0,
    "c": [
-    -64.1,
-    19.72,
-    -74.3
+    -63.1,
+    20.72,
+    -70.1
    ]
   },
   {
-   "n": "grip_pinion_R",
+   "n": "grip_gear_s_R",
    "g": "roR",
-   "m": 0.71,
+   "m": 0.53,
    "c": [
-    -80.66,
-    14.1,
-    -74.3
+    -80.08,
+    15.1,
+    -70.1
+   ]
+  },
+  {
+   "n": "grip_gear_a_R",
+   "g": "gaR",
+   "m": 1.89,
+   "c": [
+    -80.0,
+    24.1,
+    -82.1
+   ]
+  },
+  {
+   "n": "shaft_grip_a_R",
+   "g": "gaR",
+   "m": 1.5,
+   "c": [
+    -64.95,
+    24.1,
+    -82.1
+   ]
+  },
+  {
+   "n": "grip_gear_b_R",
+   "g": "gbR",
+   "m": 1.89,
+   "c": [
+    -80.0,
+    4.1,
+    -82.1
+   ]
+  },
+  {
+   "n": "shaft_grip_b_R",
+   "g": "gbR",
+   "m": 1.5,
+   "c": [
+    -64.95,
+    4.1,
+    -82.1
    ]
   },
   {
    "n": "hand_R",
    "g": "roR",
-   "m": 19.23,
+   "m": 13.49,
    "c": [
-    -68.31,
-    14.54,
-    -78.47
+    -65.35,
+    15.79,
+    -80.17
    ]
   },
   {
    "n": "hand_lid_R",
    "g": "roR",
-   "m": 6.51,
+   "m": 5.16,
    "c": [
-    -68.68,
-    14.38,
+    -65.03,
+    15.24,
     -62.45
    ]
   },
   {
-   "n": "finger_a_R",
+   "n": "finger_a0_R",
    "g": "gaR",
-   "m": 6.15,
+   "m": 1.47,
    "c": [
-    -75.21,
-    16.36,
-    -95.14
+    -54.5,
+    29.16,
+    -89.32
    ]
   },
   {
-   "n": "finger_pad_a0_R",
+   "n": "finger_tip_a0_R",
+   "g": "daR",
+   "m": 1.06,
+   "c": [
+    -54.5,
+    43.25,
+    -109.45
+   ]
+  },
+  {
+   "n": "finger_pad_a0p_R",
    "g": "gaR",
-   "m": 1.02,
+   "m": 0.1,
    "c": [
-    -73.2,
-    14.95,
-    -104.0
+    -54.5,
+    26.81,
+    -94.24
    ]
   },
   {
-   "n": "finger_b_R",
-   "g": "gbR",
-   "m": 5.6,
+   "n": "finger_pad_a0d_R",
+   "g": "daR",
+   "m": 0.13,
    "c": [
-    -74.23,
-    11.02,
-    -99.8
+    -54.5,
+    39.57,
+    -112.47
    ]
   },
   {
-   "n": "finger_pad_b0_R",
-   "g": "gbR",
-   "m": 1.02,
+   "n": "finger_a1_R",
+   "g": "gaR",
+   "m": 1.47,
    "c": [
-    -73.2,
-    13.25,
-    -104.0
+    -70.5,
+    29.16,
+    -89.32
+   ]
+  },
+  {
+   "n": "finger_tip_a1_R",
+   "g": "daR",
+   "m": 1.06,
+   "c": [
+    -70.5,
+    43.25,
+    -109.45
+   ]
+  },
+  {
+   "n": "finger_pad_a1p_R",
+   "g": "gaR",
+   "m": 0.1,
+   "c": [
+    -70.5,
+    26.81,
+    -94.24
+   ]
+  },
+  {
+   "n": "finger_pad_a1d_R",
+   "g": "daR",
+   "m": 0.13,
+   "c": [
+    -70.5,
+    39.57,
+    -112.47
+   ]
+  },
+  {
+   "n": "finger_b0_R",
+   "g": "gbR",
+   "m": 1.47,
+   "c": [
+    -62.5,
+    -0.96,
+    -89.32
+   ]
+  },
+  {
+   "n": "finger_tip_b0_R",
+   "g": "dbR",
+   "m": 1.06,
+   "c": [
+    -62.5,
+    -15.05,
+    -109.45
+   ]
+  },
+  {
+   "n": "finger_pad_b0p_R",
+   "g": "gbR",
+   "m": 0.1,
+   "c": [
+    -62.5,
+    1.39,
+    -94.24
+   ]
+  },
+  {
+   "n": "finger_pad_b0d_R",
+   "g": "dbR",
+   "m": 0.13,
+   "c": [
+    -62.5,
+    -11.37,
+    -112.47
    ]
   },
   {
@@ -3157,11 +3397,11 @@
   {
    "n": "cable_hand_L",
    "g": "roL",
-   "m": 0.13,
+   "m": 0.09,
    "c": [
-    62.13,
-    -5.88,
-    -66.83
+    58.35,
+    16.15,
+    -59.73
    ]
   },
   {
@@ -3227,11 +3467,11 @@
   {
    "n": "cable_hand_R",
    "g": "roR",
-   "m": 0.13,
+   "m": 0.09,
    "c": [
-    -62.13,
-    -5.88,
-    -66.83
+    -58.35,
+    16.15,
+    -59.73
    ]
   },
   {
@@ -3296,11 +3536,11 @@
   }
  ],
  "mass": {
-  "total": 1606.3,
+  "total": 1594.2,
   "breakdown": [
    [
     "arms",
-    738.0
+    726.0
    ],
    [
     "cell",
@@ -3368,7 +3608,7 @@
    ],
    [
     "cable",
-    9.8
+    9.7
    ],
    [
     "shoulder",
@@ -3474,72 +3714,72 @@
    "riposo": {
     "cog": [
      0.2,
-     17.6,
-     100.8
+     16.1,
+     98.8
     ],
-    "forward": 22.8,
+    "forward": 24.0,
     "backward": 37.6,
-    "side": 30.9
+    "side": 31.4
    },
    "presa": {
     "cog": [
      0.2,
      27.3,
-     76.6
+     78.7
     ],
-    "forward": 23.1,
-    "backward": 48.7,
-    "side": 38.2
+    "forward": 22.6,
+    "backward": 47.9,
+    "side": 37.4
    },
    "presa_2x50g": {
     "cog": [
      0.2,
-     35.2,
-     72.9
+     35.5,
+     74.8
     ],
-    "forward": 18.8,
-    "backward": 52.6,
-    "side": 39.6
+    "forward": 18.1,
+    "backward": 51.9,
+    "side": 38.9
    },
    "mostra": {
     "cog": [
      0.2,
-     25.8,
-     85.8
+     26.1,
+     84.5
     ],
     "forward": 21.8,
-    "backward": 45.0,
-    "side": 35.1
+    "backward": 45.6,
+    "side": 35.5
    },
    "mostra_2x50g": {
     "cog": [
      0.2,
-     31.6,
-     91.4
+     33.0,
+     90.2
     ],
-    "forward": 17.3,
-    "backward": 45.0,
-    "side": 33.4
+    "forward": 16.7,
+    "backward": 45.9,
+    "side": 33.7
    },
    "braccia_su": {
     "cog": [
      0.2,
-     23.0,
-     100.7
+     22.0,
+     99.7
     ],
-    "forward": 20.2,
-    "backward": 39.5,
-    "side": 30.9
+    "forward": 20.9,
+    "backward": 39.4,
+    "side": 31.2
    },
    "braccia_aperte": {
     "cog": [
      0.2,
      3.0,
-     81.4
+     81.2
     ],
-    "forward": 35.0,
-    "backward": 37.7,
-    "side": 36.5
+    "forward": 35.1,
+    "backward": 37.8,
+    "side": 36.6
    }
   }
  },
@@ -3547,69 +3787,70 @@
   "dof": 6,
   "L1": 56.0,
   "L2": 56.0,
-  "LG": 92.0,
-  "reach": 204.0,
-  "arm_mass_g": 315.5,
+  "LG": 100.6,
+  "reach": 212.6,
+  "arm_mass_g": 309.4,
   "torques": {
    "sh": {
-    "empty": 2.311,
-    "g50": 3.331,
+    "empty": 2.191,
+    "g50": 3.254,
     "servo": 16.5,
-    "margin50": 5.0,
-    "max_obj_2x": 291.0,
-    "max_obj_cont": 205.0
+    "margin50": 5.1,
+    "max_obj_2x": 285.0,
+    "max_obj_cont": 203.0
    },
    "ab": {
-    "empty": 2.41,
-    "g50": 3.43,
+    "empty": 2.29,
+    "g50": 3.353,
     "servo": 16.5,
-    "margin50": 4.8,
-    "max_obj_2x": 286.0,
-    "max_obj_cont": 200.0
+    "margin50": 4.9,
+    "max_obj_2x": 280.0,
+    "max_obj_cont": 198.0
    },
    "el": {
-    "empty": 1.241,
-    "g50": 1.981,
+    "empty": 1.154,
+    "g50": 1.937,
     "servo": 16.5,
-    "margin50": 8.3,
-    "max_obj_2x": 474.0,
-    "max_obj_cont": 355.0
+    "margin50": 8.5,
+    "max_obj_2x": 453.0,
+    "max_obj_cont": 341.0
    },
    "wr": {
-    "empty": 0.475,
-    "g50": 0.935,
+    "empty": 0.422,
+    "g50": 0.925,
     "servo": 16.5,
-    "margin50": 17.7,
-    "max_obj_2x": 845.0,
-    "max_obj_cont": 655.0
+    "margin50": 17.8,
+    "max_obj_2x": 779.0,
+    "max_obj_cont": 604.0
    }
   },
   "roll_torque_kgcm": "< 0.05 (oggetto centrato)",
-  "grip_force_N": 36.79,
-  "grip_open_mm": 44.0,
-  "grip_cube_mm": 18.6,
+  "grip_force_N": 14.24,
+  "grip_open_mm": 53.4,
+  "grip_cube_deg": 22.2,
+  "grip_cpl": 0.6,
   "pick": {
-   "y": 162.0,
-   "grip_abs": 35,
+   "y": 167.0,
+   "grip_abs": 30,
    "joints": [
-    113.83,
-    -62.2,
-    -16.63
+    113.38,
+    -47.22,
+    -36.16
    ]
   },
   "show": {
-   "y": 124.5,
-   "grip_abs": 180,
+   "y": 142.0,
+   "grip_abs": 170,
    "joints": [
-    76.61,
-    16.42,
-    86.97
+    85.11,
+    -7.75,
+    92.64
    ]
   },
   "rest": [
-   102,
-   74,
-   -4
+   98,
+   84,
+   -10
   ],
   "limits": {
    "sh": [
@@ -3634,7 +3875,7 @@
    ],
    "g": [
     0,
-    44.0
+    55.0
    ]
   }
  },
@@ -3644,7 +3885,7 @@
   "track_links": 69,
   "wheelbase": 120.0,
   "track_gauge": 85.0,
-  "pivot_turn_torque_per_motor_kgcm": 0.508,
+  "pivot_turn_torque_per_motor_kgcm": 0.505,
   "n20_rated_torque_kgcm": 0.6,
   "motor": "N20 1:150 HP 6 V con encoder (stallo \u22482.4 kg\u00b7cm)",
   "track_width": 36.0,
@@ -3777,7 +4018,7 @@
   },
   {
    "name": "cable_hand_L",
-   "length_mm": 58,
+   "length_mm": 43,
    "conductors": "bus ST -> servo pinza",
    "awg": 28,
    "group": "roL"
@@ -3826,7 +4067,7 @@
   },
   {
    "name": "cable_hand_R",
-   "length_mm": 58,
+   "length_mm": 43,
    "conductors": "bus ST -> servo pinza",
    "awg": 28,
    "group": "roR"
@@ -4036,6 +4277,26 @@
    "horn_elbow_idler"
   ],
   [
+   "Tondino acciaio \u00d83 mm, tagliato a 43 mm",
+   4,
+   "alberi delle dita: 2 per pinza",
+   0.3,
+   "",
+   "",
+   "standard",
+   "shaft_grip"
+  ],
+  [
+   "Vite M1.6 \u00d7 10 + dado autobloccante",
+   12,
+   "perni delle falangi in punta: 6 per pinza",
+   0.05,
+   "",
+   "",
+   "standard",
+   "finger_tip"
+  ],
+  [
    "Inserti a caldo in ottone M2.5 \u00d7 4",
    6,
    "pareti delle spalle: 3 per parete, dove si avvitano alla piastra base",
@@ -4236,7 +4497,7 @@
    ""
   ]
  ],
- "cost_eur": 387.0,
+ "cost_eur": 388.0,
  "print_parts": [
   {
    "stl": "antenna",
@@ -4303,36 +4564,100 @@
    "note": "PLA corallo"
   },
   {
-   "stl": "finger_a",
+   "stl": "finger_a0",
    "qty": 2,
    "mat": "PETG",
-   "g": 6.1,
-   "part": "finger_a_L",
+   "g": 1.5,
+   "part": "finger_a0_L",
    "note": ""
   },
   {
-   "stl": "finger_b",
+   "stl": "finger_a1",
    "qty": 2,
    "mat": "PETG",
-   "g": 5.6,
-   "part": "finger_b_L",
+   "g": 1.5,
+   "part": "finger_a1_L",
    "note": ""
   },
   {
-   "stl": "finger_pad_a0",
+   "stl": "finger_b0",
    "qty": 2,
-   "mat": "TPU",
-   "g": 1.0,
-   "part": "finger_pad_a0_L",
-   "note": "TPU"
+   "mat": "PETG",
+   "g": 1.5,
+   "part": "finger_b0_L",
+   "note": ""
   },
   {
-   "stl": "finger_pad_b0",
+   "stl": "finger_pad_a0d",
    "qty": 2,
    "mat": "TPU",
-   "g": 1.0,
-   "part": "finger_pad_b0_L",
-   "note": "TPU"
+   "g": 0.1,
+   "part": "finger_pad_a0d_L",
+   "note": ""
+  },
+  {
+   "stl": "finger_pad_a0p",
+   "qty": 2,
+   "mat": "TPU",
+   "g": 0.1,
+   "part": "finger_pad_a0p_L",
+   "note": ""
+  },
+  {
+   "stl": "finger_pad_a1d",
+   "qty": 2,
+   "mat": "TPU",
+   "g": 0.1,
+   "part": "finger_pad_a1d_L",
+   "note": ""
+  },
+  {
+   "stl": "finger_pad_a1p",
+   "qty": 2,
+   "mat": "TPU",
+   "g": 0.1,
+   "part": "finger_pad_a1p_L",
+   "note": ""
+  },
+  {
+   "stl": "finger_pad_b0d",
+   "qty": 2,
+   "mat": "TPU",
+   "g": 0.1,
+   "part": "finger_pad_b0d_L",
+   "note": ""
+  },
+  {
+   "stl": "finger_pad_b0p",
+   "qty": 2,
+   "mat": "TPU",
+   "g": 0.1,
+   "part": "finger_pad_b0p_L",
+   "note": ""
+  },
+  {
+   "stl": "finger_tip_a0",
+   "qty": 2,
+   "mat": "PETG",
+   "g": 1.1,
+   "part": "finger_tip_a0_L",
+   "note": ""
+  },
+  {
+   "stl": "finger_tip_a1",
+   "qty": 2,
+   "mat": "PETG",
+   "g": 1.1,
+   "part": "finger_tip_a1_L",
+   "note": ""
+  },
+  {
+   "stl": "finger_tip_b0",
+   "qty": 2,
+   "mat": "PETG",
+   "g": 1.1,
+   "part": "finger_tip_b0_L",
+   "note": ""
   },
   {
    "stl": "forearm_hb_dx",
@@ -4367,44 +4692,60 @@
    "note": "PETG, piano di taglio sul piatto, 4 pareti 40%"
   },
   {
-   "stl": "grip_pinion",
+   "stl": "grip_gear_a",
    "qty": 2,
    "mat": "PETG",
-   "g": 0.7,
-   "part": "grip_pinion_L",
-   "note": "PETG 100%, modulo 1, 12 denti"
+   "g": 1.9,
+   "part": "grip_gear_a_L",
+   "note": ""
+  },
+  {
+   "stl": "grip_gear_b",
+   "qty": 2,
+   "mat": "PETG",
+   "g": 1.9,
+   "part": "grip_gear_b_L",
+   "note": ""
+  },
+  {
+   "stl": "grip_gear_s",
+   "qty": 2,
+   "mat": "PETG",
+   "g": 0.5,
+   "part": "grip_gear_s_L",
+   "note": "PETG 100%, modulo 1, 10 denti"
   },
   {
    "stl": "hand_dx",
    "qty": 1,
    "mat": "PETG",
-   "g": 19.2,
+   "g": 13.5,
    "part": "hand_R",
-   "note": "PETG, fondo sul piatto, 5 perimetri 40%"
+   "note": "PETG, bordo inferiore sul piatto, 5 perimetri 40%"
   },
   {
    "stl": "hand_lid_dx",
    "qty": 1,
    "mat": "PETG",
-   "g": 6.5,
+   "g": 5.2,
    "part": "hand_lid_R",
-   "note": "PETG, fondo sul piatto, 5 perimetri 40%"
+   "note": "PETG, bordo inferiore sul piatto, 5 perimetri 40%"
   },
   {
    "stl": "hand_lid_sx",
    "qty": 1,
    "mat": "PETG",
-   "g": 6.5,
+   "g": 5.2,
    "part": "hand_lid_L",
-   "note": "PETG, fondo sul piatto, 5 perimetri 40%"
+   "note": "PETG, bordo inferiore sul piatto, 5 perimetri 40%"
   },
   {
    "stl": "hand_sx",
    "qty": 1,
    "mat": "PETG",
-   "g": 19.2,
+   "g": 13.5,
    "part": "hand_L",
-   "note": "PETG, fondo sul piatto, 5 perimetri 40%"
+   "note": "PETG, bordo inferiore sul piatto, 5 perimetri 40%"
   },
   {
    "stl": "head_frame",
@@ -4765,15 +5106,16 @@
    "parts": [
     "hand_",
     "servo_grip",
-    "grip_pinion",
+    "grip_gear",
+    "shaft_grip",
     "finger_",
     "cable_hand",
     "wrist_block",
     "servo_roll",
     "roll_horn"
    ],
-   "text": "Pinza elettrica parallela con un solo servo, incassato nella mano. Lo STS3032 sta capovolto dentro il corpo mano, con l'uscita in basso, e si avvita con 2 viti M2 sui due ponticelli sotto le alette. Sull'uscita va il pignone a 12 denti (vite centrale del servo). Le due ganasce hanno ciascuna una cremagliera: infilale dal basso nelle asole del fondo, una per lato del pignone, chiuse al centro, con il servo centrato (posizione 2048). Ruotando, il pignone muove le due ganasce insieme, in versi opposti e sempre parallele. Incolla i cuscinetti di TPU sulla faccia interna delle ganasce. Chiudi con il coperchio (2 viti M2 di traverso) e avvita il coperchio alla squadretta di rotazione con la vite centrale + 2 viti M2. Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette. Il cavo del bus esce dal foro nel coperchio: lascia un'asola che permetta \u00b190\u00b0.",
-   "hw": "per lato: 6 viti M2\u00d76, colla per TPU (cianoacrilato con primer)"
+   "text": "Pinza a tre dita con un solo servo incassato nel palmo. Lo STS3032 sta coricato nel palmo e si avvita con 2 viti M2 sulle due colonnine accanto alle alette. Sull'uscita va l'ingranaggio da 10 denti (vite centrale del servo). Infila i due alberi (tondino M3, 43 mm) attraverso le pareti: sull'albero A vanno le due dita affiancate e un ingranaggio da 20 denti, sull'albero B il dito singolo e l'altro ingranaggio da 20. Fissa dita e ingranaggi agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. I due ingranaggi grandi ingranano tra loro: i due lati chiudono insieme. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Chiudi con il coperchio (4 viti M2) e avvita il coperchio alla squadretta di rotazione con la vite centrale + 2 viti M2. Il cavo del bus esce dal foro nel coperchio: lascia un'asola che permetta \u00b190\u00b0.",
+   "hw": "per lato: 6 viti M2\u00d76, 2 tondini M3 \u00d7 43 mm, 6 viti M1.6\u00d710 + dadi, cianoacrilato"
   },
   {
    "title": "Avambracci e braccia",
@@ -4905,30 +5247,54 @@
   "gaL": {
    "parent": "roL",
    "pivot": [
-    66.5,
-    14.1,
-    -74.3
+    0,
+    24.1,
+    -82.1
    ],
    "axis": [
+    -1,
     0,
-    1,
     0
-   ],
-   "slide": 0.5
+   ]
   },
   "gbL": {
    "parent": "roL",
    "pivot": [
-    66.5,
-    14.1,
-    -74.3
+    0,
+    4.100000000000001,
+    -82.1
    ],
    "axis": [
+    -1,
     0,
-    1,
     0
+   ]
+  },
+  "daL": {
+   "parent": "gaL",
+   "pivot": [
+    0,
+    36.71868159972301,
+    -100.12134497435781
    ],
-   "slide": 0.5
+   "axis": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "dbL": {
+   "parent": "gbL",
+   "pivot": [
+    0,
+    -8.518681599723012,
+    -100.12134497435781
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ]
   },
   "shR": {
    "parent": "base",
@@ -4998,140 +5364,188 @@
   "gaR": {
    "parent": "roR",
    "pivot": [
-    -66.5,
-    14.1,
-    -74.3
+    0,
+    24.1,
+    -82.1
    ],
    "axis": [
+    -1,
     0,
-    1,
     0
-   ],
-   "slide": 0.5
+   ]
   },
   "gbR": {
    "parent": "roR",
    "pivot": [
-    -66.5,
-    14.1,
-    -74.3
+    0,
+    4.100000000000001,
+    -82.1
    ],
    "axis": [
+    -1,
     0,
-    1,
     0
+   ]
+  },
+  "daR": {
+   "parent": "gaR",
+   "pivot": [
+    0,
+    36.71868159972301,
+    -100.12134497435781
    ],
-   "slide": 0.5
+   "axis": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "dbR": {
+   "parent": "gbR",
+   "pivot": [
+    0,
+    -8.518681599723012,
+    -100.12134497435781
+   ],
+   "axis": [
+    -1,
+    0,
+    0
+   ]
   }
  },
  "poses": {
   "riposo": {
    "pan": 0,
    "tilt": 0,
-   "shL": 102,
+   "shL": 98,
    "abL": 0.0,
-   "elL": 74,
-   "wrL": -4,
+   "elL": 84,
+   "wrL": -10,
    "roL": 0.0,
    "gaL": 8,
    "gbL": -8,
-   "shR": 102,
+   "daL": 4.8,
+   "dbL": -4.8,
+   "shR": 98,
    "abR": 0.0,
-   "elR": 74,
-   "wrR": -4,
+   "elR": 84,
+   "wrR": -10,
    "roR": -0.0,
    "gaR": 8,
-   "gbR": -8
+   "gbR": -8,
+   "daR": 4.8,
+   "dbR": -4.8
   },
   "presa": {
    "pan": 0,
    "tilt": -35,
-   "shL": 113.83,
+   "shL": 113.38,
    "abL": 0.0,
-   "elL": -62.2,
-   "wrL": -16.63,
+   "elL": -47.22,
+   "wrL": -36.16,
    "roL": 0.0,
-   "gaL": 18.6,
-   "gbL": -18.6,
-   "shR": 113.83,
+   "gaL": 22.19,
+   "gbL": -22.19,
+   "daL": 13.31,
+   "dbL": -13.31,
+   "shR": 113.38,
    "abR": 0.0,
-   "elR": -62.2,
-   "wrR": -16.63,
+   "elR": -47.22,
+   "wrR": -36.16,
    "roR": -0.0,
-   "gaR": 18.6,
-   "gbR": -18.6
+   "gaR": 22.19,
+   "gbR": -22.19,
+   "daR": 13.31,
+   "dbR": -13.31
   },
   "presa_ruotata": {
    "pan": 0,
    "tilt": -35,
-   "shL": 113.83,
+   "shL": 113.38,
    "abL": 0.0,
-   "elL": -62.2,
-   "wrL": -16.63,
+   "elL": -47.22,
+   "wrL": -36.16,
    "roL": 90,
-   "gaL": 18.6,
-   "gbL": -18.6,
-   "shR": 113.83,
+   "gaL": 22.19,
+   "gbL": -22.19,
+   "daL": 13.31,
+   "dbL": -13.31,
+   "shR": 113.38,
    "abR": 0.0,
-   "elR": -62.2,
-   "wrR": -16.63,
+   "elR": -47.22,
+   "wrR": -36.16,
    "roR": -90,
-   "gaR": 18.6,
-   "gbR": -18.6
+   "gaR": 22.19,
+   "gbR": -22.19,
+   "daR": 13.31,
+   "dbR": -13.31
   },
   "mostra": {
    "pan": 0,
    "tilt": -10,
-   "shL": 76.61,
+   "shL": 85.11,
    "abL": 0.0,
-   "elL": 16.42,
-   "wrL": 86.97,
+   "elL": -7.75,
+   "wrL": 92.64,
    "roL": 45,
-   "gaL": 18.6,
-   "gbL": -18.6,
-   "shR": 76.61,
+   "gaL": 22.19,
+   "gbL": -22.19,
+   "daL": 13.31,
+   "dbL": -13.31,
+   "shR": 85.11,
    "abR": 0.0,
-   "elR": 16.42,
-   "wrR": 86.97,
+   "elR": -7.75,
+   "wrR": 92.64,
    "roR": -45,
-   "gaR": 18.6,
-   "gbR": -18.6
+   "gaR": 22.19,
+   "gbR": -22.19,
+   "daR": 13.31,
+   "dbR": -13.31
   },
   "saluta": {
    "pan": 25,
    "tilt": 12,
-   "shL": 102,
+   "shL": 98,
    "abL": 0.0,
-   "elL": 74,
-   "wrL": -4,
+   "elL": 84,
+   "wrL": -10,
    "roL": 0,
    "gaL": 8,
    "gbL": -8,
+   "daL": 4.8,
+   "dbL": -4.8,
    "shR": 115,
    "abR": 0.0,
    "elR": 45,
    "wrR": 0,
    "roR": -45,
    "gaR": 30,
-   "gbR": -30
+   "gbR": -30,
+   "daR": 18.0,
+   "dbR": -18.0
   },
   "saluta2": {
    "pan": 25,
    "tilt": 12,
-   "shL": 102,
+   "shL": 98,
    "abL": 0.0,
-   "elL": 74,
-   "wrL": -4,
+   "elL": 84,
+   "wrL": -10,
    "roL": 0,
    "gaL": 8,
    "gbL": -8,
+   "daL": 4.8,
+   "dbL": -4.8,
    "shR": 115,
    "abR": 0.0,
    "elR": 45,
    "wrR": 0,
    "roR": 45,
    "gaR": 30,
-   "gbR": -30
+   "gbR": -30,
+   "daR": 18.0,
+   "dbR": -18.0
   },
   "braccia_su": {
    "pan": 0,
@@ -5141,15 +5555,19 @@
    "elL": 40,
    "wrL": 0,
    "roL": 0.0,
-   "gaL": 44.0,
-   "gbL": -44.0,
+   "gaL": 0,
+   "gbL": 0,
+   "daL": 0.0,
+   "dbL": -0.0,
    "shR": 110,
    "abR": 0.0,
    "elR": 40,
    "wrR": 0,
    "roR": -0.0,
-   "gaR": 44.0,
-   "gbR": -44.0
+   "gaR": 0,
+   "gbR": 0,
+   "daR": 0.0,
+   "dbR": -0.0
   },
   "braccia_aperte": {
    "pan": 0,
@@ -5161,13 +5579,17 @@
    "roL": 0,
    "gaL": 20,
    "gbL": -20,
+   "daL": 12.0,
+   "dbL": -12.0,
    "shR": 0,
    "abR": 85,
    "elR": 0,
    "wrR": 0,
    "roR": 0,
    "gaR": 20,
-   "gbR": -20
+   "gbR": -20,
+   "daR": 12.0,
+   "dbR": -12.0
   },
   "abbraccio": {
    "pan": 0,
@@ -5179,49 +5601,61 @@
    "roL": 0,
    "gaL": 10,
    "gbL": -10,
+   "daL": 6.0,
+   "dbL": -6.0,
    "shR": 80,
    "abR": 35,
    "elR": 0,
    "wrR": 0,
    "roR": 0,
    "gaR": 10,
-   "gbR": -10
+   "gbR": -10,
+   "daR": 6.0,
+   "dbR": -6.0
   },
   "testa_su": {
    "pan": 90,
    "tilt": 20,
-   "shL": 102,
+   "shL": 98,
    "abL": 0.0,
-   "elL": 74,
-   "wrL": -4,
+   "elL": 84,
+   "wrL": -10,
    "roL": 0.0,
    "gaL": 8,
    "gbL": -8,
-   "shR": 102,
+   "daL": 4.8,
+   "dbL": -4.8,
+   "shR": 98,
    "abR": 0.0,
-   "elR": 74,
-   "wrR": -4,
+   "elR": 84,
+   "wrR": -10,
    "roR": -0.0,
    "gaR": 8,
-   "gbR": -8
+   "gbR": -8,
+   "daR": 4.8,
+   "dbR": -4.8
   },
   "testa_giu": {
    "pan": -90,
    "tilt": -20,
-   "shL": 102,
+   "shL": 98,
    "abL": 0.0,
-   "elL": 74,
-   "wrL": -4,
+   "elL": 84,
+   "wrL": -10,
    "roL": 0.0,
    "gaL": 8,
    "gbL": -8,
-   "shR": 102,
+   "daL": 4.8,
+   "dbL": -4.8,
+   "shR": 98,
    "abR": 0.0,
-   "elR": 74,
-   "wrR": -4,
+   "elR": 84,
+   "wrR": -10,
    "roR": -0.0,
    "gaR": 8,
-   "gbR": -8
+   "gbR": -8,
+   "daR": 4.8,
+   "dbR": -4.8
   }
  },
  "meta": {
@@ -6309,9 +6743,25 @@
    "buy",
    ""
   ],
-  "grip_pinion_L": [
+  "grip_gear_s_L": [
    "print",
    "PETG"
+  ],
+  "grip_gear_a_L": [
+   "print",
+   "PETG"
+  ],
+  "shaft_grip_a_L": [
+   "buy",
+   ""
+  ],
+  "grip_gear_b_L": [
+   "print",
+   "PETG"
+  ],
+  "shaft_grip_b_L": [
+   "buy",
+   ""
   ],
   "hand_L": [
    "print",
@@ -6321,19 +6771,51 @@
    "print",
    "PETG"
   ],
-  "finger_a_L": [
+  "finger_a0_L": [
    "print",
    "PETG"
   ],
-  "finger_pad_a0_L": [
+  "finger_tip_a0_L": [
+   "print",
+   "PETG"
+  ],
+  "finger_pad_a0p_L": [
    "print",
    "TPU"
   ],
-  "finger_b_L": [
+  "finger_pad_a0d_L": [
+   "print",
+   "TPU"
+  ],
+  "finger_a1_L": [
    "print",
    "PETG"
   ],
-  "finger_pad_b0_L": [
+  "finger_tip_a1_L": [
+   "print",
+   "PETG"
+  ],
+  "finger_pad_a1p_L": [
+   "print",
+   "TPU"
+  ],
+  "finger_pad_a1d_L": [
+   "print",
+   "TPU"
+  ],
+  "finger_b0_L": [
+   "print",
+   "PETG"
+  ],
+  "finger_tip_b0_L": [
+   "print",
+   "PETG"
+  ],
+  "finger_pad_b0p_L": [
+   "print",
+   "TPU"
+  ],
+  "finger_pad_b0d_L": [
    "print",
    "TPU"
   ],
@@ -6421,9 +6903,25 @@
    "buy",
    ""
   ],
-  "grip_pinion_R": [
+  "grip_gear_s_R": [
    "print",
    "PETG"
+  ],
+  "grip_gear_a_R": [
+   "print",
+   "PETG"
+  ],
+  "shaft_grip_a_R": [
+   "buy",
+   ""
+  ],
+  "grip_gear_b_R": [
+   "print",
+   "PETG"
+  ],
+  "shaft_grip_b_R": [
+   "buy",
+   ""
   ],
   "hand_R": [
    "print",
@@ -6433,19 +6931,51 @@
    "print",
    "PETG"
   ],
-  "finger_a_R": [
+  "finger_a0_R": [
    "print",
    "PETG"
   ],
-  "finger_pad_a0_R": [
+  "finger_tip_a0_R": [
+   "print",
+   "PETG"
+  ],
+  "finger_pad_a0p_R": [
    "print",
    "TPU"
   ],
-  "finger_b_R": [
+  "finger_pad_a0d_R": [
+   "print",
+   "TPU"
+  ],
+  "finger_a1_R": [
    "print",
    "PETG"
   ],
-  "finger_pad_b0_R": [
+  "finger_tip_a1_R": [
+   "print",
+   "PETG"
+  ],
+  "finger_pad_a1p_R": [
+   "print",
+   "TPU"
+  ],
+  "finger_pad_a1d_R": [
+   "print",
+   "TPU"
+  ],
+  "finger_b0_R": [
+   "print",
+   "PETG"
+  ],
+  "finger_tip_b0_R": [
+   "print",
+   "PETG"
+  ],
+  "finger_pad_b0p_R": [
+   "print",
+   "TPU"
+  ],
+  "finger_pad_b0d_R": [
    "print",
    "TPU"
   ],

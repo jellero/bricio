@@ -3,7 +3,7 @@
 def bb_overlap(a, b):
     A, B = a.BoundingBox(), b.BoundingBox()
     return not (A.xmax < B.xmin or B.xmax < A.xmin or A.ymax < B.ymin or B.ymax < A.ymin or A.zmax < B.zmin or B.zmax < A.zmin)
-ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("grip_pinion", "finger_"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("antenna", "head_shell"), ("visor", "head_shell"), ("neck_collar", "belly"), ("belly_badge", "belly")]
+ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("grip_gear", "grip_gear"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("antenna", "head_shell"), ("visor", "head_shell"), ("neck_collar", "belly"), ("belly_badge", "belly")]
 def allowed(a, b):
     for x, y in ALLOWED:
         if (a.startswith(x) and b.startswith(y)) or (b.startswith(x) and a.startswith(y)): return True
@@ -79,7 +79,7 @@ else:
     J = ARM_JOINTS["L"]
     apm = [x for x in parts_m if x['g'] in J.values()]
     piv_z = dict(sh=SH['z'], ab=SH['z'], el=E_Z, wr=W_Z)
-    down = {"sh": set(J.values()), "ab": set(J.values()) - {J['sh']}, "el": set(J.values()) - {J['sh'], J['ab']}, "wr": {J['wr'], J['ro'], J['ga'], J['gb']}}
+    down = {"sh": set(J.values()), "ab": set(J.values()) - {J['sh']}, "el": set(J.values()) - {J['sh'], J['ab']}, "wr": {J['wr'], J['ro'], J['ga'], J['gb'], J['da'], J['db']}}
     def torque(joint, obj):
         t = sum(x['m'] * (piv_z[joint] - x['c'][2]) for x in apm if x['g'] in down[joint])
         return (t + obj * (piv_z[joint] - (W_Z - LG))) / 10000.0
@@ -88,10 +88,10 @@ else:
                   margin50=round(servo_t[j] / max(torque(j, 50), 0.01), 1),
                   max_obj_2x=round(((servo_t[j] / 2) - torque(j, 0)) * 10000 / (piv_z[j] - (W_Z - LG)), 0),
                   max_obj_cont=round((6.5 - torque(j, 0)) * 10000 / (piv_z[j] - (W_Z - LG)), 0)) for j in ("sh", "ab", "el", "wr")}
-    grip_force = 4.5 / (2 * G_PIN / 10) * 9.81           # STS3032 stall (4.5 kg*cm) on one pinion driving two racks: force per jaw
+    grip_force = 4.5 * (G_RF / G_RS) / (2 * G_RCONT) * 9.81   # STS3032 stall (4.5 kg*cm), 1:2 gears, shared by both sides: squeeze at the pads
     report['arm'] = dict(dof=6, L1=L1, L2=L2, LG=round(LG, 1), reach=round(L1 + L2 + LG, 1), arm_mass_g=round(sum(x['m'] for x in apm), 1), torques=tq,
                          roll_torque_kgcm="< 0.05 (oggetto centrato)", grip_force_N=round(grip_force, 2),
-                         grip_open_mm=round(G_OPEN_MAX, 1), grip_cube_mm=round(GRIP_CUBE, 1),
+                         grip_open_mm=round(G_OPEN_MM, 1), grip_cube_deg=round(GRIP_CUBE, 1), grip_cpl=G_CPL,
                          pick=dict(y=pick[0], grip_abs=pick[1], joints=pick[2]), show=dict(y=show[0], grip_abs=show[1], joints=show[2]),
                          rest=REST, limits=LIM)
     rpm = 180.0; MOT_T = 0.6; Wt = M / 1000 * 9.81; Lc = Y_FRONT - Y_REAR; Bt = 2 * TX
@@ -128,6 +128,8 @@ BOM = [
  ("Cuscinetto 683ZZ", 1, "perno tilt", 0.3, "3 × 7 × 3 mm", "ISO", "standard", "bearing_683"),
  ("Squadretta in alluminio per STS3032", 2, "pan e tilt", 1.5, "disco Ø18–20", "denti come lo scanalato dell'STS3032", "da verificare sul servo", "pan_horn"),
  ("Squadretta folle posteriore per STS3215", 8, "lato opposto all'uscita di ogni STS3215", 1.5, "disco Ø20, 4 fori a 7 mm dal centro", "si avvita sul perno posteriore del servo", "inclusa in alcune confezioni: controlla prima di ordinarla", "horn_elbow_idler"),
+ ("Tondino acciaio Ø3 mm, tagliato a 43 mm", 4, "alberi delle dita: 2 per pinza", 0.3, "", "", "standard", "shaft_grip"),
+ ("Vite M1.6 × 10 + dado autobloccante", 12, "perni delle falangi in punta: 6 per pinza", 0.05, "", "", "standard", "finger_tip"),
  ("Inserti a caldo in ottone M2.5 × 4", 6, "pareti delle spalle: 3 per parete, dove si avvitano alla piastra base", 0.1, "Ø esterno 3.5", "", "standard", "shoulder_plate"),
  ("Epossidica bicomponente 5 minuti", 1, "blocca i 6800ZZ nella loro sede stampata", 4.0, "", "", "standard", "neck_bridge"),
  ("Vite M3 × 14 + inserto a caldo M3", 1, "perno tilt (6 mm nel blocco a T)", 0.15, "", "gira nel 683ZZ", "standard", "tilt_pin"),
@@ -156,11 +158,11 @@ PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "P
          "hubcap": "PLA corallo", "belly_main": "PLA crema, apertura dietro sul piatto, supporti", "belly_back": "PLA crema, faccia esterna sul piatto",
          "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "PETG, di piatto, supporti sotto la tazza dell'altoparlante, 5 perimetri, 40% gyroid", "shoulder_plate": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid", "neck_bridge": "PETG, ponte sul piatto e sede dei cuscinetti in alto, supporti sotto la piastrina del servo, 5 perimetri", "finger_ball": "TPU 85A, 2 perimetri, 15% gyroid: sfera morbida", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
          "head_shell_main": "PLA crema, apertura dietro sul piatto, supporti", "head_shell_back": "PLA crema", "visor": "PETG trasparente fumé, 1,2 mm, 100% concentrico, di piatto sul vetro liscio (quella faccia va fuori)", "ear": "PLA corallo",
-         "antenna": "PLA corallo", "head_frame": "PETG 100%, piastra frontale sul piatto", "jaw": "PETG 100%, faccia esterna sul piatto (stampa 2 pezzi)", "jaw_pad": "TPU 85A, sul piatto (stampa 4 pezzi)", "hand_lid": "PETG, faccia superiore sul piatto", "grip_pinion": "PETG 100%, modulo 1, 12 denti", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
+         "antenna": "PLA corallo", "head_frame": "PETG 100%, piastra frontale sul piatto", "finger": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_tip": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_pad": "TPU 85A, sul piatto (stampa 12 pezzi)", "hand_lid": "PETG, faccia superiore sul piatto", "grip_gear_s": "PETG 100%, modulo 1, 10 denti", "grip_gear_f": "PETG 100%, modulo 1, 20 denti (stampa 4 pezzi)", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
 def pnote(k):
     for c in CHIRAL:
         if k.startswith(c): return ("PETG, piastra sul piatto, 5 perimetri, 40% gyroid" if c == "shoulder_bracket" else
-                                    "PETG, fondo sul piatto, 5 perimetri 40%" if c == "hand" else "PETG, piano di taglio sul piatto, 4 pareti 40%")
+                                    "PETG, bordo inferiore sul piatto, 5 perimetri 40%" if c == "hand" else "PETG, piano di taglio sul piatto, 4 pareti 40%")
     return PNOTE.get(k, "")
 cat = {}
 for p in PARTS:
@@ -188,8 +190,8 @@ STEPS = [
   "Porta il servo collo al centro (posizione 2048) prima di montare la squadretta. Squadretta in alluminio sul servo, flangia sopra con 2 viti M2, tubo infilato dall'alto nei cuscinetti e bloccato nella flangia con un grano M3. I 7 fili passano dalla finestra in basso. Collare sopra la pancia, blocco a T in cima bloccato con l'altro grano M3; inserto a caldo M3 nel lato del blocco per il perno tilt.", "2 viti M2×6, 2 grani M3×4, 1 inserto M3"),
  ("Testa", ["head_frame", "servo_tilt", "bearing_683", "display", "xiao", "camera", "antenna_ufl", "cable_head", "cable_display", "head_shell_main", "visor", "eye_", "cheek_", "smile", "ear_", "antenna", "head_shell_back"],
   "Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3×14 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio è una copertura: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fumé con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2", "6 viti M2×8, biadesivo trasparente"),
- ("Pinze e polsi", ["hand_", "servo_grip", "grip_pinion", "finger_", "cable_hand", "wrist_block", "servo_roll", "roll_horn"],
-  "Pinza elettrica parallela con un solo servo, incassato nella mano. Lo STS3032 sta capovolto dentro il corpo mano, con l'uscita in basso, e si avvita con 2 viti M2 sui due ponticelli sotto le alette. Sull'uscita va il pignone a 12 denti (vite centrale del servo). Le due ganasce hanno ciascuna una cremagliera: infilale dal basso nelle asole del fondo, una per lato del pignone, chiuse al centro, con il servo centrato (posizione 2048). Ruotando, il pignone muove le due ganasce insieme, in versi opposti e sempre parallele. Incolla i cuscinetti di TPU sulla faccia interna delle ganasce. Chiudi con il coperchio (2 viti M2 di traverso) e avvita il coperchio alla squadretta di rotazione con la vite centrale + 2 viti M2. Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette. Il cavo del bus esce dal foro nel coperchio: lascia un'asola che permetta ±90°.", "per lato: 6 viti M2×6, colla per TPU (cianoacrilato con primer)"),
+ ("Pinze e polsi", ["hand_", "servo_grip", "grip_gear", "shaft_grip", "finger_", "cable_hand", "wrist_block", "servo_roll", "roll_horn"],
+  "Pinza a tre dita con un solo servo incassato nel palmo. Lo STS3032 sta coricato nel palmo e si avvita con 2 viti M2 sulle due colonnine accanto alle alette. Sull'uscita va l'ingranaggio da 10 denti (vite centrale del servo). Infila i due alberi (tondino M3, 43 mm) attraverso le pareti: sull'albero A vanno le due dita affiancate e un ingranaggio da 20 denti, sull'albero B il dito singolo e l'altro ingranaggio da 20. Fissa dita e ingranaggi agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. I due ingranaggi grandi ingranano tra loro: i due lati chiudono insieme. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Chiudi con il coperchio (4 viti M2) e avvita il coperchio alla squadretta di rotazione con la vite centrale + 2 viti M2. Il cavo del bus esce dal foro nel coperchio: lascia un'asola che permetta ±90°.", "per lato: 6 viti M2×6, 2 tondini M3 × 43 mm, 6 viti M1.6×10 + dadi, cianoacrilato"),
  ("Avambracci e braccia", ["forearm_", "servo_wrist", "horn_wrist", "upper_arm_", "servo_elbow", "horn_elbow", "horn_abd", "cable_arm_fore", "cable_arm_wrist", "cable_arm_upper"],
   "Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5: giunto rigido e senza gioco. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due metà si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due metà si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.", "per lato: 8 viti M2×6, 24 viti M2.5×6"),
  ("Spalle e montaggio braccia", ["horn_shoulder", "shoulder_bracket", "servo_abd", "cable_arm_loop"],

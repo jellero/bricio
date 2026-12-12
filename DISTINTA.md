@@ -22,6 +22,8 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Cuscinetto 683ZZ | 1 | perno tilt | 3 × 7 × 3 mm | ISO | standard | 0.3 |
 | Squadretta in alluminio per STS3032 | 2 | pan e tilt | disco Ø18–20 | denti come lo scanalato dell'STS3032 | da verificare sul servo | 3.0 |
 | Squadretta folle posteriore per STS3215 | 8 | lato opposto all'uscita di ogni STS3215 | disco Ø20, 4 fori a 7 mm dal centro | si avvita sul perno posteriore del servo | inclusa in alcune confezioni: controlla prima di ordinarla | 12.0 |
+| Tondino acciaio Ø3 mm, tagliato a 43 mm | 4 | alberi delle dita: 2 per pinza |  |  | standard | 1.2 |
+| Vite M1.6 × 10 + dado autobloccante | 12 | perni delle falangi in punta: 6 per pinza |  |  | standard | 0.6 |
 | Inserti a caldo in ottone M2.5 × 4 | 6 | pareti delle spalle: 3 per parete, dove si avvitano alla piastra base | Ø esterno 3.5 |  | standard | 0.6 |
 | Epossidica bicomponente 5 minuti | 1 | blocca i 6800ZZ nella loro sede stampata |  |  | standard | 4.0 |
 | Vite M3 × 14 + inserto a caldo M3 | 1 | perno tilt (6 mm nel blocco a T) |  | gira nel 683ZZ | standard | 0.1 |
@@ -42,11 +44,11 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Inserti a caldo M2/M2.5/M3 + viti (M2 × 6 per gli STS3215, M2.5 × 6 per le squadrette) | 110 |  |  |  | standard | 5.5 |
 | Cavo siliconico + connettori JST/Dupont | 1 | vedi tabella cablaggio |  |  |  | 4.0 |
 | Filamento: PLA crema e corallo, PETG crema e grigio, TPU 95A | 1 | circa 750 g |  |  |  | 14.0 |
-| **Totale** | | | | | | **387.0** |
+| **Totale** | | | | | | **388.0** |
 
 ## Da stampare e da fresare
 
-47 file in `out7/`, 211 pezzi, circa 634 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
+57 file in `out7/`, 231 pezzi, circa 616 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
 
 | File | Q.tà | Materiale | g | Come stamparlo |
 |---|---:|---|---:|---|
@@ -58,19 +60,29 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `core_lid.stl` | 2 | PETG | 6.4 | PETG o PLA crema, faccia sopra in basso |
 | `core_tray.stl` | 1 | PETG | 4.1 | PETG, piatto |
 | `ear.stl` | 2 | PLA | 2.2 | PLA corallo |
-| `finger_a.stl` | 2 | PETG | 6.1 |  |
-| `finger_b.stl` | 2 | PETG | 5.6 |  |
-| `finger_pad_a0.stl` | 2 | TPU | 1.0 | TPU |
-| `finger_pad_b0.stl` | 2 | TPU | 1.0 | TPU |
+| `finger_a0.stl` | 2 | PETG | 1.5 |  |
+| `finger_a1.stl` | 2 | PETG | 1.5 |  |
+| `finger_b0.stl` | 2 | PETG | 1.5 |  |
+| `finger_pad_a0d.stl` | 2 | TPU | 0.1 |  |
+| `finger_pad_a0p.stl` | 2 | TPU | 0.1 |  |
+| `finger_pad_a1d.stl` | 2 | TPU | 0.1 |  |
+| `finger_pad_a1p.stl` | 2 | TPU | 0.1 |  |
+| `finger_pad_b0d.stl` | 2 | TPU | 0.1 |  |
+| `finger_pad_b0p.stl` | 2 | TPU | 0.1 |  |
+| `finger_tip_a0.stl` | 2 | PETG | 1.1 |  |
+| `finger_tip_a1.stl` | 2 | PETG | 1.1 |  |
+| `finger_tip_b0.stl` | 2 | PETG | 1.1 |  |
 | `forearm_hb_dx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hb_sx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hf_dx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hf_sx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `grip_pinion.stl` | 2 | PETG | 0.7 | PETG 100%, modulo 1, 12 denti |
-| `hand_dx.stl` | 1 | PETG | 19.2 | PETG, fondo sul piatto, 5 perimetri 40% |
-| `hand_lid_dx.stl` | 1 | PETG | 6.5 | PETG, fondo sul piatto, 5 perimetri 40% |
-| `hand_lid_sx.stl` | 1 | PETG | 6.5 | PETG, fondo sul piatto, 5 perimetri 40% |
-| `hand_sx.stl` | 1 | PETG | 19.2 | PETG, fondo sul piatto, 5 perimetri 40% |
+| `grip_gear_a.stl` | 2 | PETG | 1.9 |  |
+| `grip_gear_b.stl` | 2 | PETG | 1.9 |  |
+| `grip_gear_s.stl` | 2 | PETG | 0.5 | PETG 100%, modulo 1, 10 denti |
+| `hand_dx.stl` | 1 | PETG | 13.5 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
+| `hand_lid_dx.stl` | 1 | PETG | 5.2 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
+| `hand_lid_sx.stl` | 1 | PETG | 5.2 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
+| `hand_sx.stl` | 1 | PETG | 13.5 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
 | `head_frame.stl` | 1 | PETG | 14.1 | PETG 100%, piastra frontale sul piatto |
 | `head_shell_back.stl` | 1 | PLA | 15.4 | PLA crema |
 | `head_shell_main.stl` | 1 | PLA | 41.0 | PLA crema, apertura dietro sul piatto, supporti |
@@ -162,9 +174,9 @@ Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla gua
 
 ### 11. Pinze e polsi
 
-Pinza elettrica parallela con un solo servo, incassato nella mano. Lo STS3032 sta capovolto dentro il corpo mano, con l'uscita in basso, e si avvita con 2 viti M2 sui due ponticelli sotto le alette. Sull'uscita va il pignone a 12 denti (vite centrale del servo). Le due ganasce hanno ciascuna una cremagliera: infilale dal basso nelle asole del fondo, una per lato del pignone, chiuse al centro, con il servo centrato (posizione 2048). Ruotando, il pignone muove le due ganasce insieme, in versi opposti e sempre parallele. Incolla i cuscinetti di TPU sulla faccia interna delle ganasce. Chiudi con il coperchio (2 viti M2 di traverso) e avvita il coperchio alla squadretta di rotazione con la vite centrale + 2 viti M2. Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette. Il cavo del bus esce dal foro nel coperchio: lascia un'asola che permetta ±90°.
+Pinza a tre dita con un solo servo incassato nel palmo. Lo STS3032 sta coricato nel palmo e si avvita con 2 viti M2 sulle due colonnine accanto alle alette. Sull'uscita va l'ingranaggio da 10 denti (vite centrale del servo). Infila i due alberi (tondino M3, 43 mm) attraverso le pareti: sull'albero A vanno le due dita affiancate e un ingranaggio da 20 denti, sull'albero B il dito singolo e l'altro ingranaggio da 20. Fissa dita e ingranaggi agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. I due ingranaggi grandi ingranano tra loro: i due lati chiudono insieme. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Chiudi con il coperchio (4 viti M2) e avvita il coperchio alla squadretta di rotazione con la vite centrale + 2 viti M2. Il cavo del bus esce dal foro nel coperchio: lascia un'asola che permetta ±90°.
 
-*Viteria:* per lato: 6 viti M2×6, colla per TPU (cianoacrilato con primer)
+*Viteria:* per lato: 6 viti M2×6, 2 tondini M3 × 43 mm, 6 viti M1.6×10 + dadi, cianoacrilato
 
 ### 12. Avambracci e braccia
 
