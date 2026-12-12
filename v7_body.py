@@ -831,6 +831,14 @@ def search(gz, gabs_list, y_from, y_to):
 GRIP_CUBE = grip_angle_for(CUBE + 0.6)
 pick = search(CUBE / 2 + 3.5, [0, 5, 10, 15, 20, 25, 30, 35, 40, 45], 50, 200)
 show = search(ZV + 2, [180, 170, 160, 150], 55, 160)
+BALL_D = 40.0                                  # ping-pong ball: the hand comes down vertical and wraps it
+GRIP_BALL = grip_angle_for(BALL_D + 0.6)
+def search_ball():                            # hand nearly vertical, wrist kept off its end stop (the wide wrist block)
+    for ga in (0, 3, 5, 8, 10):
+        for gy in [50 + 0.5 * k for k in range(360)]:
+            r = solve(gy, BALL_D / 2, ga)
+            if r and r[2] > -88: return gy, ga, r
+pick_ball = search_ball()
 rest = None
 for a1 in range(0, 140, 2):
     for a2 in range(-110, 111, 2):
@@ -857,6 +865,7 @@ POSES = {
     "riposo": dict(pan=0, tilt=0, **arm_pose(*REST, 8)),
     "presa": dict(pan=0, tilt=-35, **arm_pose(*pick[2], GRIP_CUBE)),
     "presa_ruotata": dict(pan=0, tilt=-35, **arm_pose(*pick[2], GRIP_CUBE, 90)),
+    "presa_palla": dict(pan=0, tilt=-35, **arm_pose(*pick_ball[2], GRIP_BALL)),
     "mostra": dict(pan=0, tilt=-10, **arm_pose(*show[2], GRIP_CUBE, 45)),
     "saluta": dict(pan=25, tilt=12, **arm_pose(*REST, 8, 0, ("L",)), **arm_pose(*WAVE, 30, 45, ("R",))),
     "saluta2": dict(pan=25, tilt=12, **arm_pose(*REST, 8, 0, ("L",)), **arm_pose(*WAVE, 30, -45, ("R",))),

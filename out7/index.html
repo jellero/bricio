@@ -226,7 +226,7 @@ const CHANGES=[
 ['⟷','Base più lunga','Ruote basse a ±60 mm invece di ±44 (appoggio 120 mm), ruote alte 12 mm più avanti per salire sugli ostacoli, batteria 16 mm più indietro: il robot resta in piedi anche con le braccia tese e il carico in mano.'],
 ['☺','Volto nuovo','Display da 2,4" dietro una visiera stampata in PETG trasparente fumé: si vede solo il volto acceso. Occhi arrotondati, guance e sorriso; la camera sta sopra la visiera.'],
 ['☑','Mostra e nascondi per gruppi','Sopra la vista: pezzi da stampare per materiale (PETG, PLA, TPU) e componenti da comprare per tipo (servo, schede, motori e batteria, meccanica, cavi). «Solo questi» isola un gruppo, «Colora per tipo» colora ogni pezzo secondo il suo gruppo.'],
-['▶','Comportamenti animati','Pulsanti per vederlo vivere: saluto, raccolta e lancio di una palla, balletto, noia (sbadiglia e si addormenta), rabbia (pugni, vapore dalle orecchie, poi si offende e si gira). Lo puoi accarezzare, fargli il solletico, stringergli la mano o punzecchiarlo, anche cliccando direttamente sul robot. Sono costruiti sulle pose verificate.']];
+['▶','Comportamenti animati','Pulsanti per vederlo vivere: saluto, raccolta e lancio di una pallina da ping-pong (la mano scende verticale e la avvolge con le tre dita), balletto, noia (sbadiglia e si addormenta), rabbia (pugni, vapore dalle orecchie, poi si offende e si gira). Lo puoi accarezzare, fargli il solletico, stringergli la mano o punzecchiarlo, anche cliccando direttamente sul robot. Sono costruiti sulle pose verificate.']];
 $('#changes').innerHTML=CHANGES.map(([n,t,d])=>`<li><span class="num">${esc(n)}</span><div><b>${esc(t)}</b>${esc(d)}</div></li>`).join('');
 function loop(t){requestAnimationFrame(loop);
  if(anim){const k=Math.min(1,(t-anim.t0)/anim.ms),e=k<.5?2*k*k:1-(-2*k+2)**2/2;Object.keys(anim.t).forEach(j=>setV(j,anim.from[j]+(anim.t[j]-anim.from[j])*e));live();if(k>=1)anim=null}
@@ -300,8 +300,8 @@ const BEH={
   const t0=performance.now();osc.roR=t=>-45+Math.sin((t-t0)/170)*45;osc.pan=t=>20+Math.sin((t-t0)/400)*8;
   await wait(1500,id);faceSet('shy');puff('♥','#ff6b6b',headTop(20,4),{size:16});await wait(700,id);faceSet('happy');await wait(1300,id);
   delete osc.roR;delete osc.pan;faceSet('norm');await go(rest,900,id)},
- async palla(id){const rest=REST(),pg=P('presa','R'),gG=pg.gR;moodTxt('Umore: curioso');
-  const gc=at({...rest,...pg},()=>padD('R')),r=clamp(((REP.arm&&REP.arm.grip_cube_w)||19)/2,8,12);
+ async palla(id){const rest=REST(),pg=P(REP.poses.presa_palla?'presa_palla':'presa','R'),gG=pg.gR;moodTxt('Umore: curioso');
+  const r=((REP.arm&&REP.arm.ball_d)||40)/2,gc=at({...rest,...pg},()=>padD('R'));
   const hi=[-14,14].map(d=>({...pg,shR:pg.shR+d})).map(p=>({p,z:at({...rest,...p},()=>padD('R').z)})).sort((a,b)=>b.z-a.z)[0].p;
   ball=new THREE.Mesh(new THREE.SphereGeometry(r,32,20),new THREE.MeshStandardMaterial({color:0x2f80ed,roughness:.35}));ball.userData.r=r;S.add(ball);
   ball.position.set(gc.x,gc.y,r);bs={mode:'rest',v:new THREE.Vector3(),look:true};

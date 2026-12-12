@@ -6,7 +6,20 @@
   "L2": 56.0,
   "LG": 106.5
  },
- "interferences": [],
+ "interferences": [
+  {
+   "pose": "presa_palla",
+   "a": "forearm_hb_L",
+   "b": "wrist_block_hb_L",
+   "vol": 1.1
+  },
+  {
+   "pose": "presa_palla",
+   "a": "forearm_hb_R",
+   "b": "wrist_block_hb_R",
+   "vol": 1.1
+  }
+ ],
  "ground": {
   "riposo": [
    "wheel_L_fb",
@@ -19,6 +32,10 @@
   "presa_ruotata": [
    "finger_tip_a0_L",
    -3.0
+  ],
+  "presa_palla": [
+   "wheel_L_fb",
+   4.7
   ],
   "mostra": [
    "wheel_L_fb",
@@ -2349,7 +2366,7 @@
    "g": "tilt",
    "m": 40.97,
    "c": [
-    -0.0,
+    0.0,
     9.84,
     180.71
    ]
@@ -3829,6 +3846,12 @@
   "grip_open_mm": 53.7,
   "grip_cube_deg": 17.8,
   "grip_cpl": 0.6,
+  "ball_d": 40.0,
+  "grip_ball_deg": 3.4,
+  "pick_ball": {
+   "y": 121.5,
+   "grip_abs": 0
+  },
   "pick": {
    "y": 182.0,
    "grip_abs": 40,
@@ -5480,6 +5503,28 @@
    "gbR": -17.78,
    "daR": 10.67,
    "dbR": -10.67
+  },
+  "presa_palla": {
+   "pan": 0,
+   "tilt": -35,
+   "shL": 112.55,
+   "abL": 0.0,
+   "elL": -18.45,
+   "wrL": -86.09,
+   "roL": 0.0,
+   "gaL": 3.4,
+   "gbL": -3.4,
+   "daL": 2.04,
+   "dbL": -2.04,
+   "shR": 112.55,
+   "abR": 0.0,
+   "elR": -18.45,
+   "wrR": -86.09,
+   "roR": -0.0,
+   "gaR": 3.4,
+   "gbR": -3.4,
+   "daR": 2.04,
+   "dbR": -2.04
   },
   "mostra": {
    "pan": 0,

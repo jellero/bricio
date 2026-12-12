@@ -967,6 +967,14 @@ def search(gz, gabs_list, y_from, y_to):
 GRIP_CUBE = grip_angle_for(CUBE + 0.6)
 pick = search(CUBE / 2 + 3.5, [0, 5, 10, 15, 20, 25, 30, 35, 40, 45], 50, 200)
 show = search(ZV + 2, [180, 170, 160, 150], 55, 160)
+BALL_D = 40.0                                  # ping-pong ball: the hand comes down vertical and wraps it
+GRIP_BALL = grip_angle_for(BALL_D + 0.6)
+def search_ball():                            # hand nearly vertical, wrist kept off its end stop (the wide wrist block)
+    for ga in (0, 3, 5, 8, 10):
+        for gy in [50 + 0.5 * k for k in range(360)]:
+            r = solve(gy, BALL_D / 2, ga)
+            if r and r[2] > -88: return gy, ga, r
+pick_ball = search_ball()
 rest = None
 for a1 in range(0, 140, 2):
     for a2 in range(-110, 111, 2):
@@ -993,6 +1001,7 @@ POSES = {
     "riposo": dict(pan=0, tilt=0, **arm_pose(*REST, 8)),
     "presa": dict(pan=0, tilt=-35, **arm_pose(*pick[2], GRIP_CUBE)),
     "presa_ruotata": dict(pan=0, tilt=-35, **arm_pose(*pick[2], GRIP_CUBE, 90)),
+    "presa_palla": dict(pan=0, tilt=-35, **arm_pose(*pick_ball[2], GRIP_BALL)),
     "mostra": dict(pan=0, tilt=-10, **arm_pose(*show[2], GRIP_CUBE, 45)),
     "saluta": dict(pan=25, tilt=12, **arm_pose(*REST, 8, 0, ("L",)), **arm_pose(*WAVE, 30, 45, ("R",))),
     "saluta2": dict(pan=25, tilt=12, **arm_pose(*REST, 8, 0, ("L",)), **arm_pose(*WAVE, 30, -45, ("R",))),
@@ -1095,7 +1104,7 @@ else:
     grip_force = 4.5 * (G_RF / G_RS) / (2 * G_RCONT) * 9.81   # STS3032 stall (4.5 kg*cm), 1:2 gears, shared by both sides: squeeze at the pads
     report['arm'] = dict(dof=6, L1=L1, L2=L2, LG=round(LG, 1), reach=round(L1 + L2 + LG, 1), arm_mass_g=round(sum(x['m'] for x in apm), 1), torques=tq,
                          roll_torque_kgcm="< 0.05 (oggetto centrato)", grip_force_N=round(grip_force, 2),
-                         grip_open_mm=round(G_OPEN_MM, 1), grip_cube_deg=round(GRIP_CUBE, 1), grip_cpl=G_CPL,
+                         grip_open_mm=round(G_OPEN_MM, 1), grip_cube_deg=round(GRIP_CUBE, 1), grip_cpl=G_CPL, ball_d=BALL_D, grip_ball_deg=round(GRIP_BALL, 1), pick_ball=dict(y=pick_ball[0], grip_abs=pick_ball[1]),
                          pick=dict(y=pick[0], grip_abs=pick[1], joints=pick[2]), show=dict(y=show[0], grip_abs=show[1], joints=show[2]),
                          rest=REST, limits=LIM)
     rpm = 180.0; MOT_T = 0.6; Wt = M / 1000 * 9.81; Lc = Y_FRONT - Y_REAR; Bt = 2 * TX

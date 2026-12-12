@@ -91,7 +91,7 @@ else:
     grip_force = 4.5 * (G_RF / G_RS) / (2 * G_RCONT) * 9.81   # STS3032 stall (4.5 kg*cm), 1:2 gears, shared by both sides: squeeze at the pads
     report['arm'] = dict(dof=6, L1=L1, L2=L2, LG=round(LG, 1), reach=round(L1 + L2 + LG, 1), arm_mass_g=round(sum(x['m'] for x in apm), 1), torques=tq,
                          roll_torque_kgcm="< 0.05 (oggetto centrato)", grip_force_N=round(grip_force, 2),
-                         grip_open_mm=round(G_OPEN_MM, 1), grip_cube_deg=round(GRIP_CUBE, 1), grip_cpl=G_CPL,
+                         grip_open_mm=round(G_OPEN_MM, 1), grip_cube_deg=round(GRIP_CUBE, 1), grip_cpl=G_CPL, ball_d=BALL_D, grip_ball_deg=round(GRIP_BALL, 1), pick_ball=dict(y=pick_ball[0], grip_abs=pick_ball[1]),
                          pick=dict(y=pick[0], grip_abs=pick[1], joints=pick[2]), show=dict(y=show[0], grip_abs=show[1], joints=show[2]),
                          rest=REST, limits=LIM)
     rpm = 180.0; MOT_T = 0.6; Wt = M / 1000 * 9.81; Lc = Y_FRONT - Y_REAR; Bt = 2 * TX
