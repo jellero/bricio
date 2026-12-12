@@ -22,8 +22,8 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Cuscinetto 683ZZ | 1 | perno tilt | 3 × 7 × 3 mm | ISO | standard | 0.3 |
 | Squadretta in alluminio per STS3032 | 2 | pan e tilt | disco Ø18–20 | denti come lo scanalato dell'STS3032 | da verificare sul servo | 3.0 |
 | Squadretta folle posteriore per STS3215 | 8 | lato opposto all'uscita di ogni STS3215 | disco Ø20, 4 fori a 7 mm dal centro | si avvita sul perno posteriore del servo | inclusa in alcune confezioni: controlla prima di ordinarla | 12.0 |
-| Molla a trazione Ø5, filo 0.8 mm inox, ≈0.5 N/mm | 2 | compensazione del peso del braccio (dentro la pancia) | corpo ≈16 mm + ganci | precarico ≈15 N; filo Dyneema Ø1 dal gancio al perno | da scegliere su catalogo molle | 1.0 |
-| Vite a spalla M2.5 × 4 (perno della molla) | 2 | squadretta folle del servo spalla, a 7 mm dal centro |  |  | standard | 0.4 |
+| Inserti a caldo in ottone M2.5 × 4 | 6 | pareti delle spalle: 3 per parete, dove si avvitano alla piastra base | Ø esterno 3.5 |  | standard | 0.6 |
+| Epossidica bicomponente 5 minuti | 1 | blocca i 6800ZZ nella loro sede stampata |  |  | standard | 4.0 |
 | Vite M3 × 14 + inserto a caldo M3 | 1 | perno tilt (6 mm nel blocco a T) |  | gira nel 683ZZ | standard | 0.1 |
 | Grano M3 × 4 | 2 | tubo collo: flangia e blocco a T |  |  | standard | 0.1 |
 | Vite M2 × 35 + dado M2 | 4 | mano: perno dito B + chiusura coperchio | dado incassato |  | standard | 0.4 |
@@ -32,7 +32,7 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Servo seriale Feetech STS3032 | 4 | collo, testa, 2 pinze | 23.2 × 12.1 × 28.5 mm, ≈20 g, 4.5 kg·cm stallo / 1.5 continui a 6 V | bus TTL half-duplex; ritorno posizione (12 bit), carico, velocità, tensione, temperatura. Alette e fori come MG90S nel modello | misure da distributore: verificare alette e fori | 60.0 |
 | Servo seriale Feetech SCS0009 | 2 | 2 rotazioni del polso | 23.25 × 12.1 × 25.2 mm (28.3 con albero), flangia 32.5 mm, ≈13 g, 2.3 kg·cm stallo | fori flangia a 28.4 mm; 4–6 V; ritorno posizione (10 bit), carico, tensione | verificato (STEP ufficiale SC09) | 18.0 |
 | Interfaccia bus a 2 canali (74HC126 + 74HC04 su millefori) | 1 | coperchio pancia | 40 × 20 mm | 2 linee DATA half-duplex dall'ESP32 (UART1, UART2): bus ST (STS3215 + STS3032), bus SC (SCS0009) | schema Feetech/Waveshare | 2.0 |
-| ESP32-S3 Zero (Waveshare) | 1 | coperchio pancia | 23.5 × 18 mm (24.8 con USB-C) | bordi castellati, niente fori | verificato | 4.5 |
+| ESP32-S3 Zero (Waveshare) | 1 | coperchio pancia | 23.5 × 18 mm (24.8 con USB-C) | bordi castellati da saldare | verificato | 4.5 |
 | XIAO ESP32S3 Sense | 1 | testa | 21 × 17.8 × 15 mm con scheda camera | camera su flat | verificato | 14.0 |
 | Display 2.4" ILI9341 240×320 (Waveshare) | 1 | faccia, dietro la visiera | 70.5 × 43.3 mm, area attiva 48.96 × 36.72 | SPI 4 fili; posizione dell'area attiva sul modulo da controllare | misure Waveshare | 12.0 |
 | IMU MPU6050 (GY-521) | 1 | piastra base dello scheletro | ≈ 20.5 × 15.5 mm | 2 fori Ø3 | verificato | 1.2 |
@@ -43,11 +43,11 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Inserti a caldo M2/M2.5/M3 + viti (M2 × 6 per gli STS3215, M2.5 × 6 per le squadrette) | 110 |  |  |  | standard | 5.5 |
 | Cavo siliconico + connettori JST/Dupont | 1 | vedi tabella cablaggio |  |  |  | 4.0 |
 | Filamento: PLA crema e corallo, PETG crema e grigio, TPU 95A | 1 | circa 750 g |  |  |  | 14.0 |
-| **Totale** | | | | | | **384.0** |
+| **Totale** | | | | | | **387.0** |
 
 ## Da stampare e da fresare
 
-51 file in `out7/`, 217 pezzi, circa 576 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
+49 file in `out7/`, 215 pezzi, circa 581 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
 
 | File | Q.tà | Materiale | g | Come stamparlo |
 |---|---:|---|---:|---|
@@ -59,11 +59,11 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `core_lid.stl` | 2 | PETG | 6.4 | PETG o PLA crema, faccia sopra in basso |
 | `core_tray.stl` | 1 | PETG | 4.1 | PETG, piatto |
 | `ear.stl` | 2 | PLA | 2.2 | PLA corallo |
-| `finger_a.stl` | 2 | PETG | 2.0 | PETG 100%, di piatto (ingranaggio a settore) |
-| `finger_b.stl` | 2 | PETG | 2.7 | PETG 100%, di piatto (ingranaggio a settore) |
-| `finger_pad_a0.stl` | 2 | TPU | 0.1 | TPU |
-| `finger_pad_b0.stl` | 2 | TPU | 0.1 | TPU |
-| `finger_pad_b1.stl` | 2 | TPU | 0.1 | TPU |
+| `finger_a.stl` | 2 | PETG | 1.3 | PETG 100%, di fianco (ingranaggio a settore e dita in piedi) |
+| `finger_b.stl` | 2 | PETG | 2.0 | PETG 100%, di fianco (ingranaggio a settore e dita in piedi) |
+| `finger_pad_a0.stl` | 2 | TPU | 1.0 | TPU |
+| `finger_pad_b0.stl` | 2 | TPU | 1.0 | TPU |
+| `finger_pad_b1.stl` | 2 | TPU | 1.0 | TPU |
 | `forearm_hb_dx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hb_sx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hf_dx.stl` | 1 | PETG | 6.3 | PETG, piano di taglio sul piatto, 4 pareti 40% |
@@ -80,18 +80,16 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `hubcap.stl` | 8 | PLA | 0.7 | PLA corallo |
 | `idler.stl` | 6 | PETG | 8.0 | PETG 50%, di fianco |
 | `motor_clamp.stl` | 2 | PETG | 0.6 | PETG 100% |
+| `neck_bridge.stl` | 1 | PETG | 4.9 | PETG, ponte sul piatto e sede dei cuscinetti in alto, supporti sotto la piastrina del servo, 5 perimetri |
 | `neck_collar.stl` | 1 | PLA | 1.8 | PLA corallo |
 | `neck_coupler.stl` | 1 | PETG | 0.5 | PETG 100% |
-| `neck_housing.stl` | 1 | PETG | 4.0 | PETG, ponte sul piatto e sede dei cuscinetti in alto, 5 perimetri, sede a misura (prova con un cuscinetto) |
 | `neck_tblock.stl` | 1 | PETG | 1.6 | PETG 100% |
-| `pan_deck.stl` | 1 | PETG | 1.7 | PETG 100%, di piatto |
 | `shoulder_bracket_dx.stl` | 1 | PETG | 20.1 | PETG, piastra sul piatto, 5 perimetri, 40% gyroid |
 | `shoulder_bracket_sx.stl` | 1 | PETG | 20.1 | PETG, piastra sul piatto, 5 perimetri, 40% gyroid |
 | `shoulder_plate.stl` | 2 | PETG | 3.9 | PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid |
 | `spacer.stl` | 6 | PETG | 0.1 | PETG 100% |
-| `speaker_bracket.stl` | 1 | PETG | 3.2 | PETG, di schiena, supporti sotto la tazza |
 | `sprocket.stl` | 2 | PETG | 9.2 | PETG 50%, di fianco |
-| `torso_plate.stl` | 1 | PETG | 13.4 | PETG, di piatto con le nervature in basso, 5 perimetri, 40% gyroid |
+| `torso_plate.stl` | 1 | PETG | 19.6 | PETG, di piatto, supporti sotto la tazza dell'altoparlante, 5 perimetri, 40% gyroid |
 | `track_link.stl` | 138 | TPU | 0.8 | TPU 95A, 4 pareti, a lotti da 25 |
 | `upper_arm_hb_dx.stl` | 1 | PETG | 6.0 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `upper_arm_hb_sx.stl` | 1 | PETG | 6.0 | PETG, piano di taglio sul piatto, 4 pareti 40% |
@@ -137,13 +135,13 @@ Coprono davanti e dietro le zone dei motori. Due viti M2 ciascuno.
 
 ### 6. Scheletro del busto
 
-Lo scheletro porta tutto, il guscio della pancia niente; è tutto stampato in PETG, con nervature triangolari dove serve rigidezza. Piastra base sul telaio con 4 viti M3 negli inserti (teste incassate). Sopra: i due regolatori, uno per lato, l'IMU e l'ampli avvitati sulle torrette stampate (viti M2.5 autofilettanti); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti: prima avvita ogni servo spalla sulla sua parete (4 viti M2×10 dall'interno), poi avvita le due pareti alla piastra base da sotto (2 viti M2.5 per parete). Il servo collo si avvita da sotto alla sua piastra (2 viti M2), la piastra scende dall'alto nelle guide delle pareti; il ponte del collo, con i due 6800ZZ, si appoggia sopra le pareti, blocca la piastra e si avvita alle pareti con 2 viti M2 per lato.
+Lo scheletro porta tutto e il guscio della pancia è solo una copertura. Quattro pezzi stampati in PETG, con fori triangolari a reticolo: piastra base, due pareti, ponte del collo. 1) Inserti: scalda e affonda i 3 inserti in ottone M2.5 nel fondo di ogni parete. 2) Ogni servo spalla si avvita sulla sua parete con 4 viti M2×10 dall'interno. 3) Le due pareti si avvitano alla piastra base da sotto, 3 viti M2.5×10 per parete negli inserti. 4) Servo collo avvitato da sotto alla piastrina del ponte (2 viti M2); squadretta e giunto si montano dall'alto attraverso la sede; poi i due 6800ZZ con una goccia di epossidica sul diametro esterno. 5) Il ponte scende dall'alto nelle guide delle pareti e si avvita sopra di esse, 2 viti M2 per lato. 6) Piastra base sul telaio, 4 viti M3 negli inserti del telaio. Sulla piastra: i due regolatori, l'IMU e l'ampli sulle torrette (viti M2.5 autofilettanti); l'altoparlante entra a scatto nella tazza davanti (per toglierlo si allargano i 3 dentini con un cacciavite piccolo); il ToF frontale si avvita sulla linguetta sopra.
 
-*Viteria:* 4 viti M3×8, 4 viti M2.5×10, 12 viti M2.5×6 autofilettanti, 8 viti M2×10, 10 viti M2×6, 2 viti a spalla M2.5
+*Viteria:* 6 inserti M2.5, 4 viti M3×8, 6 viti M2.5×10, 12 viti M2.5×6 autofilettanti, 8 viti M2×10, 6 viti M2×6, epossidica
 
 ### 7. Guscio della pancia
 
-Il guscio non regge niente: si infila dall'alto sopra lo scheletro, le squadrette delle spalle passano dai fori laterali e la sede del collo esce dal foro in alto. Il collare corallo lo blocca con 2 viti M2 nella flangia della sede del collo. Per aprirlo bastano queste 2 viti (più le 4 del coperchio posteriore).
+Il guscio è una copertura: si infila dall'alto sopra lo scheletro, le squadrette delle spalle passano dai fori laterali e la sede del collo esce dal foro in alto. Il collare corallo lo blocca con 2 viti M2 nella flangia della sede del collo. Per aprirlo bastano queste 2 viti (più le 4 del coperchio posteriore).
 
 *Viteria:* 2 viti M2×8
 
@@ -161,19 +159,19 @@ Porta il servo collo al centro (posizione 2048) prima di montare la squadretta. 
 
 ### 10. Testa
 
-Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3×14 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio non regge niente: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fumé con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2
+Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3×14 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio è una copertura: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fumé con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2
 
 *Viteria:* 6 viti M2×8, biadesivo trasparente
 
 ### 11. Pinze e polsi
 
-Pinza: il servo pinza (STS3032) entra nel corpo mano dal lato aperto e si avvita con 2 viti M2 sulle due linguette (alto e barra sotto). Tre dita a punta tonda: un pollice sul dito A che chiude tra le due punte del dito B, ognuna con il suo gommino. Tiene fermi anche oggetti tondi e, chiudendo del tutto, prende anche cose sottili. Centra il servo, chiudi le dita, poi infila il dito A sull'albero: la squadretta a un braccio sta incassata nel dito, fissala con la vite centrale. Il dito B gira sulla vite M2×35 con il distanziale; i settori dentati devono ingranare con le dita chiuse. Chiudi il coperchio interno (il perno corto entra nel foro del dito A) con le due viti M2×35 (dadi incassati). Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due metà). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo del bus esce di lato dalla mano e rientra nel polso: lascia un'asola che permetta ±90°.
+Pinza: il servo pinza (STS3032) entra nel corpo mano dal lato aperto e si avvita con 2 viti M2 sulle due linguette (alto e barra sotto). Tre dita come quelle di una mano, ognuna con una sfera morbida di TPU in punta: il pollice sul dito A chiude tra le due dita del dito B e stringe in tre punti; le sfere si schiacciano e seguono la forma dell'oggetto, dai cubi alle palline ai pennarelli. Le sfere si infilano sul perno in punta al dito con una goccia di cianoacrilato. Centra il servo, chiudi le dita, poi infila il dito A sull'albero: la squadretta a un braccio sta incassata nel dito, fissala con la vite centrale. Il dito B gira sulla vite M2×35 con il distanziale; i settori dentati devono ingranare con le dita chiuse. Chiudi il coperchio interno (il perno corto entra nel foro del dito A) con le due viti M2×35 (dadi incassati). Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due metà). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo del bus esce di lato dalla mano e rientra nel polso: lascia un'asola che permetta ±90°.
 
 *Viteria:* per lato: 2 viti M2×35 + dadi, 6 viti M2×6, squadrette dei servo
 
 ### 12. Avambracci e braccia
 
-Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5, quindi niente perni stampati. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due metà si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due metà si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.
+Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5: giunto rigido e senza gioco. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due metà si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due metà si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.
 
 *Viteria:* per lato: 8 viti M2×6, 24 viti M2.5×6
 

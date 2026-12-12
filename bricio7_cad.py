@@ -316,7 +316,7 @@ X_SC = BE['w'] / 2 - 2.4 - ST_T               # shoulder STS3215 mid-plane |X|: 
 
 # ---------------------------------------------------------------- BELLY (sits on the core, above the tracks)
 Z_SPK = 50.0 + DZ; Z_TOF = 73.0 + DZ
-TB_Z = (CORE['z1'] + 0.05, CORE['z1'] + 4.05)   # torso base plate: 4 mm printed PETG with a triangular rib grid underneath, right on the core
+TB_Z = (CORE['z1'] + 0.05, CORE['z1'] + 5.05)   # torso base plate: 5 mm printed PETG, triangular through-holes, right on the core
 EL_Z = BE['z0'] + 6.4                            # electronics on printed bosses above the plate
 SP_X, SP_T = 7.0, 4.6                            # printed side walls of the shoulder/neck frame: inner face |X|, thickness (outer face = shoulder servo rear face)
 GR_X = SP_X + 1.2                                # depth of the deck guide grooves in the walls
@@ -344,7 +344,6 @@ H_FL = BE['z1'] - P['wall'] - 0.1                # top of the neck bearing housi
 zb = Z_PAN_OUT - mg['top']; fl0 = zb + mg['fl_z']; DECK_Z = (fl0 + mg['fl_t'], fl0 + mg['fl_t'] + 2.5)
 Z_BRG = BE['z1'] - 11.0                       # lower face of the two stacked 6800ZZ
 GROM = (SH['y'] - 6.0, SH['z'] - 16.0)                                    # arm harness grommet (Y, Z), under the shoulder servo
-SPR_X, SPR_A = 8.0, 7.0                       # gravity spring |X|, pin radius on the shoulder idler horn
 def belly():
     w, d, z0, z1, t = BE['w'], BE['d'], BE['z0'], BE['z1'], P['wall']
     zc = (z0 + z1) / 2
@@ -379,23 +378,20 @@ add("speaker_28mm", cylY(14.0, yfw - 6.0, yfw - 1.3, 0, Z_SPK), C_BLK, mass=3.5)
 WALL_SCR = [(-18.0), (5.0)]                    # vertical M2.5 from under the base plate into each side wall
 BOSS = [(14.3, -2.7), (34.7, -2.7), (34.7, -23.1), (14.3, -16.0), (-14.3, -2.7), (-34.7, -2.7), (-34.7, -23.1), (-14.3, -16.0),   # regulators
         (-35.8, 18.3), (-20.3, 18.3), (22.0, 19.4), (34.9, 19.4)]                                                                     # IMU, amplifier
+GUS = (11.55, 20.0, 80.0, 16.0, 4.0)            # wall gusset: inner x, outer x, top z, insert |X| and Y (one M2.5 insert from below)
 def torso_plate():
+    """torso base plate + speaker cup + ToF holder in one print; walls bolted on from below through brass inserts"""
     zp0, zp1 = TB_Z
     f = rbox(-36.5, 36.5, -27.5, 27.5, zp0, zp1, 8.0)
-    keep = [(sx * 9.3, py, 3.5) for sx in (-1, 1) for py in WALL_SCR] + [(sx * SPR_X, SH['y'], 3.0) for sx in (-1, 1)] + [(bx, by, 3.5) for bx, by in BOSS]
-    pk = iso_pockets(-17.0, 17.0, -22.0, 22.0, 11.0, 2.4, keep, "XY", zp0 - 0.1, zp1 + 0.1)              # triangular through-holes (isogrid)
+    keep = [(sx * 9.3, py, 3.5) for sx in (-1, 1) for py in WALL_SCR] + [(sx * GUS[3], GUS[4], 3.5) for sx in (-1, 1)] + [(bx, by, 3.5) for bx, by in BOSS]
+    pk = iso_pockets(-17.0, 17.0, -22.0, 21.0, 12.0, 3.0, keep, "XY", zp0 - 0.1, zp1 + 0.1)              # triangular through-holes (isogrid)
     if pk is not None: f = f.cut(pk)
     f = f.cut(rbox(-6.5, 6.5, -19.0, 19.0, zp0 - 1, zp1 + 1, 3.0)).cut(rbox(-15.0, 15.0, 17.5, 21.5, zp0 - 1, zp1 + 1, 2.0))   # cable openings into the core
     for sx in (-1, 1):
-        for sy in (-1, 1): f = f.cut(cylZ(1.7, zp0 - 1, zp1 + 1, sx * TB_SCREW[0], sy * TB_SCREW[1])).cut(cylZ(3.0, zp1 - 2.5, zp1 + 1, sx * TB_SCREW[0], sy * TB_SCREW[1]))   # M3 into the core, head sunk
-        for py in WALL_SCR: f = f.cut(cylZ(1.4, zp0 - 1, zp1 + 1, sx * 9.3, py)).cut(cylZ(2.5, zp0 - 1, zp0 + 1.6, sx * 9.3, py))    # M2.5 up into the walls
-        f = f.cut(cylZ(1.0, zp0 - 1, zp1 + 1, sx * SPR_X, SH['y']))                                       # spring hook
-        for py in (24.5, 26.5): f = f.cut(cylZ(1.1, zp0 - 1, zp1 + 1, sx * 15.25, py))                   # speaker bracket
+        for sy in (-1, 1): f = f.cut(cylZ(1.7, zp0 - 1, zp1 + 1, sx * TB_SCREW[0], sy * TB_SCREW[1])).cut(cylZ(3.0, zp1 - 3.0, zp1 + 1, sx * TB_SCREW[0], sy * TB_SCREW[1]))   # M3 into the core, head sunk
+        for px, py in [(9.3, y_) for y_ in WALL_SCR] + [(GUS[3], GUS[4])]:
+            f = f.cut(cylZ(1.4, zp0 - 1, zp1 + 1, sx * px, py)).cut(cylZ(2.5, zp0 - 1, zp0 + 2.0, sx * px, py))   # M2.5 up into the wall inserts, head sunk
     for bx, by in BOSS: f = f.union(cylZ(2.5, zp1 - 0.1, EL_Z, bx, by)).cut(cylZ(1.0, zp1 - 1, EL_Z + 1, bx, by))   # printed board bosses (M2.5 self-tapping)
-    return f
-add("torso_plate", torso_plate(), C_FRAME, kind="print", mat="PETG", export="torso_plate")
-def speaker_bracket():
-    zp1 = TB_Z[1]
     cup = cylY(15.4, yfw - 8.0, yfw - 0.9, 0, Z_SPK).cut(cylY(14.15, yfw - 6.1, yfw + 1, 0, Z_SPK)).cut(cylY(10.5, yfw - 9, yfw, 0, Z_SPK))   # speaker cup
     rot = lambda w, a: w.rotate((0, 0, Z_SPK), (0, 1, Z_SPK), a)
     for a in (0, 120, 240):                                                                            # snap fit: 3 lips over the speaker rim...
@@ -403,24 +399,20 @@ def speaker_bracket():
     for a in (60, 180, 300):                                                                           # ...and 3 slots that let the cup flex
         cup = cup.cut(rot(box(-0.6, 0.6, yfw - 4.5, yfw + 1, Z_SPK + 13.9, Z_SPK + 15.8), a))
     cup = cup.cut(box(-6.7, 6.7, yfw - 3.4, yfw + 1, Z_TOF - 9.2, Z_TOF + 5))                          # notch: the ToF board sits on the cup rim
-    for sx in (-1, 1):
-        cup = cup.union(box(sx * 13.0, sx * 17.5, 22.5, yfw - 6.1, zp1 + 0.05, Z_SPK - 0.6))                   # 2 posts down to the plate
-        for py in (24.5, 26.5): cup = cup.cut(cylZ(0.8, zp1 - 1, zp1 + 7, sx * 15.25, py))
+    for sx in (-1, 1): cup = cup.union(box(sx * 12.0, sx * 17.5, 21.5, yfw - 6.1, zp1 - 0.1, Z_SPK - 0.6))   # 2 posts, part of the plate
     tab = box(-11.0, 11.0, yfw - 7.0, yfw - 3.4, Z_SPK + 14.0, Z_TOF + 6.0)                              # front ToF holder above the cup
     for hx in (-10.0, 10.0): tab = tab.cut(cylY(0.8, yfw - 8, yfw, hx, Z_TOF))
-    return cup.union(tab).clean()
-add("speaker_bracket", speaker_bracket(), C_FRAME, kind="print", mat="PETG", export="speaker_bracket")
+    return f.union(cup).union(tab).clean()
+add("torso_plate", torso_plate(), C_FRAME, kind="print", mat="PETG", export="torso_plate")
 add("screws_inserts", box(-2.5, 2.5, -17, -9, 34 + DZ, 40 + DZ), (0.6, 0.6, 0.6), mass=22.0, check=False)
-# shoulder STS3215 (axis X, body backwards, horn just outside the belly wall) + gravity spring on the rear idler horn
+# shoulder STS3215 (axis X, body backwards, horn just outside the belly wall)
 SHOULDER_HORNS = {}
 for s, nm in ((1, "L"), (-1, "R")):
     b_, hf_, hb_ = st_parts((s * X_SC, SH['y'], SH['z']), (s, 0, 0), (0, -1, 0))
     add(f"servo_shoulder_sts3215_{nm}", b_, C_SERVO2, mass=55.0)
     SHOULDER_HORNS[nm] = (hf_, hb_)
-    xb = X_SC - HORN_F + 0.4                                               # rear idler horn face (inside the belly)
-    add(f"spring_comp_{nm}", cylZ(2.5, 71.0, 88.5, s * SPR_X, SH['y']).union(cylZ(0.8, TB_Z[0] - 1.0, 89.4, s * SPR_X, SH['y'])), C_METAL, mass=1.5)
 # shoulder/neck frame, printed PETG: 2 side walls 4.6 mm thick (inner face ribbed below the deck), each screwed to its shoulder servo first;
-# the pan deck drops into guide grooves in the walls from above; the neck bridge on top clamps it and closes the frame; the walls stand on the base plate
+# the neck bridge (pan deck + bearing housing in one print) drops into guide grooves in the walls from above and closes the frame; the walls stand on the base plate
 DECK_T = DECK_Z[0] + 5.0
 def shoulder_plate(s):
     xi, xo = SP_X, SP_X + SP_T
@@ -431,37 +423,40 @@ def shoulder_plate(s):
     pk = iso_pockets(-20.0, 7.2, z0 + 0.8, 88.0, 8.5, 1.8, keep, "YZ", xa, xb)               # triangular through-holes
     if pk is not None: p = p.cut(pk)
     p = p.cut(box(s * xi - s * 0.1, s * GR_X, -16.2, 3.0, 89.0, 113))                                  # deck guide groove, open at the top
-    p = p.cut(cylX(10.8, s * 5, s * 14, SH['y'], SH['z']))                                               # idler horn + spring pin
+    p = p.cut(cylX(10.8, s * 5, s * 14, SH['y'], SH['z']))                                               # idler horn
     p = p.cut(cylZ(9.8, 102.0, 109.7, 0, 0))                                                             # pan horn + coupler
     p = p.cut(box(s * 5, s * 14, SH['y'] - st['conn'][1] - 0.6, SH['y'] - st['conn'][0] + 0.6, SH['z'] - st['conn'][2] - 0.6, SH['z'] + st['conn'][2] + 0.6))   # connectors
     p = p.cut(box(s * 5, s * 14, -21.0, -18.3, 78.0, 86.0))                                              # servo bus cable notch
     for l in st['holes_b']:
         for dz in (-st['hw'], st['hw']): p = p.cut(cylX(1.1, s * 5, s * 14, SH['y'] - l, SH['z'] + dz))  # 4 M2 into the servo rear face
-    for py in WALL_SCR: p = p.cut(cylZ(1.0, z0 - 1, z0 + 9, s * 9.3, py))                                # from the base plate
+    for py in WALL_SCR: p = p.cut(cylZ(1.8, z0 - 1, z0 + 5.5, s * 9.3, py))                              # brass insert M2.5 (screw from under the base plate)
+    g = tri_prism([(s * GUS[0], z0), (s * GUS[1], z0), (s * GUS[0], GUS[2])], "XZ", 0.5, 7.5)              # outer gusset onto the base plate
+    p = p.union(g).cut(cylZ(1.8, z0 - 1, z0 + 5.5, s * GUS[3], GUS[4]))
     for py in (-19.5, -8.0): p = p.cut(cylZ(0.9, 105.0, 113, s * 10.0, py))                              # from the neck bridge
     return p
 for s, nm in ((1, "L"), (-1, "R")):
     add(f"shoulder_plate_{nm}", shoulder_plate(s), C_FRAME, kind="print", mat="PETG", export="shoulder_plate" if s > 0 else None)
-def pan_deck():
-    f = box(-(SP_X - 0.1), SP_X - 0.1, -22.35, 3.0, DECK_Z[0], DECK_T).union(box(-7.1 + 0.2, 7.1 - 0.2, 2.0, 10.5, DECK_Z[0], DECK_T))
-    for s in (1, -1): f = f.union(box(s * (SP_X - 0.2), s * (GR_X - 0.1), -16.1, 2.9, 89.1, DECK_T))     # rails in the wall grooves
-    f = f.union(box(-(SP_X - 0.1), SP_X - 0.1, -22.35, -18.6, DECK_T - 0.1, 109.5))                      # rear column up to the neck bridge (clamped)
-    f = f.cut(box(-mg['W'] / 2 - 0.3, mg['W'] / 2 + 0.3, -(mg['L'] - mg['out_off']) - 0.3, mg['out_off'] + 0.3, 0, 300)).cut(box(-2.0, 2.0, 0, mg['out_off'] + 1.0, 98.5, 101))   # body + output hump
-    bxc = mg['L'] / 2 - mg['out_off']
-    for py in (-bxc - mg['hole_pitch'] / 2, -bxc + mg['hole_pitch'] / 2): f = f.cut(cylZ(0.9, 0, 300, 0, py))   # flange screws from below
-    return f
-add("pan_deck", pan_deck(), C_FRAME, kind="print", mat="PETG", export="pan_deck")
-def neck_housing():
+def neck_bridge():
+    """one print: pan servo deck (rails in the wall grooves) + rear column + bridge on the wall tops + housing of the two 6800ZZ"""
     top = 115.6; r_h = 12.5
-    f = box(-(SP_X - 0.1), SP_X - 0.1, -20.8, 8.0, 109.6, 112.7).union(box(-(SP_X + SP_T), SP_X + SP_T, -20.8, 13.0, 112.6, top))   # infill between the walls + bridge on their tops
+    f = box(-(SP_X - 0.1), SP_X - 0.1, -22.35, 3.0, DECK_Z[0], DECK_T).union(box(-6.9, 6.9, 2.0, 10.5, DECK_Z[0], DECK_T))
+    for s in (1, -1):
+        f = f.union(box(s * (SP_X - 0.2), s * (GR_X - 0.1), -16.1, 2.9, 89.1, DECK_T))                 # rails in the wall grooves
+        f = f.union(box(s * (SP_X - 0.2), s * (GR_X - 0.1), -16.1, -6.5, DECK_T - 0.1, 112.7))         # rails continue up to the bridge
+    f = f.union(box(-(SP_X - 0.1), SP_X - 0.1, -22.35, -18.6, DECK_T - 0.1, 109.7))                      # rear column
+    f = f.union(box(-(SP_X - 0.1), SP_X - 0.1, -20.8, 8.0, 109.6, 112.7)).union(box(-(SP_X + SP_T), SP_X + SP_T, -20.8, 13.0, 112.6, top))   # infill + bridge on the wall tops
     f = f.union(cylZ(r_h, top - 0.1, H_FL, 0, 0)).union(cylZ(14.0, H_FL - 4.0, H_FL, 0, 0)).union(cylZ(10.6, H_FL, BE['z1'] - 0.05, 0, 0))
     f = f.union(tri_prism([(-20.8, top - 0.1), (-r_h + 0.5, top - 0.1), (-r_h + 0.5, H_FL - 4.0)], "YZ", -1.2, 1.2))   # rear gusset
+    f = f.cut(box(-mg['W'] / 2 - 0.3, mg['W'] / 2 + 0.3, -(mg['L'] - mg['out_off']) - 0.3, mg['out_off'] + 0.3, 0, 300)).cut(box(-2.0, 2.0, 0, mg['out_off'] + 1.0, 98.5, 101))   # servo body + output hump
+    f = f.cut(cylZ(9.8, 101.5, 109.0, 0, 0))                                                             # pan horn
+    bxc = mg['L'] / 2 - mg['out_off']
+    for py in (-bxc - mg['hole_pitch'] / 2, -bxc + mg['hole_pitch'] / 2): f = f.cut(cylZ(0.9, 0, 109.0, 0, py))   # servo flange screws from below
     f = f.cut(cylZ(8.0, 100, Z_BRG, 0, 0)).cut(cylZ(P['b6800'][1] / 2 + 0.05, Z_BRG - 0.1, 300, 0, 0))
     for sy in (-1, 1): f = f.cut(cylZ(0.8, H_FL - 4.5, H_FL + 1, 0, sy * 12.6))
     for sx in (-1, 1):
         for py in (-19.5, -8.0): f = f.cut(cylZ(1.1, 105, top + 1, sx * 10.0, py)).cut(cylZ(2.1, top - 1.2, top + 1, sx * 10.0, py))   # M2 down into the walls
     return f
-add("neck_housing", neck_housing(), C_FRAME, kind="print", mat="PETG", export="neck_housing")
+add("neck_bridge", neck_bridge(), C_FRAME, kind="print", mat="PETG", export="neck_bridge")
 
 # ---------------------------------------------------------------- PAN (neck): STS3032 standing, body towards the back (between the shoulder servos)
 def pan_servo():
@@ -579,12 +574,12 @@ HY_O, HY_I = 14.4, 13.0                       # hand outer / inner half-depth (Y
 FY = 6.0                                      # finger pivots at SH.y +- FY (gear pitch radius 6, module 1, 12 teeth)
 gs = P['gs']; GS_TOP = gs['H'] + gs['hump_h']; GS_EXT = (gs['fl_span'] - gs['L']) / 2; GS_HOLE = gs['hp'] / 2
 F_Z = Z_RO - 2.8 - 0.2 - (gs['L'] - gs['out_off'] + GS_EXT)   # pivot height: grip servo flange touches the hand roof
-JAW_X1, JAW_Z1, NOTCH = 14.0, 30.5, (-6.2, 5.5)   # finger jaw: to XR + 14 in X, down to F_Z - 30.5; gap between finger B's two tips, finger A's thumb closes into it
-R_PAD, R_TIP = 24.0, 30.5                       # pad centre / fingertip distance from the finger pivot
+BALL_R, BALL_C = 6.0, 4.2                       # TPU ball tips: radius, centre |Y - SH.y| (the thumb ball passes between the two opposing balls)
+FX = {1: (0.0,), -1: (-9.0, 9.0)}             # finger X offsets from XR: A (thumb) one, B two
+R_PAD = 26.0; R_TIP = R_PAD + BALL_R           # ball centre / fingertip distance below the finger pivot
 FP = (HX_I - 0.3, HX_I - 3.3)                 # finger plane |X - XR| (on the inner side of the hand)
 LG = W_Z - (F_Z - R_PAD)                     # wrist -> grip centre (middle of the pads)
 H_BOT = F_Z - 11.0                            # bottom of the hand side cheeks (below the lower servo tab)
-SPRING = dict(F=19.0, a=SPR_A / 1000)         # gravity spring: ~19 N on a 7 mm pin -> 0.13 N*m (about half the arm's own weight)
 def es_servo_x(s, xb, d, yc, zc_out, along, es=es):
     """SCS0009 (or another servo in the same layout), output axis along X at (yc, zc_out): base face at |X| = xb, output face at xb + d * top."""
     ES_TOP = es['H'] + es['hump_h']; ES_EXT = (es['fl_span'] - es['L']) / 2; ES_HOLE = es['hp'] / 2
@@ -620,7 +615,6 @@ for s, nm in ((1, "L"), (-1, "R")):
     hf_, hb_ = SHOULDER_HORNS[nm]
     add(f"horn_shoulder_{nm}", hf_, C_METAL, group=G['sh'], mass=3.0, check=False)
     add(f"horn_shoulder_idler_{nm}", hb_, C_METAL, group=G['sh'], mass=2.0, check=False)
-    add(f"spring_pin_{nm}", cylX(1.25, s * (X_SC - HORN_F - 1.4), s * (X_SC - HORN_F + 0.5), SH['y'], SH['z'] + SPR_A).union(cylX(1.8, s * (X_SC - HORN_F - 1.4), s * (X_SC - HORN_F - 0.6), SH['y'], SH['z'] + SPR_A)), C_METAL, group=G['sh'], mass=0.5)
     # shoulder bracket (sh): printed PETG U: thick plate on the shoulder horn (8.4 mm), two cheeks on the abduction servo faces,
     # 2 mm next to the servo, thickened outwards to 4.5 mm wherever the upper arm never sweeps (ab 0..85 deg); triangular through-holes
     xp0, xp1 = BE['w'] / 2 + 0.6, X_AB - ST_W - 1.1
@@ -743,13 +737,13 @@ for s, nm in ((1, "L"), (-1, "R")):
         xa_, xb_ = XR - FP[0], XR - FP[1]                                           # finger plane |X|
         fg = cylX(4.5, s * xa_, s * xb_, py, F_Z)                                   # hub
         fg = fg.union(box(s * xa_, s * xb_, py - 2.6, py + 2.6, F_Z, F_Z - 13.0))   # web
-        ylo, yhi = sorted((py + sy * 2.6, py - sy * 3.6))
-        def tip(x0, x1):   # one fingertip, rounded at the end
-            xl, xh = sorted((s * x0, s * x1))
-            return cq.Workplane("XY").box(xh - xl, yhi - ylo, JAW_Z1 - 17.0, centered=False).translate((xl, ylo, F_Z - JAW_Z1)).edges("<Z").fillet(2.4)
-        jaw = box(s * xa_, s * (XR + JAW_X1), py + sy * 2.6, py - sy * 3.6, F_Z - 13.0, F_Z - 18.0)          # bar under the hub
-        TIPS = [(XR + NOTCH[0] + 1.0, XR + NOTCH[1] - 1.0)] if sy > 0 else [(xa_, XR + NOTCH[0]), (XR + NOTCH[1], XR + JAW_X1)]   # A: thumb in the middle; B: 2 tips, the thumb closes between them
-        for x0, x1 in TIPS: jaw = jaw.union(tip(x0, x1))
+        yr = SH['y'] + sy * BALL_C                                                  # finger line (bar, rods, balls)
+        xe = XR + max(FX[sy]) + 3.0
+        jaw = cylX(3.5, s * xa_, s * xe, yr, F_Z - 15.5).union(cq.Workplane("XY").sphere(3.5).translate((s * xe, yr, F_Z - 15.5)))   # palm bar, round
+        jaw = jaw.union(box(s * xa_, s * xb_, py - 2.6, py + 2.6, F_Z - 13.0, F_Z - 15.5))
+        for fx in FX[sy]:
+            jaw = jaw.union(cylZ(4.0, F_Z - R_PAD + BALL_R - 1.0, F_Z - 15.5, s * (XR + fx), yr))         # finger
+            jaw = jaw.union(cylZ(2.0, F_Z - R_PAD, F_Z - R_PAD + BALL_R, s * (XR + fx), yr))               # peg into the ball
         fg = fg.union(jaw)
         for k in (-1, 0, 1):                                                        # sector gear facing the other finger
             ang = (180 if sy > 0 else 0) + k * 30 + (0 if sy > 0 else 15)
@@ -762,8 +756,10 @@ for s, nm in ((1, "L"), (-1, "R")):
             fg = fg.cut(cylX(1.15, s * (xa_ - 1), s * (xb_ + 1), py, F_Z))
         fg = fg.clean()
         add(f"finger_{gk[1]}_{nm}", fg, C_BODY, group=G[gk], kind="print", mat="PETG", export=f"finger_{gk[1]}" if s > 0 else None)
-        for k_, (pa_, pb_) in enumerate(TIPS):   # one TPU pad per tip: 3 contact points (thumb against two)
-            add(f"finger_pad_{gk[1]}{k_}_{nm}", box(s * (pa_ + 0.8), s * (pb_ - 0.8), py - sy * 3.6, py - sy * 4.6, F_Z - 18.5, F_Z - JAW_Z1 + 3.0), C_CORAL, group=G[gk], kind="print", mat="TPU", check=False)
+        for k_, fx in enumerate(FX[sy]):   # soft TPU ball tips, glued on the pegs: thumb against two
+            ball = cq.Workplane("XY").sphere(BALL_R).translate((s * (XR + fx), yr, F_Z - R_PAD))
+            ball = ball.cut(cylZ(4.05, F_Z - R_PAD + BALL_R - 1.0, F_Z, s * (XR + fx), yr)).cut(cylZ(2.05, F_Z - R_PAD - 0.5, F_Z, s * (XR + fx), yr))
+            add(f"finger_pad_{gk[1]}{k_}_{nm}", ball, C_CORAL, group=G[gk], kind="print", mat="TPU", export="finger_ball" if (s > 0 and sy > 0) else None)
     add(f"grip_horn_{nm}", GHORN, C_WHITE, group=G['ga'], mass=0.2, check=False)
     ARM_JOINTS[nm] = G
 
@@ -899,7 +895,7 @@ def search(gz, gabs_list, y_from, y_to):
             r = solve(gy, gz, ga)
             if r: return gy, ga, r
     return None
-PAD_IN = FY - 4.6
+PAD_IN = BALL_C - BALL_R
 GRIP_CUBE = math.degrees(math.asin((CUBE / 2 - PAD_IN + 0.3) / R_PAD))
 pick = search(CUBE / 2 + 3.5, [0, 5, 10, 15, 20, 25, 30, 35, 40], 50, 170)
 show = search(ZV + 2, [180, 170, 160, 150], 55, 160)
@@ -943,7 +939,7 @@ POSES = {
 def bb_overlap(a, b):
     A, B = a.BoundingBox(), b.BoundingBox()
     return not (A.xmax < B.xmin or B.xmax < A.xmin or A.ymax < B.ymin or B.ymax < A.ymin or A.zmax < B.zmin or B.zmax < A.zmin)
-ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("antenna", "head_shell"), ("visor", "head_shell"), ("spring_comp", "torso_plate"), ("neck_collar", "belly"), ("belly_badge", "belly")]
+ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("antenna", "head_shell"), ("visor", "head_shell"), ("neck_collar", "belly"), ("belly_badge", "belly")]
 def allowed(a, b):
     for x, y in ALLOWED:
         if (a.startswith(x) and b.startswith(y)) or (b.startswith(x) and a.startswith(y)): return True
@@ -1024,12 +1020,11 @@ else:
         t = sum(x['m'] * (piv_z[joint] - x['c'][2]) for x in apm if x['g'] in down[joint])
         return (t + obj * (piv_z[joint] - (W_Z - LG))) / 10000.0
     servo_t = dict(sh=16.5, ab=16.5, el=16.5, wr=16.5)   # stall: STS3215 16.5 kg*cm at 6 V (Feetech datasheet; 19.5 at 7.4 V)
-    spr = dict(sh=SPRING['F'] * SPRING['a'] / 9.81 * 100, ab=0.0, el=0.0, wr=0.0)   # gravity spring on the shoulder pitch, kg*cm at 90 deg
-    tq = {j: dict(empty=round(torque(j, 0), 3), g50=round(torque(j, 50), 3), servo=servo_t[j], spring=round(spr[j], 2),
-                  margin50=round(servo_t[j] / max(torque(j, 50) - spr[j], 0.01), 1),
-                  max_obj_2x=round(((servo_t[j] / 2) - torque(j, 0) + spr[j]) * 10000 / (piv_z[j] - (W_Z - LG)), 0),
-                  max_obj_cont=round((6.5 - torque(j, 0) + spr[j]) * 10000 / (piv_z[j] - (W_Z - LG)), 0)) for j in ("sh", "ab", "el", "wr")}
-    grip_force = 4.5 / (R_PAD / 10) * 9.81                # STS3032 stall (4.5 kg*cm) at the pad centre
+    tq = {j: dict(empty=round(torque(j, 0), 3), g50=round(torque(j, 50), 3), servo=servo_t[j],
+                  margin50=round(servo_t[j] / max(torque(j, 50), 0.01), 1),
+                  max_obj_2x=round(((servo_t[j] / 2) - torque(j, 0)) * 10000 / (piv_z[j] - (W_Z - LG)), 0),
+                  max_obj_cont=round((6.5 - torque(j, 0)) * 10000 / (piv_z[j] - (W_Z - LG)), 0)) for j in ("sh", "ab", "el", "wr")}
+    grip_force = 4.5 / (R_PAD / 10) * 9.81                # STS3032 stall (4.5 kg*cm) at the ball centres
     report['arm'] = dict(dof=6, L1=L1, L2=L2, LG=round(LG, 1), reach=round(L1 + L2 + LG, 1), arm_mass_g=round(sum(x['m'] for x in apm), 1), torques=tq,
                          roll_torque_kgcm="< 0.05 (oggetto centrato)", grip_force_N=round(grip_force, 2),
                          grip_open_mm=round(2 * (PAD_IN + R_TIP * math.sin(math.radians(45))), 1), grip_cube_deg=round(GRIP_CUBE, 1),
@@ -1069,8 +1064,8 @@ BOM = [
  ("Cuscinetto 683ZZ", 1, "perno tilt", 0.3, "3 × 7 × 3 mm", "ISO", "standard", "bearing_683"),
  ("Squadretta in alluminio per STS3032", 2, "pan e tilt", 1.5, "disco Ø18–20", "denti come lo scanalato dell'STS3032", "da verificare sul servo", "pan_horn"),
  ("Squadretta folle posteriore per STS3215", 8, "lato opposto all'uscita di ogni STS3215", 1.5, "disco Ø20, 4 fori a 7 mm dal centro", "si avvita sul perno posteriore del servo", "inclusa in alcune confezioni: controlla prima di ordinarla", "horn_elbow_idler"),
- ("Molla a trazione Ø5, filo 0.8 mm inox, ≈0.5 N/mm", 2, "compensazione del peso del braccio (dentro la pancia)", 0.5, "corpo ≈16 mm + ganci", "precarico ≈15 N; filo Dyneema Ø1 dal gancio al perno", "da scegliere su catalogo molle", "spring_comp"),
- ("Vite a spalla M2.5 × 4 (perno della molla)", 2, "squadretta folle del servo spalla, a 7 mm dal centro", 0.2, "", "", "standard", "spring_pin"),
+ ("Inserti a caldo in ottone M2.5 × 4", 6, "pareti delle spalle: 3 per parete, dove si avvitano alla piastra base", 0.1, "Ø esterno 3.5", "", "standard", "shoulder_plate"),
+ ("Epossidica bicomponente 5 minuti", 1, "blocca i 6800ZZ nella loro sede stampata", 4.0, "", "", "standard", "neck_bridge"),
  ("Vite M3 × 14 + inserto a caldo M3", 1, "perno tilt (6 mm nel blocco a T)", 0.15, "", "gira nel 683ZZ", "standard", "tilt_pin"),
  ("Grano M3 × 4", 2, "tubo collo: flangia e blocco a T", 0.05, "", "", "standard", "neck_tblock"),
  ("Vite M2 × 35 + dado M2", 4, "mano: perno dito B + chiusura coperchio", 0.1, "dado incassato", "", "standard", "bolt_m2x35"),
@@ -1079,7 +1074,7 @@ BOM = [
  ("Servo seriale Feetech STS3032", 4, "collo, testa, 2 pinze", 15.0, "23.2 × 12.1 × 28.5 mm, ≈20 g, 4.5 kg·cm stallo / 1.5 continui a 6 V", "bus TTL half-duplex; ritorno posizione (12 bit), carico, velocità, tensione, temperatura. Alette e fori come MG90S nel modello", "misure da distributore: verificare alette e fori", "servo_pan"),
  ("Servo seriale Feetech SCS0009", 2, "2 rotazioni del polso", 9.0, "23.25 × 12.1 × 25.2 mm (28.3 con albero), flangia 32.5 mm, ≈13 g, 2.3 kg·cm stallo", "fori flangia a 28.4 mm; 4–6 V; ritorno posizione (10 bit), carico, tensione", "verificato (STEP ufficiale SC09)", "servo_roll"),
  ("Interfaccia bus a 2 canali (74HC126 + 74HC04 su millefori)", 1, "coperchio pancia", 2.0, "40 × 20 mm", "2 linee DATA half-duplex dall'ESP32 (UART1, UART2): bus ST (STS3215 + STS3032), bus SC (SCS0009)", "schema Feetech/Waveshare", "bus_interface"),
- ("ESP32-S3 Zero (Waveshare)", 1, "coperchio pancia", 4.5, "23.5 × 18 mm (24.8 con USB-C)", "bordi castellati, niente fori", "verificato", "esp32s3"),
+ ("ESP32-S3 Zero (Waveshare)", 1, "coperchio pancia", 4.5, "23.5 × 18 mm (24.8 con USB-C)", "bordi castellati da saldare", "verificato", "esp32s3"),
  ("XIAO ESP32S3 Sense", 1, "testa", 14.0, "21 × 17.8 × 15 mm con scheda camera", "camera su flat", "verificato", "xiao"),
  ("Display 2.4\" ILI9341 240×320 (Waveshare)", 1, "faccia, dietro la visiera", 12.0, "70.5 × 43.3 mm, area attiva 48.96 × 36.72", "SPI 4 fili; posizione dell'area attiva sul modulo da controllare", "misure Waveshare", "display"),
  ("IMU MPU6050 (GY-521)", 1, "piastra base dello scheletro", 1.2, "≈ 20.5 × 15.5 mm", "2 fori Ø3", "verificato", "mpu6050"),
@@ -1096,9 +1091,9 @@ report['cost_eur'] = round(sum(r[1] * r[3] for r in BOM), 0)
 PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "PETG, piatto", "core_lid": "PETG o PLA crema, faccia sopra in basso",
          "motor_clamp": "PETG 100%", "spacer": "PETG 100%", "sprocket": "PETG 50%, di fianco", "idler": "PETG 50%, di fianco", "track_link": "TPU 95A, 4 pareti, a lotti da 25",
          "hubcap": "PLA corallo", "belly_main": "PLA crema, apertura dietro sul piatto, supporti", "belly_back": "PLA crema, faccia esterna sul piatto",
-         "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "PETG, di piatto con le nervature in basso, 5 perimetri, 40% gyroid", "shoulder_plate": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid", "neck_housing": "PETG, ponte sul piatto e sede dei cuscinetti in alto, 5 perimetri, sede a misura (prova con un cuscinetto)", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
+         "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "PETG, di piatto, supporti sotto la tazza dell'altoparlante, 5 perimetri, 40% gyroid", "shoulder_plate": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid", "neck_bridge": "PETG, ponte sul piatto e sede dei cuscinetti in alto, supporti sotto la piastrina del servo, 5 perimetri", "finger_ball": "TPU 85A, 2 perimetri, 15% gyroid: sfera morbida", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
          "head_shell_main": "PLA crema, apertura dietro sul piatto, supporti", "head_shell_back": "PLA crema", "visor": "PETG trasparente fumé, 1,2 mm, 100% concentrico, di piatto sul vetro liscio (quella faccia va fuori)", "ear": "PLA corallo",
-         "antenna": "PLA corallo", "head_frame": "PETG 100%, piastra frontale sul piatto", "finger_a": "PETG 100%, di piatto (ingranaggio a settore)", "finger_b": "PETG 100%, di piatto (ingranaggio a settore)", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
+         "antenna": "PLA corallo", "head_frame": "PETG 100%, piastra frontale sul piatto", "finger_a": "PETG 100%, di fianco (ingranaggio a settore e dita in piedi)", "finger_b": "PETG 100%, di fianco (ingranaggio a settore e dita in piedi)", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
 def pnote(k):
     for c in CHIRAL:
         if k.startswith("hand_spacer"): return "PLA 100%, in piedi"
@@ -1122,21 +1117,21 @@ STEPS = [
  ("Ruote e cingoli", ["wheel_", "b624_", "axle_m4", "spacer_", "hubcap_", "link_"],
   f"Ogni ruota folle ha 2 cuscinetti 624: vite M4×50 da dentro il telaio, distanziale, ruota, dado autobloccante. Le ruote motrici vanno sul giunto da 5 mm con 2 grani. Unisci {NL} maglie per lato con spezzoni di filamento da 36 mm (scalda le punte per ribattere). La ruota folle in basso davanti scorre nell'asola: tirala per tendere il cingolo. Coprimozzi a pressione.", f"6 viti M4×50, 6 dadi, 4 grani M3, {2 * NL} perni"),
  ("Coperchi del telaio", ["core_lid"], "Coprono davanti e dietro le zone dei motori. Due viti M2 ciascuno.", "4 viti M2×8"),
- ("Scheletro del busto", ["torso_plate", "speaker_bracket", "shoulder_plate", "pan_deck", "neck_housing", "servo_shoulder", "servo_pan", "spring_comp", "bearing_6800", "mpu6050", "speaker_28mm", "vl53l0x_front", "max98357a", "reg_6v", "cable_power", "cable_servo", "cable_neck_base", "screws"],
-  "Lo scheletro porta tutto, il guscio della pancia niente; è tutto stampato in PETG, con nervature triangolari dove serve rigidezza. Piastra base sul telaio con 4 viti M3 negli inserti (teste incassate). Sopra: i due regolatori, uno per lato, l'IMU e l'ampli avvitati sulle torrette stampate (viti M2.5 autofilettanti); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti: prima avvita ogni servo spalla sulla sua parete (4 viti M2×10 dall'interno), poi avvita le due pareti alla piastra base da sotto (2 viti M2.5 per parete). Il servo collo si avvita da sotto alla sua piastra (2 viti M2), la piastra scende dall'alto nelle guide delle pareti; il ponte del collo, con i due 6800ZZ, si appoggia sopra le pareti, blocca la piastra e si avvita alle pareti con 2 viti M2 per lato.", "4 viti M3×8, 4 viti M2.5×10, 12 viti M2.5×6 autofilettanti, 8 viti M2×10, 10 viti M2×6, 2 viti a spalla M2.5"),
+ ("Scheletro del busto", ["torso_plate", "shoulder_plate", "neck_bridge", "servo_shoulder", "servo_pan", "bearing_6800", "mpu6050", "speaker_28mm", "vl53l0x_front", "max98357a", "reg_6v", "cable_power", "cable_servo", "cable_neck_base", "screws"],
+  "Lo scheletro porta tutto e il guscio della pancia è solo una copertura. Quattro pezzi stampati in PETG, con fori triangolari a reticolo: piastra base, due pareti, ponte del collo. 1) Inserti: scalda e affonda i 3 inserti in ottone M2.5 nel fondo di ogni parete. 2) Ogni servo spalla si avvita sulla sua parete con 4 viti M2×10 dall'interno. 3) Le due pareti si avvitano alla piastra base da sotto, 3 viti M2.5×10 per parete negli inserti. 4) Servo collo avvitato da sotto alla piastrina del ponte (2 viti M2); squadretta e giunto si montano dall'alto attraverso la sede; poi i due 6800ZZ con una goccia di epossidica sul diametro esterno. 5) Il ponte scende dall'alto nelle guide delle pareti e si avvita sopra di esse, 2 viti M2 per lato. 6) Piastra base sul telaio, 4 viti M3 negli inserti del telaio. Sulla piastra: i due regolatori, l'IMU e l'ampli sulle torrette (viti M2.5 autofilettanti); l'altoparlante entra a scatto nella tazza davanti (per toglierlo si allargano i 3 dentini con un cacciavite piccolo); il ToF frontale si avvita sulla linguetta sopra.", "6 inserti M2.5, 4 viti M3×8, 6 viti M2.5×10, 12 viti M2.5×6 autofilettanti, 8 viti M2×10, 6 viti M2×6, epossidica"),
  ("Guscio della pancia", ["belly_main", "belly_badge", "neck_collar"],
-  "Il guscio non regge niente: si infila dall'alto sopra lo scheletro, le squadrette delle spalle passano dai fori laterali e la sede del collo esce dal foro in alto. Il collare corallo lo blocca con 2 viti M2 nella flangia della sede del collo. Per aprirlo bastano queste 2 viti (più le 4 del coperchio posteriore).", "2 viti M2×8"),
+  "Il guscio è una copertura: si infila dall'alto sopra lo scheletro, le squadrette delle spalle passano dai fori laterali e la sede del collo esce dal foro in alto. Il collare corallo lo blocca con 2 viti M2 nella flangia della sede del collo. Per aprirlo bastano queste 2 viti (più le 4 del coperchio posteriore).", "2 viti M2×8"),
  ("Coperchio posteriore della pancia", ["belly_back", "bus_interface", "esp32s3", "cable_arm_base"],
   "Interfaccia bus su 4 distanziali M2.5 dentro il coperchio, ESP32-S3 sotto. Due canali half-duplex: UART1 → bus ST (STS3215 e STS3032), UART2 → bus SC (SCS0009). Ogni regolatore alimenta il suo lato. Per braccio bastano 4 fili: V+, GND, DATA-ST, DATA-SC.", "4 distanziali M2.5, 4 viti M2.5"),
  ("Collo", ["pan_horn", "neck_coupler", "neck_tube", "neck_collar", "neck_tblock", "tilt_horn", "tilt_pin", "cable_neck_tube"],
   "Porta il servo collo al centro (posizione 2048) prima di montare la squadretta. Squadretta in alluminio sul servo, flangia sopra con 2 viti M2, tubo infilato dall'alto nei cuscinetti e bloccato nella flangia con un grano M3. I 7 fili passano dalla finestra in basso. Collare sopra la pancia, blocco a T in cima bloccato con l'altro grano M3; inserto a caldo M3 nel lato del blocco per il perno tilt.", "2 viti M2×6, 2 grani M3×4, 1 inserto M3"),
  ("Testa", ["head_frame", "servo_tilt", "bearing_683", "display", "xiao", "camera", "antenna_ufl", "cable_head", "cable_display", "head_shell_main", "visor", "eye_", "cheek_", "smile", "ear_", "antenna", "head_shell_back"],
-  "Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3×14 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio non regge niente: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fumé con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2", "6 viti M2×8, biadesivo trasparente"),
+  "Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3×14 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio è una copertura: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fumé con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2", "6 viti M2×8, biadesivo trasparente"),
  ("Pinze e polsi", ["hand_", "servo_grip", "grip_horn", "finger_", "bolt_m2x35", "cable_hand", "wrist_block", "servo_roll", "roll_horn"],
-  "Pinza: il servo pinza (STS3032) entra nel corpo mano dal lato aperto e si avvita con 2 viti M2 sulle due linguette (alto e barra sotto). Tre dita a punta tonda: un pollice sul dito A che chiude tra le due punte del dito B, ognuna con il suo gommino. Tiene fermi anche oggetti tondi e, chiudendo del tutto, prende anche cose sottili. Centra il servo, chiudi le dita, poi infila il dito A sull'albero: la squadretta a un braccio sta incassata nel dito, fissala con la vite centrale. Il dito B gira sulla vite M2×35 con il distanziale; i settori dentati devono ingranare con le dita chiuse. Chiudi il coperchio interno (il perno corto entra nel foro del dito A) con le due viti M2×35 (dadi incassati). Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due metà). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo del bus esce di lato dalla mano e rientra nel polso: lascia un'asola che permetta ±90°.", "per lato: 2 viti M2×35 + dadi, 6 viti M2×6, squadrette dei servo"),
+  "Pinza: il servo pinza (STS3032) entra nel corpo mano dal lato aperto e si avvita con 2 viti M2 sulle due linguette (alto e barra sotto). Tre dita come quelle di una mano, ognuna con una sfera morbida di TPU in punta: il pollice sul dito A chiude tra le due dita del dito B e stringe in tre punti; le sfere si schiacciano e seguono la forma dell'oggetto, dai cubi alle palline ai pennarelli. Le sfere si infilano sul perno in punta al dito con una goccia di cianoacrilato. Centra il servo, chiudi le dita, poi infila il dito A sull'albero: la squadretta a un braccio sta incassata nel dito, fissala con la vite centrale. Il dito B gira sulla vite M2×35 con il distanziale; i settori dentati devono ingranare con le dita chiuse. Chiudi il coperchio interno (il perno corto entra nel foro del dito A) con le due viti M2×35 (dadi incassati). Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due metà). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo del bus esce di lato dalla mano e rientra nel polso: lascia un'asola che permetta ±90°.", "per lato: 2 viti M2×35 + dadi, 6 viti M2×6, squadrette dei servo"),
  ("Avambracci e braccia", ["forearm_", "servo_wrist", "horn_wrist", "upper_arm_", "servo_elbow", "horn_elbow", "horn_abd", "cable_arm_fore", "cable_arm_wrist", "cable_arm_upper"],
-  "Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5, quindi niente perni stampati. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due metà si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due metà si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.", "per lato: 8 viti M2×6, 24 viti M2.5×6"),
- ("Spalle e montaggio braccia", ["horn_shoulder", "spring_pin", "shoulder_bracket", "servo_abd", "cable_arm_loop"],
+  "Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5: giunto rigido e senza gioco. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due metà si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due metà si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.", "per lato: 8 viti M2×6, 24 viti M2.5×6"),
+ ("Spalle e montaggio braccia", ["horn_shoulder", "shoulder_bracket", "servo_abd", "cable_arm_loop"],
   "Staffa stampata in PETG. Avvita il servo di apertura tra le guance (4 viti M2 per guancia, il connettore esce dalla finestra dietro), poi la piastra della staffa sulla squadretta del servo spalla con 4 viti M2.5. Lascia un'asola di cavo di 40 mm sotto la staffa e proteggila con una guaina a spirale.", "per lato: 4 viti M2×6, 4 viti M2×10, 4 viti M2.5×12"),
  ("Cablaggio e prima accensione", [],
   "Tutti i servo escono con ID 1: prima di montarli assegna gli ID uno alla volta (programma di Feetech o libreria SCServo). Bus ST: 1 collo, 2 testa, 3–6 braccio sinistro (spalla, apertura, gomito, polso), 7–10 destro, 11 pinza sinistra, 12 pinza destra. Bus SC: 21 rotazione sinistra, 22 rotazione destra. Non mischiare STS e SCS sullo stesso bus. Prima accensione con alimentatore da banco limitato a 1 A, senza servo: controlla 5.0 V e i due 6.0 V. Poi un servo alla volta. Il firmware legge posizione, carico e temperatura di ogni servo circa 50 volte al secondo: confronta la posizione letta con quella comandata per accorgersi degli urti, stima il peso dell'oggetto in mano dal carico di spalla e gomito e, se è pesante, lo porta vicino al corpo prima di muoversi; se un servo scalda, appoggia il braccio.", ""),

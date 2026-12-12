@@ -4,7 +4,7 @@
   "yt": 72.68,
   "L1": 56.0,
   "L2": 56.0,
-  "LG": 97.2
+  "LG": 99.2
  },
  "interferences": [],
  "ground": {
@@ -2079,7 +2079,7 @@
    "g": "base",
    "m": 13.22,
    "c": [
-    -0.0,
+    0.0,
     -32.88,
     97.28
    ]
@@ -2197,21 +2197,11 @@
   {
    "n": "torso_plate",
    "g": "base",
-   "m": 13.36,
+   "m": 19.59,
    "c": [
-    0.01,
-    -0.58,
-    68.16
-   ]
-  },
-  {
-   "n": "speaker_bracket",
-   "g": "base",
-   "m": 3.25,
-   "c": [
-    -0.0,
-    27.8,
-    93.39
+    -0.06,
+    4.42,
+    72.89
    ]
   },
   {
@@ -2235,16 +2225,6 @@
    ]
   },
   {
-   "n": "spring_comp_L",
-   "g": "base",
-   "m": 1.5,
-   "c": [
-    8.0,
-    14.1,
-    79.4
-   ]
-  },
-  {
    "n": "servo_shoulder_sts3215_R",
    "g": "base",
    "m": 55.0,
@@ -2255,53 +2235,33 @@
    ]
   },
   {
-   "n": "spring_comp_R",
-   "g": "base",
-   "m": 1.5,
-   "c": [
-    -8.0,
-    14.1,
-    79.4
-   ]
-  },
-  {
    "n": "shoulder_plate_L",
    "g": "base",
-   "m": 3.89,
+   "m": 3.92,
    "c": [
-    9.52,
-    -7.25,
-    90.25
+    9.79,
+    -6.65,
+    90.15
    ]
   },
   {
    "n": "shoulder_plate_R",
    "g": "base",
-   "m": 3.89,
+   "m": 3.92,
    "c": [
-    -9.52,
-    -7.25,
-    90.25
+    -9.79,
+    -6.65,
+    90.15
    ]
   },
   {
-   "n": "pan_deck",
+   "n": "neck_bridge",
    "g": "base",
-   "m": 1.74,
-   "c": [
-    -0.0,
-    -10.02,
-    98.51
-   ]
-  },
-  {
-   "n": "neck_housing",
-   "g": "base",
-   "m": 4.04,
+   "m": 4.94,
    "c": [
     0.0,
-    -4.0,
-    116.13
+    -4.68,
+    109.62
    ]
   },
   {
@@ -2542,16 +2502,6 @@
     10.61,
     14.1,
     100.0
-   ]
-  },
-  {
-   "n": "spring_pin_L",
-   "g": "shL",
-   "m": 0.5,
-   "c": [
-    8.38,
-    14.1,
-    107.0
    ]
   },
   {
@@ -2807,51 +2757,51 @@
   {
    "n": "finger_a_L",
    "g": "gaL",
-   "m": 1.95,
+   "m": 1.32,
    "c": [
-    63.87,
-    19.54,
-    -102.04
+    60.15,
+    18.52,
+    -98.84
    ]
   },
   {
    "n": "finger_pad_a0_L",
    "g": "gaL",
-   "m": 0.09,
+   "m": 0.99,
    "c": [
-    66.15,
-    16.0,
-    -108.15
+    66.5,
+    18.3,
+    -111.47
    ]
   },
   {
    "n": "finger_b_L",
    "g": "gbL",
-   "m": 2.66,
+   "m": 1.96,
    "c": [
-    63.6,
-    8.62,
-    -103.21
+    63.38,
+    9.67,
+    -99.38
    ]
   },
   {
    "n": "finger_pad_b0_L",
    "g": "gbL",
-   "m": 0.09,
+   "m": 0.99,
    "c": [
-    55.55,
-    12.2,
-    -108.15
+    57.5,
+    9.9,
+    -111.47
    ]
   },
   {
    "n": "finger_pad_b1_L",
    "g": "gbL",
-   "m": 0.08,
+   "m": 0.99,
    "c": [
-    76.25,
-    12.2,
-    -108.15
+    75.5,
+    9.9,
+    -111.47
    ]
   },
   {
@@ -2882,16 +2832,6 @@
     -10.61,
     14.1,
     100.0
-   ]
-  },
-  {
-   "n": "spring_pin_R",
-   "g": "shR",
-   "m": 0.5,
-   "c": [
-    -8.38,
-    14.1,
-    107.0
    ]
   },
   {
@@ -3147,51 +3087,51 @@
   {
    "n": "finger_a_R",
    "g": "gaR",
-   "m": 1.95,
+   "m": 1.32,
    "c": [
-    -63.87,
-    19.54,
-    -102.04
+    -60.15,
+    18.52,
+    -98.84
    ]
   },
   {
    "n": "finger_pad_a0_R",
    "g": "gaR",
-   "m": 0.09,
+   "m": 0.99,
    "c": [
-    -66.15,
-    16.0,
-    -108.15
+    -66.5,
+    18.3,
+    -111.47
    ]
   },
   {
    "n": "finger_b_R",
    "g": "gbR",
-   "m": 2.66,
+   "m": 1.96,
    "c": [
-    -63.6,
-    8.62,
-    -103.21
+    -63.38,
+    9.67,
+    -99.38
    ]
   },
   {
    "n": "finger_pad_b0_R",
    "g": "gbR",
-   "m": 0.09,
+   "m": 0.99,
    "c": [
-    -55.55,
-    12.2,
-    -108.15
+    -57.5,
+    9.9,
+    -111.47
    ]
   },
   {
    "n": "finger_pad_b1_R",
    "g": "gbR",
-   "m": 0.08,
+   "m": 0.99,
    "c": [
-    -76.25,
-    12.2,
-    -108.15
+    -75.5,
+    9.9,
+    -111.47
    ]
   },
   {
@@ -3456,11 +3396,11 @@
   }
  ],
  "mass": {
-  "total": 1555.9,
+  "total": 1556.8,
   "breakdown": [
    [
     "arms",
-    686.9
+    688.7
    ],
    [
     "cell",
@@ -3511,8 +3451,12 @@
     20.0
    ],
    [
+    "torso",
+    19.6
+   ],
+   [
     "neck",
-    14.0
+    14.9
    ],
    [
     "reg",
@@ -3521,10 +3465,6 @@
    [
     "bearing",
     13.9
-   ],
-   [
-    "torso",
-    13.4
    ],
    [
     "cable",
@@ -3537,10 +3477,6 @@
    [
     "xiao",
     7.0
-   ],
-   [
-    "speaker",
-    6.8
    ],
    [
     "hubcap",
@@ -3563,15 +3499,11 @@
     4.0
    ],
    [
-    "pan",
-    3.7
+    "speaker",
+    3.5
    ],
    [
     "bms",
-    3.0
-   ],
-   [
-    "spring",
     3.0
    ],
    [
@@ -3584,6 +3516,10 @@
    ],
    [
     "optical",
+    2.0
+   ],
+   [
+    "pan",
     2.0
    ],
    [
@@ -3638,62 +3574,62 @@
    "riposo": {
     "cog": [
      0.2,
-     13.0,
-     95.8
+     13.1,
+     96.0
     ],
-    "forward": 26.1,
+    "forward": 26.0,
     "backward": 37.3,
-    "side": 32.2
+    "side": 32.1
    },
    "presa": {
     "cog": [
      0.2,
-     22.6,
-     80.4
+     22.8,
+     80.5
     ],
-    "forward": 25.0,
+    "forward": 24.8,
     "backward": 45.8,
-    "side": 36.9
+    "side": 36.8
    },
    "presa_2x50g": {
     "cog": [
      0.2,
-     28.5,
-     76.3
+     28.7,
+     76.4
     ],
-    "forward": 22.5,
-    "backward": 49.2,
+    "forward": 22.3,
+    "backward": 49.3,
     "side": 38.3
    },
    "mostra": {
     "cog": [
      0.2,
-     22.5,
-     82.8
+     22.7,
+     82.6
     ],
-    "forward": 24.4,
-    "backward": 44.9,
+    "forward": 24.3,
+    "backward": 45.0,
     "side": 36.1
    },
    "mostra_2x50g": {
     "cog": [
      0.2,
-     28.7,
-     88.7
+     28.9,
+     88.6
     ],
-    "forward": 19.4,
-    "backward": 45.0,
+    "forward": 19.3,
+    "backward": 45.1,
     "side": 34.2
    },
    "braccia_su": {
     "cog": [
      0.2,
-     19.5,
-     96.5
+     19.7,
+     96.8
     ],
-    "forward": 22.8,
+    "forward": 22.6,
     "backward": 39.5,
-    "side": 32.0
+    "side": 31.9
    },
    "braccia_aperte": {
     "cog": [
@@ -3703,7 +3639,7 @@
     ],
     "forward": 35.2,
     "backward": 37.6,
-    "side": 36.5
+    "side": 36.6
    }
   }
  },
@@ -3711,67 +3647,63 @@
   "dof": 6,
   "L1": 56.0,
   "L2": 56.0,
-  "LG": 97.2,
-  "reach": 209.2,
-  "arm_mass_g": 289.9,
+  "LG": 99.2,
+  "reach": 211.2,
+  "arm_mass_g": 290.8,
   "torques": {
    "sh": {
-    "empty": 1.848,
-    "g50": 2.894,
+    "empty": 1.877,
+    "g50": 2.933,
     "servo": 16.5,
-    "spring": 1.36,
-    "margin50": 10.7,
-    "max_obj_2x": 371.0,
-    "max_obj_cont": 287.0
+    "margin50": 5.6,
+    "max_obj_2x": 302.0,
+    "max_obj_cont": 219.0
    },
    "ab": {
-    "empty": 1.947,
-    "g50": 2.993,
+    "empty": 1.977,
+    "g50": 3.032,
     "servo": 16.5,
-    "spring": 0.0,
-    "margin50": 5.5,
-    "max_obj_2x": 301.0,
-    "max_obj_cont": 218.0
+    "margin50": 5.4,
+    "max_obj_2x": 297.0,
+    "max_obj_cont": 214.0
    },
    "el": {
-    "empty": 0.924,
-    "g50": 1.69,
+    "empty": 0.945,
+    "g50": 1.721,
     "servo": 16.5,
-    "spring": 0.0,
-    "margin50": 9.8,
-    "max_obj_2x": 478.0,
-    "max_obj_cont": 364.0
+    "margin50": 9.6,
+    "max_obj_2x": 471.0,
+    "max_obj_cont": 358.0
    },
    "wr": {
-    "empty": 0.304,
-    "g50": 0.79,
+    "empty": 0.318,
+    "g50": 0.814,
     "servo": 16.5,
-    "spring": 0.0,
-    "margin50": 20.9,
-    "max_obj_2x": 818.0,
-    "max_obj_cont": 638.0
+    "margin50": 20.3,
+    "max_obj_2x": 800.0,
+    "max_obj_cont": 624.0
    }
   },
   "roll_torque_kgcm": "< 0.05 (oggetto centrato)",
-  "grip_force_N": 18.39,
-  "grip_open_mm": 45.9,
-  "grip_cube_deg": 19.2,
+  "grip_force_N": 16.98,
+  "grip_open_mm": 41.7,
+  "grip_cube_deg": 25.3,
   "pick": {
-   "y": 120.0,
+   "y": 120.5,
    "grip_abs": 0,
    "joints": [
-    113.5,
-    -36.59,
-    -76.91
+    113.37,
+    -34.24,
+    -79.13
    ]
   },
   "show": {
    "y": 124.5,
    "grip_abs": 180,
    "joints": [
-    76.43,
-    11.52,
-    92.05
+    77.15,
+    8.04,
+    94.81
    ]
   },
   "rest": [
@@ -3812,7 +3744,7 @@
   "track_links": 69,
   "wheelbase": 120.0,
   "track_gauge": 85.0,
-  "pivot_turn_torque_per_motor_kgcm": 0.492,
+  "pivot_turn_torque_per_motor_kgcm": 0.493,
   "n20_rated_torque_kgcm": 0.6,
   "motor": "N20 1:150 HP 6 V con encoder (stallo \u22482.4 kg\u00b7cm)",
   "track_width": 36.0,
@@ -4204,24 +4136,24 @@
    "horn_elbow_idler"
   ],
   [
-   "Molla a trazione \u00d85, filo 0.8 mm inox, \u22480.5 N/mm",
-   2,
-   "compensazione del peso del braccio (dentro la pancia)",
-   0.5,
-   "corpo \u224816 mm + ganci",
-   "precarico \u224815 N; filo Dyneema \u00d81 dal gancio al perno",
-   "da scegliere su catalogo molle",
-   "spring_comp"
+   "Inserti a caldo in ottone M2.5 \u00d7 4",
+   6,
+   "pareti delle spalle: 3 per parete, dove si avvitano alla piastra base",
+   0.1,
+   "\u00d8 esterno 3.5",
+   "",
+   "standard",
+   "shoulder_plate"
   ],
   [
-   "Vite a spalla M2.5 \u00d7 4 (perno della molla)",
-   2,
-   "squadretta folle del servo spalla, a 7 mm dal centro",
-   0.2,
+   "Epossidica bicomponente 5 minuti",
+   1,
+   "blocca i 6800ZZ nella loro sede stampata",
+   4.0,
    "",
    "",
    "standard",
-   "spring_pin"
+   "neck_bridge"
   ],
   [
    "Vite M3 \u00d7 14 + inserto a caldo M3",
@@ -4309,7 +4241,7 @@
    "coperchio pancia",
    4.5,
    "23.5 \u00d7 18 mm (24.8 con USB-C)",
-   "bordi castellati, niente fori",
+   "bordi castellati da saldare",
    "verificato",
    "esp32s3"
   ],
@@ -4414,7 +4346,7 @@
    ""
   ]
  ],
- "cost_eur": 384.0,
+ "cost_eur": 387.0,
  "print_parts": [
   {
    "stl": "antenna",
@@ -4484,23 +4416,23 @@
    "stl": "finger_a",
    "qty": 2,
    "mat": "PETG",
-   "g": 2.0,
+   "g": 1.3,
    "part": "finger_a_L",
-   "note": "PETG 100%, di piatto (ingranaggio a settore)"
+   "note": "PETG 100%, di fianco (ingranaggio a settore e dita in piedi)"
   },
   {
    "stl": "finger_b",
    "qty": 2,
    "mat": "PETG",
-   "g": 2.7,
+   "g": 2.0,
    "part": "finger_b_L",
-   "note": "PETG 100%, di piatto (ingranaggio a settore)"
+   "note": "PETG 100%, di fianco (ingranaggio a settore e dita in piedi)"
   },
   {
    "stl": "finger_pad_a0",
    "qty": 2,
    "mat": "TPU",
-   "g": 0.1,
+   "g": 1.0,
    "part": "finger_pad_a0_L",
    "note": "TPU"
   },
@@ -4508,7 +4440,7 @@
    "stl": "finger_pad_b0",
    "qty": 2,
    "mat": "TPU",
-   "g": 0.1,
+   "g": 1.0,
    "part": "finger_pad_b0_L",
    "note": "TPU"
   },
@@ -4516,7 +4448,7 @@
    "stl": "finger_pad_b1",
    "qty": 2,
    "mat": "TPU",
-   "g": 0.1,
+   "g": 1.0,
    "part": "finger_pad_b1_L",
    "note": "TPU"
   },
@@ -4649,6 +4581,14 @@
    "note": "PETG 100%"
   },
   {
+   "stl": "neck_bridge",
+   "qty": 1,
+   "mat": "PETG",
+   "g": 4.9,
+   "part": "neck_bridge",
+   "note": "PETG, ponte sul piatto e sede dei cuscinetti in alto, supporti sotto la piastrina del servo, 5 perimetri"
+  },
+  {
    "stl": "neck_collar",
    "qty": 1,
    "mat": "PLA",
@@ -4665,28 +4605,12 @@
    "note": "PETG 100%"
   },
   {
-   "stl": "neck_housing",
-   "qty": 1,
-   "mat": "PETG",
-   "g": 4.0,
-   "part": "neck_housing",
-   "note": "PETG, ponte sul piatto e sede dei cuscinetti in alto, 5 perimetri, sede a misura (prova con un cuscinetto)"
-  },
-  {
    "stl": "neck_tblock",
    "qty": 1,
    "mat": "PETG",
    "g": 1.6,
    "part": "neck_tblock",
    "note": "PETG 100%"
-  },
-  {
-   "stl": "pan_deck",
-   "qty": 1,
-   "mat": "PETG",
-   "g": 1.7,
-   "part": "pan_deck",
-   "note": "PETG 100%, di piatto"
   },
   {
    "stl": "shoulder_bracket_dx",
@@ -4721,14 +4645,6 @@
    "note": "PETG 100%"
   },
   {
-   "stl": "speaker_bracket",
-   "qty": 1,
-   "mat": "PETG",
-   "g": 3.2,
-   "part": "speaker_bracket",
-   "note": "PETG, di schiena, supporti sotto la tazza"
-  },
-  {
    "stl": "sprocket",
    "qty": 2,
    "mat": "PETG",
@@ -4740,9 +4656,9 @@
    "stl": "torso_plate",
    "qty": 1,
    "mat": "PETG",
-   "g": 13.4,
+   "g": 19.6,
    "part": "torso_plate",
-   "note": "PETG, di piatto con le nervature in basso, 5 perimetri, 40% gyroid"
+   "note": "PETG, di piatto, supporti sotto la tazza dell'altoparlante, 5 perimetri, 40% gyroid"
   },
   {
    "stl": "track_link",
@@ -4892,13 +4808,10 @@
    "title": "Scheletro del busto",
    "parts": [
     "torso_plate",
-    "speaker_bracket",
     "shoulder_plate",
-    "pan_deck",
-    "neck_housing",
+    "neck_bridge",
     "servo_shoulder",
     "servo_pan",
-    "spring_comp",
     "bearing_6800",
     "mpu6050",
     "speaker_28mm",
@@ -4910,8 +4823,8 @@
     "cable_neck_base",
     "screws"
    ],
-   "text": "Lo scheletro porta tutto, il guscio della pancia niente; \u00e8 tutto stampato in PETG, con nervature triangolari dove serve rigidezza. Piastra base sul telaio con 4 viti M3 negli inserti (teste incassate). Sopra: i due regolatori, uno per lato, l'IMU e l'ampli avvitati sulle torrette stampate (viti M2.5 autofilettanti); il supporto stampato dell'altoparlante con 4 viti M2 da sotto: l'altoparlante entra a scatto nella tazza (3 dentini sul bordo; per toglierlo si allargano con un cacciavite piccolo), il ToF frontale si avvita sulla linguetta sopra. Pareti: prima avvita ogni servo spalla sulla sua parete (4 viti M2\u00d710 dall'interno), poi avvita le due pareti alla piastra base da sotto (2 viti M2.5 per parete). Il servo collo si avvita da sotto alla sua piastra (2 viti M2), la piastra scende dall'alto nelle guide delle pareti; il ponte del collo, con i due 6800ZZ, si appoggia sopra le pareti, blocca la piastra e si avvita alle pareti con 2 viti M2 per lato.",
-   "hw": "4 viti M3\u00d78, 4 viti M2.5\u00d710, 12 viti M2.5\u00d76 autofilettanti, 8 viti M2\u00d710, 10 viti M2\u00d76, 2 viti a spalla M2.5"
+   "text": "Lo scheletro porta tutto e il guscio della pancia \u00e8 solo una copertura. Quattro pezzi stampati in PETG, con fori triangolari a reticolo: piastra base, due pareti, ponte del collo. 1) Inserti: scalda e affonda i 3 inserti in ottone M2.5 nel fondo di ogni parete. 2) Ogni servo spalla si avvita sulla sua parete con 4 viti M2\u00d710 dall'interno. 3) Le due pareti si avvitano alla piastra base da sotto, 3 viti M2.5\u00d710 per parete negli inserti. 4) Servo collo avvitato da sotto alla piastrina del ponte (2 viti M2); squadretta e giunto si montano dall'alto attraverso la sede; poi i due 6800ZZ con una goccia di epossidica sul diametro esterno. 5) Il ponte scende dall'alto nelle guide delle pareti e si avvita sopra di esse, 2 viti M2 per lato. 6) Piastra base sul telaio, 4 viti M3 negli inserti del telaio. Sulla piastra: i due regolatori, l'IMU e l'ampli sulle torrette (viti M2.5 autofilettanti); l'altoparlante entra a scatto nella tazza davanti (per toglierlo si allargano i 3 dentini con un cacciavite piccolo); il ToF frontale si avvita sulla linguetta sopra.",
+   "hw": "6 inserti M2.5, 4 viti M3\u00d78, 6 viti M2.5\u00d710, 12 viti M2.5\u00d76 autofilettanti, 8 viti M2\u00d710, 6 viti M2\u00d76, epossidica"
   },
   {
    "title": "Guscio della pancia",
@@ -4920,7 +4833,7 @@
     "belly_badge",
     "neck_collar"
    ],
-   "text": "Il guscio non regge niente: si infila dall'alto sopra lo scheletro, le squadrette delle spalle passano dai fori laterali e la sede del collo esce dal foro in alto. Il collare corallo lo blocca con 2 viti M2 nella flangia della sede del collo. Per aprirlo bastano queste 2 viti (pi\u00f9 le 4 del coperchio posteriore).",
+   "text": "Il guscio \u00e8 una copertura: si infila dall'alto sopra lo scheletro, le squadrette delle spalle passano dai fori laterali e la sede del collo esce dal foro in alto. Il collare corallo lo blocca con 2 viti M2 nella flangia della sede del collo. Per aprirlo bastano queste 2 viti (pi\u00f9 le 4 del coperchio posteriore).",
    "hw": "2 viti M2\u00d78"
   },
   {
@@ -4970,7 +4883,7 @@
     "antenna",
     "head_shell_back"
    ],
-   "text": "Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3\u00d714 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio non regge niente: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fum\u00e9 con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2",
+   "text": "Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3\u00d714 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio \u00e8 una copertura: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fum\u00e9 con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2",
    "hw": "6 viti M2\u00d78, biadesivo trasparente"
   },
   {
@@ -4986,7 +4899,7 @@
     "servo_roll",
     "roll_horn"
    ],
-   "text": "Pinza: il servo pinza (STS3032) entra nel corpo mano dal lato aperto e si avvita con 2 viti M2 sulle due linguette (alto e barra sotto). Tre dita a punta tonda: un pollice sul dito A che chiude tra le due punte del dito B, ognuna con il suo gommino. Tiene fermi anche oggetti tondi e, chiudendo del tutto, prende anche cose sottili. Centra il servo, chiudi le dita, poi infila il dito A sull'albero: la squadretta a un braccio sta incassata nel dito, fissala con la vite centrale. Il dito B gira sulla vite M2\u00d735 con il distanziale; i settori dentati devono ingranare con le dita chiuse. Chiudi il coperchio interno (il perno corto entra nel foro del dito A) con le due viti M2\u00d735 (dadi incassati). Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due met\u00e0). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo del bus esce di lato dalla mano e rientra nel polso: lascia un'asola che permetta \u00b190\u00b0.",
+   "text": "Pinza: il servo pinza (STS3032) entra nel corpo mano dal lato aperto e si avvita con 2 viti M2 sulle due linguette (alto e barra sotto). Tre dita come quelle di una mano, ognuna con una sfera morbida di TPU in punta: il pollice sul dito A chiude tra le due dita del dito B e stringe in tre punti; le sfere si schiacciano e seguono la forma dell'oggetto, dai cubi alle palline ai pennarelli. Le sfere si infilano sul perno in punta al dito con una goccia di cianoacrilato. Centra il servo, chiudi le dita, poi infila il dito A sull'albero: la squadretta a un braccio sta incassata nel dito, fissala con la vite centrale. Il dito B gira sulla vite M2\u00d735 con il distanziale; i settori dentati devono ingranare con le dita chiuse. Chiudi il coperchio interno (il perno corto entra nel foro del dito A) con le due viti M2\u00d735 (dadi incassati). Il servo di rotazione entra nel blocco polso con l'uscita in basso, 2 viti M2 sulle linguette (sono sulla giunzione: tengono anche le due met\u00e0). La mano si avvita alla squadretta di rotazione con 2 viti M2 + la vite centrale. Il cavo del bus esce di lato dalla mano e rientra nel polso: lascia un'asola che permetta \u00b190\u00b0.",
    "hw": "per lato: 2 viti M2\u00d735 + dadi, 6 viti M2\u00d76, squadrette dei servo"
   },
   {
@@ -5003,14 +4916,13 @@
     "cable_arm_wrist",
     "cable_arm_upper"
    ],
-   "text": "Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5, quindi niente perni stampati. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due met\u00e0 si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due met\u00e0 si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.",
+   "text": "Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5: giunto rigido e senza gioco. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due met\u00e0 si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due met\u00e0 si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.",
    "hw": "per lato: 8 viti M2\u00d76, 24 viti M2.5\u00d76"
   },
   {
    "title": "Spalle e montaggio braccia",
    "parts": [
     "horn_shoulder",
-    "spring_pin",
     "shoulder_bracket",
     "servo_abd",
     "cable_arm_loop"
@@ -5257,56 +5169,56 @@
   "presa": {
    "pan": 0,
    "tilt": -35,
-   "shL": 113.5,
+   "shL": 113.37,
    "abL": 0.0,
-   "elL": -36.59,
-   "wrL": -76.91,
+   "elL": -34.24,
+   "wrL": -79.13,
    "roL": 0.0,
-   "gaL": 19.22,
-   "gbL": -19.22,
-   "shR": 113.5,
+   "gaL": 25.27,
+   "gbL": -25.27,
+   "shR": 113.37,
    "abR": 0.0,
-   "elR": -36.59,
-   "wrR": -76.91,
+   "elR": -34.24,
+   "wrR": -79.13,
    "roR": -0.0,
-   "gaR": 19.22,
-   "gbR": -19.22
+   "gaR": 25.27,
+   "gbR": -25.27
   },
   "presa_ruotata": {
    "pan": 0,
    "tilt": -35,
-   "shL": 113.5,
+   "shL": 113.37,
    "abL": 0.0,
-   "elL": -36.59,
-   "wrL": -76.91,
+   "elL": -34.24,
+   "wrL": -79.13,
    "roL": 90,
-   "gaL": 19.22,
-   "gbL": -19.22,
-   "shR": 113.5,
+   "gaL": 25.27,
+   "gbL": -25.27,
+   "shR": 113.37,
    "abR": 0.0,
-   "elR": -36.59,
-   "wrR": -76.91,
+   "elR": -34.24,
+   "wrR": -79.13,
    "roR": -90,
-   "gaR": 19.22,
-   "gbR": -19.22
+   "gaR": 25.27,
+   "gbR": -25.27
   },
   "mostra": {
    "pan": 0,
    "tilt": -10,
-   "shL": 76.43,
+   "shL": 77.15,
    "abL": 0.0,
-   "elL": 11.52,
-   "wrL": 92.05,
+   "elL": 8.04,
+   "wrL": 94.81,
    "roL": 45,
-   "gaL": 19.22,
-   "gbL": -19.22,
-   "shR": 76.43,
+   "gaL": 25.27,
+   "gbL": -25.27,
+   "shR": 77.15,
    "abR": 0.0,
-   "elR": 11.52,
-   "wrR": 92.05,
+   "elR": 8.04,
+   "wrR": 94.81,
    "roR": -45,
-   "gaR": 19.22,
-   "gbR": -19.22
+   "gaR": 25.27,
+   "gbR": -25.27
   },
   "saluta": {
    "pan": 25,
@@ -6296,10 +6208,6 @@
    "print",
    "PETG"
   ],
-  "speaker_bracket": [
-   "print",
-   "PETG"
-  ],
   "screws_inserts": [
    "buy",
    ""
@@ -6308,15 +6216,7 @@
    "buy",
    ""
   ],
-  "spring_comp_L": [
-   "buy",
-   ""
-  ],
   "servo_shoulder_sts3215_R": [
-   "buy",
-   ""
-  ],
-  "spring_comp_R": [
    "buy",
    ""
   ],
@@ -6328,11 +6228,7 @@
    "print",
    "PETG"
   ],
-  "pan_deck": [
-   "print",
-   "PETG"
-  ],
-  "neck_housing": [
+  "neck_bridge": [
    "print",
    "PETG"
   ],
@@ -6457,10 +6353,6 @@
    ""
   ],
   "horn_shoulder_idler_L": [
-   "buy",
-   ""
-  ],
-  "spring_pin_L": [
    "buy",
    ""
   ],
@@ -6593,10 +6485,6 @@
    ""
   ],
   "horn_shoulder_idler_R": [
-   "buy",
-   ""
-  ],
-  "spring_pin_R": [
    "buy",
    ""
   ],

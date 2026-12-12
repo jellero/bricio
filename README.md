@@ -2,22 +2,22 @@
 
 Un piccolo robot cingolato economico per dare un corpo a un'intelligenza artificiale: si muove, vede, sente, parla, mostra emozioni e prende piccoli oggetti. Il "cervello" (visione, voce, LLM) gira su un server; a bordo c'è un ESP32 per riflessi e movimenti.
 
-Questo repository contiene il modello CAD parametrico completo (CadQuery) della **versione 7, "braccia forti"**, con verifiche automatiche, i file da stampare e da fresare, la distinta dei componenti e le istruzioni di montaggio. Le versioni precedenti restano in `out6/` / [`web/v6/`](web/v6/index.html) e `out5/` / [`web/v5/`](web/v5/index.html).
+Questo repository contiene il modello CAD parametrico completo (CadQuery) della **versione 7, "braccia forti"**, con verifiche automatiche, i file da stampare, la distinta dei componenti e le istruzioni di montaggio. Le versioni precedenti restano in `out6/` / [`web/v6/`](web/v6/index.html) e `out5/` / [`web/v5/`](web/v5/index.html).
 
 ## In breve
 
 | | |
 |---|---|
-| Dimensioni | circa 22 cm di altezza, 1570 g con cavi |
+| Dimensioni | circa 22 cm di altezza, 1560 g con cavi |
 | Trazione | 2 cingoli larghi 36 mm (69 maglie, appoggio 120 mm), 2 motoriduttori N20 1:150 con encoder, circa 25 cm/s, gradini fino a 34 mm |
-| Braccia | 2 × 6 assi: spalla, apertura, gomito e polso su **STS3215** (16,5 kg·cm a 6 V), rotazione del polso su SCS0009, pinza su STS3032. Portata 209 mm. Molla di compensazione sulla spalla, staffa spalla in alluminio 2 mm (CNC) |
-| Pinza | 3 dita (pollice contro due) a punta tonda con gommini, circa 18 N per dito, apertura 46 mm |
+| Braccia | 2 × 6 assi: spalla, apertura, gomito e polso su **STS3215** (16,5 kg·cm a 6 V), rotazione del polso su SCS0009, pinza su STS3032. Portata 211 mm. Staffa spalla stampata in PETG da 8,4 mm con fori triangolari |
+| Pinza | 3 dita come una mano, pollice contro due, ognuna con una sfera di TPU morbido da 12 mm in punta; circa 17 N per dito, apertura 42 mm, prende oggetti da 8 mm in su |
 | Senso del corpo | tutti i servo sono seriali con ritorno di posizione, carico e temperatura; bus ST (STS3215 + STS3032) e bus SC (SCS0009) |
-| Scheletro e gusci | scheletro stampato in PETG alleggerito con fori triangolari: nel busto piastra base da 4 mm, pareti delle spalle da 4,6 mm, staffe delle spalle con piastra da 8,4 mm, ponte del collo con i due cuscinetti; nella testa telaio per servo, display, XIAO e camera. I gusci di pancia e testa non sono strutturali e si tolgono con 2 viti |
+| Scheletro e gusci | scheletro stampato in PETG con fori triangolari a reticolo. Busto in 4 pezzi: piastra base da 5 mm con la tazza dell'altoparlante, due pareti delle spalle da 4,6 mm con fazzoletti, ponte del collo con piastrina del servo e sede dei cuscinetti; pareti avvitate in inserti di ottone. Testa: telaio per servo, display, XIAO e camera. I gusci di pancia e testa sono coperture e si tolgono con 2 viti |
 | Testa | display 2,4" ILI9341 dietro una visiera stampata in PETG trasparente fumé, XIAO ESP32S3 Sense (camera + microfono) |
 | Sensori | flusso ottico PAA5100JE, encoder dei motori, 2 ToF (frontale e anti-caduta), IMU MPU6050, altoparlante con ampli I2S |
 | Energia | 2S2P 18650 (43 Wh), circa 6 ore di uso normale; servo su 2 regolatori Pololu da 6 V 5,5 A, uno per lato |
-| Costo | circa 408 € di componenti; 51 file da stampare o fresare (217 pezzi) |
+| Costo | circa 387 € di componenti; 49 file da stampare (215 pezzi) |
 
 ## Contenuto
 
@@ -61,18 +61,19 @@ cd out7 && python -m http.server 8765
 ## Verifiche (ultima esecuzione)
 
 - **Collisioni:** 0 tra 340 pezzi in tutte le 11 pose (riposo, presa, presa ruotata, mostra, saluta ×2, braccia su, braccia aperte, abbraccio, testa su, testa giù), viti, squadrette, molle e scheletro della testa compresi.
-- **Coppie (braccio teso in orizzontale):** con 50 g in mano la spalla ha margine 10,8× (la molla toglie 1,36 kg·cm), l'apertura 5,5×, il gomito 9,8×, il polso 21×. Oggetto massimo con margine 2× sullo stallo: circa 300 g per mano (limite: apertura spalla); in continuo, senza scaldare, circa 220 g.
+- **Coppie (braccio teso in orizzontale):** con 50 g in mano la spalla ha margine 5,6×, l'apertura 5,4×, il gomito 9,6×, il polso 20×. Oggetto massimo con margine 2× sullo stallo: circa 300 g per mano (limite: apertura spalla); in continuo, a temperatura di lavoro, circa 215 g.
 - **Stabilità:** a riposo ribalta a 26° avanti, 37° indietro, 32° di lato. Mostrando 50 g per mano alla camera: 19,5° avanti. In piano si ribalterebbe solo con circa 300 g per mano a braccia tese, cioè quanto reggono i servo.
 - **Rotazione sul posto:** con la base più lunga ogni motore deve dare circa 0,5 kg·cm sui 0,6 nominali; su moquette o gomma conviene girare con un piccolo raggio invece che sul posto.
 
 ## Da sapere prima di costruirlo
 
 - **STS3215:** sedi costruite sul modello STEP ufficiale del braccio SO-ARM100. Usa la versione 7,4 V alimentata a 6 V (16,5 kg·cm invece di 19,5).
-- **STS3032:** non esiste un disegno ufficiale scaricabile; alette e fori sono modellati come l'MG90S. Misura il servo prima di stampare testa e mano.
+- **STS3032:** alette e fori sono modellati come l'MG90S, in attesa di un disegno ufficiale. Misura il servo prima di stampare testa e mano.
 - **Display 2,4":** verifica sul modulo dove cade l'area attiva rispetto ai fori prima di tagliare la visiera.
-- **Niente CNC:** tutti i pezzi si stampano. Scheletro e staffe delle spalle in PETG con fori triangolari passanti; la visiera in PETG trasparente fumé da 1,2 mm, stampata di piatto sul vetro liscio.
+- **Tutto stampato:** scheletro, staffe delle spalle e dita in PETG, punte delle dita in TPU, visiera in PETG trasparente fumé da 1,2 mm stampata di piatto sul vetro liscio.
+- **Epossidica bicomponente:** serve in un punto solo, per bloccare i due 6800ZZ nella sede stampata del collo. Dove le viti fanno forza (pareti delle spalle sulla piastra base) ci sono inserti di ottone a caldo.
 - **Non mischiare STS e SCS sullo stesso bus:** hanno protocolli diversi.
-- **Testa girata di 90° con le braccia a riposo:** non inclinarla oltre −20°.
+- **Testa girata di 90° con le braccia a riposo:** tienila entro −20°.
 
 ## Sistema di riferimento
 
