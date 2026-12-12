@@ -270,6 +270,8 @@ function sc(p,sx,sz,dx,dz,rot){const f=FN[p];if(!f)return;const q=new THREE.Quat
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function boxOf(re){const b=new THREE.Box3();meshes.forEach(m=>{if(re.test(m.userData.part))b.expandByObject(m)});return b}
 const padC=side=>boxOf(new RegExp('^finger_pad_.*_'+side+'$')).getCenter(new THREE.Vector3());
+const padD=side=>boxOf(new RegExp('^finger_pad_.*d_'+side+'$')).getCenter(new THREE.Vector3());   // fingertip pads: where a small ball is held
+
 function headTop(dx=0,dz=0){S.updateMatrixWorld(true);const b=boxOf(/^head_shell/),c=b.getCenter(new THREE.Vector3());return new THREE.Vector3(c.x+dx,c.y,b.max.z+dz)}
 function earPos(s){S.updateMatrixWorld(true);return boxOf(new RegExp('^ear_.*'+(s>0?'L':'R')+'$')).getCenter(new THREE.Vector3())}
 function txtTex(t,col){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.font='bold 92px system-ui,"Segoe UI Emoji",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col;g.fillText(t,64,70);return new THREE.CanvasTexture(c)}
@@ -299,16 +301,16 @@ const BEH={
   await wait(1500,id);faceSet('shy');puff('♥','#ff6b6b',headTop(20,4),{size:16});await wait(700,id);faceSet('happy');await wait(1300,id);
   delete osc.roR;delete osc.pan;faceSet('norm');await go(rest,900,id)},
  async palla(id){const rest=REST(),pg=P('presa','R'),gG=pg.gR;moodTxt('Umore: curioso');
-  const gc=at({...rest,...pg},()=>padC('R')),r=clamp(gc.z,11,22);
-  const hi=[-14,14].map(d=>({...pg,shR:pg.shR+d})).map(p=>({p,z:at({...rest,...p},()=>padC('R').z)})).sort((a,b)=>b.z-a.z)[0].p;
+  const gc=at({...rest,...pg},()=>padD('R')),r=clamp(((REP.arm&&REP.arm.grip_cube_w)||19)/2,8,12);
+  const hi=[-14,14].map(d=>({...pg,shR:pg.shR+d})).map(p=>({p,z:at({...rest,...p},()=>padD('R').z)})).sort((a,b)=>b.z-a.z)[0].p;
   ball=new THREE.Mesh(new THREE.SphereGeometry(r,32,20),new THREE.MeshStandardMaterial({color:0x2f80ed,roughness:.35}));ball.userData.r=r;S.add(ball);
   ball.position.set(gc.x,gc.y,r);bs={mode:'rest',v:new THREE.Vector3(),look:true};
   await go(rest,500,id);faceSet('surp');puff('!','#e4002b',headTop(0,6));await go({tilt:-30},700,id);await wait(500,id);faceSet('happy');moodTxt('Umore: contento');
-  await go({...hi,gR:45},1000,id);await go({...pg,gR:45},600,id);await go({gR:gG},350,id);bs.mode='held';bs.last=null;
+  await go({...hi,gR:0},1000,id);await go({...pg,gR:0},600,id);await go({gR:gG},350,id);S.updateMatrixWorld(true);bs.off=ball.position.clone().sub(padD('R'));bs.mode='held';bs.last=null;
   await go({...P('mostra','R'),tilt:-10},1300,id);
   let t0=performance.now();osc.roR=t=>P('mostra','R').roR+Math.sin((t-t0)/220)*35;await wait(1700,id);delete osc.roR;
   faceSet('norm');const mo=P('mostra','R'),thr={};for(const k in pg)if(k!=='gR')thr[k]=mo[k]+(pg[k]-mo[k])*.6;
-  const g=go(thr,420,id);await wait(230,id);bs.mode='fly';bs.v.set(-ball.position.x*.4,520,480);bs.lt=performance.now();setV('gR',45);faceSet('surp');await g;
+  const g=go(thr,420,id);await wait(230,id);bs.mode='fly';bs.v.set(-ball.position.x*.4,520,480);bs.lt=performance.now();setV('gR',0);faceSet('surp');await g;
   await go({tilt:-25},500,id);await wait(2200,id);faceSet('happy');
   await go({...P('braccia_su','L'),...P('braccia_su','R'),tilt:10},700,id);await wait(700,id);faceSet('norm',{lx:faceT.lx});await go(rest,1000,id)},
  async ballo(id){const rest=REST(),uL=P('braccia_su','L'),uR=P('braccia_su','R'),rL=P('riposo','L'),rR=P('riposo','R');
@@ -316,7 +318,7 @@ const BEH={
   for(let i=0;i<6;i++){const a=i%2===0;await go({...(a?uL:rL),...(a?rR:uR),pan:a?25:-25,tilt:a?10:-6},430,id);if(i===1||i===4)puff('♪','#2f80ed',headTop(a?-30:30,0),{size:18});if(i===3)faceSet('shy');if(i===4)faceSet('happy')}
   await go({...P('braccia_aperte'),pan:0,tilt:5},600,id);
   const t0=performance.now();osc.roL=t=>Math.sin((t-t0)/120)*40;osc.roR=t=>-Math.sin((t-t0)/120)*40;spin={t0,ms:1800};await wait(1900,id);spin=null;
-  delete osc.roL;delete osc.roR;faceSet('surp');await go({gL:45,gR:45,tilt:15},350,id);puff('★','#f2b705',headTop(0,8),{size:24});await wait(500,id);faceSet('happy');await wait(900,id);
+  delete osc.roL;delete osc.roR;faceSet('surp');await go({gL:0,gR:0,tilt:15},350,id);puff('★','#f2b705',headTop(0,8),{size:24});await wait(500,id);faceSet('happy');await wait(900,id);
   faceSet('norm');await go(rest,900,id)},
  async carezza(id){moodTxt('Umore: coccolato');POKES.length=0;faceSet('love');await go({tilt:14,pan:0},450,id);
   const t0=performance.now();osc.pan=t=>Math.sin((t-t0)/260)*10;osc.tilt=t=>14+Math.sin((t-t0)/180)*3;
@@ -363,7 +365,7 @@ function behFrame(t){if(!REP)return;if(!FN)faceInit();
  else if(TOUCH&&!busy&&t-lastAct>20000){run('noia')}
  if(!SLEEP&&!busy&&t>nextBlink){blinkT=t;nextBlink=t+2200+Math.random()*3000}else if(busy&&t>nextBlink){blinkT=t;nextBlink=t+2200+Math.random()*3000}
  if(ball&&bs){const r=ball.userData.r;
-  if(bs.mode==='held'){S.updateMatrixWorld(true);const c=padC('R');ball.position.copy(c)}
+  if(bs.mode==='held'){S.updateMatrixWorld(true);ball.position.copy(padD('R')).add(bs.off||new THREE.Vector3())}
   else if(bs.mode==='fly'){const dt=Math.min(.033,(t-bs.lt)/1000);bs.lt=t;bs.v.z-=9810*dt;ball.position.addScaledVector(bs.v,dt);
    if(ball.position.z<r){ball.position.z=r;if(bs.v.z<0)bs.v.z*=-.55;if(Math.abs(bs.v.z)<80)bs.v.z=0}
    if(ball.position.z<=r+.01&&bs.v.z===0){bs.v.x*=.97;bs.v.y*=.97}
