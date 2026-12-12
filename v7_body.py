@@ -433,17 +433,33 @@ es = P['es']
 ES_TOP = es['H'] + es['hump_h']               # SCS0009 base -> output face
 ES_EXT = (es['fl_span'] - es['L']) / 2        # flange overhang at each end
 ES_HOLE = es['hp'] / 2                        # flange holes +- from the body centre (official drawing: 28.4 mm)
-HX_O, HX_I = 17.4, 16.0                       # hand outer / inner half-width (X, around XR)
-HY_O, HY_I = 14.4, 13.0                       # hand outer / inner half-depth (Y)
-FY = 6.0                                      # finger pivots at SH.y +- FY (gear pitch radius 6, module 1, 12 teeth)
-gs = P['gs']; GS_TOP = gs['H'] + gs['hump_h']; GS_EXT = (gs['fl_span'] - gs['L']) / 2; GS_HOLE = gs['hp'] / 2
-F_Z = Z_RO - 2.8 - 0.2 - (gs['L'] - gs['out_off'] + GS_EXT)   # pivot height: grip servo flange touches the hand roof
-BALL_R, BALL_C = 6.0, 4.2                       # TPU ball tips: radius, centre |Y - SH.y| (the thumb ball passes between the two opposing balls)
-FX = {1: (0.0,), -1: (-9.0, 9.0)}             # finger X offsets from XR: A (thumb) one, B two
-R_PAD = 26.0; R_TIP = R_PAD + BALL_R           # ball centre / fingertip distance below the finger pivot
-FP = (HX_I - 0.3, HX_I - 3.3)                 # finger plane |X - XR| (on the inner side of the hand)
-LG = W_Z - (F_Z - R_PAD)                     # wrist -> grip centre (middle of the pads)
-H_BOT = F_Z - 11.0                            # bottom of the hand side cheeks (below the lower servo tab)
+FY = 6.0                                      # (kept for the joint table)
+# gripper like the SO-100/101 arms: STS3215 lying just under the wrist roll, output axis along X;
+# moving jaw = fork on both horns ending in a long thumb; fixed jaw = hand housing around the servo's far end, with two fingers; TPU ball tips
+G_YA = SH['y'] - 20.0                         # grip servo output axis Y (the body points to +Y)
+G_ZA = Z_RO - 4.4 - 0.3 - ST_W                # grip servo output axis Z: body top just under the hand roof
+BALL_R = 6.0
+G_THUMB = (22.0, -36.0)                       # thumb ball centre, closed, relative to the axis (Y, Z)
+G_FIX_Y, G_FIX_X = 29.0, 10.0                 # fixed balls: Y relative to the axis, |X - XR|
+R_PAD = math.hypot(*G_THUMB); R_TIP = R_PAD + BALL_R   # contact radius from the jaw pivot (grip force) / tip offset
+G_OPEN_MAX = 70.0                             # moving jaw opening limit, deg
+LG = W_Z - (G_ZA + G_THUMB[1])                # wrist -> grip centre
+H_BOT = G_ZA + G_THUMB[1] - BALL_R            # lowest point of the hand (ball bottoms)
+HX_O = HORN_F + 3.0                           # hand half-width (moving fork legs)
+def thumb_at(deg):                            # thumb ball centre (Y, Z) relative to the axis, jaw opened by deg
+    a = math.radians(deg); y, z = G_THUMB
+    return (y * math.cos(a) + z * math.sin(a), -y * math.sin(a) + z * math.cos(a))
+def grip_angle_for(width):                    # opening that leaves 'width' between the thumb ball and the fixed balls
+    target = G_FIX_Y - 2 * BALL_R - width     # thumb ball centre Y needed
+    lo, hi = 0.0, G_OPEN_MAX
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if thumb_at(mid)[0] > target else (lo, mid)
+    return (lo + hi) / 2
+G_OPEN_MM = G_FIX_Y - 2 * BALL_R - thumb_at(G_OPEN_MAX)[0]
+def rod(p0, p1, r):
+    v = cq.Vector(*p1) - cq.Vector(*p0)
+    return cq.Workplane("XY").add(cq.Solid.makeCylinder(r, v.Length, cq.Vector(*p0), v.normalized()))
 def es_servo_x(s, xb, d, yc, zc_out, along, es=es):
     """SCS0009 (or another servo in the same layout), output axis along X at (yc, zc_out): base face at |X| = xb, output face at xb + d * top."""
     ES_TOP = es['H'] + es['hump_h']; ES_EXT = (es['fl_span'] - es['L']) / 2; ES_HOLE = es['hp'] / 2
@@ -567,64 +583,50 @@ for s, nm in ((1, "L"), (-1, "R")):
     rsv = rsv.union(cylZ(2.0, Z_RO, zro + 0.01, s * XR, SH['y']))
     for hx in (xrc - ES_HOLE, xrc + ES_HOLE): rsv = rsv.cut(cylZ(0.9, zrf - 2, zrf + 1, s * hx, SH['y']))
     add(f"servo_roll_{nm}", rsv, C_SERVO2, group=G['wr'], mass=13.0)
-    # ---- gripper (ro): hand body + removable inner cheek (cover); finger A on the servo horn, finger B on an M2 through-pin
-    ya, yb = SH['y'] + FY, SH['y'] - FY
+    # ---- gripper (ro): hand housing (fixed jaw) on the roll horn; STS3215 inside; moving jaw (ga) on its two horns
     add(f"roll_horn_{nm}", cylZ(6.0, Z_RO - 1.3, Z_RO - 0.05, s * XR, SH['y']), C_WHITE, group=G['ro'], mass=0.3, check=False)
-    h_env = rbox(s * (XR - HX_O), s * (XR + HX_O), SH['y'] - HY_O, SH['y'] + HY_O, H_BOT, Z_RO - 1.4, 3.0)
-    hand = h_env.cut(box(s * (XR - HX_I), s * (XR + HX_I), SH['y'] - HY_I, SH['y'] + HY_I, H_BOT - 1, Z_RO - 2.8))
-    hand = hand.cut(box(s * (XR - HX_I), s * (XR + HX_I), SH['y'] - HY_O - 1, SH['y'] + HY_O + 1, H_BOT - 1, F_Z + 0.5))   # open front/back below the pivots: fingers swing out
-    xg0 = XR - HX_I + 3.3 + gs['spl'] - 0.3                                        # servo output face (spline ends inside finger A)
-    xgb = xg0 + GS_TOP; xgfl = xgb - gs['fl_h'] - gs['fl_t']                        # base face, flange (output-side face)
-    zfc_g = F_Z - gs['out_off'] + gs['L'] / 2
-    for hz in (zfc_g - GS_HOLE, zfc_g + GS_HOLE):
-        if hz > F_Z:   # upper tab hangs from the roof towards the +Y wall
-            t = box(s * (xgfl + gs['fl_t']), s * (xgfl + gs['fl_t'] + 4.0), ya - 3.0, SH['y'] + HY_I + 0.5, hz - 1.9, Z_RO - 2.7)
-        else:          # lower tab: bar under the servo, to the outer cheek
-            t = box(s * (xgfl + gs['fl_t']), s * (XR + HX_I + 0.5), ya - 3.0, ya + 3.0, hz - 1.9, F_Z - gs['out_off'] - 0.2)
-        hand = hand.union(t).cut(cylX(0.8, s * (xgfl - 1), s * (xgfl + gs['fl_t'] + 5.0), ya, hz))
-    hand = hand.cut(cylZ(1.6, Z_RO - 3.5, Z_RO - 1.0, s * XR, SH['y']))           # horn centre screw
-    for dx in (-5.0, 5.0): hand = hand.cut(cylZ(0.8, Z_RO - 3.5, Z_RO - 1.0, s * (XR + dx), SH['y']))   # 2 horn screws
-    hand = hand.cut(cylY(1.4, SH['y'] - HY_O - 1, SH['y'] - HY_I + 1, s * (XR + 8.0), Z_RO - 4.3))      # grip servo cable exit
-    for (py, pz) in ((yb, F_Z), (yb, Z_RO - 8.0)):                                  # 2 M2x35 through-bolts close the cover, nuts recessed
-        hand = hand.union(cylX(3.0, s * (XR + HX_I - 0.5), s * (XR + HX_I - 4.0), py, pz).intersect(h_env)).cut(cylX(1.1, -99, 99, py, pz))
-        hand = hand.cut(cylX(2.4, s * (XR + HX_O - 2.1), s * (XR + HX_O + 1), py, pz))
-    hand = hand.union(cylX(2.0, s * (XR - HX_I - 0.5), s * (XR - HX_I + 1.0), ya, F_Z))   # counter-bearing stub for finger A (on the cover)
-    hand = hand.cut(cylX(1.1, -99, 99, yb, F_Z))
-    add(f"hand_{nm}", hand, C_BODY, group=G['ro'], kind="print", mat="PLA", export="hand" if s > 0 else None)
-    for i, (py, pz, x_a) in enumerate(((yb, F_Z, XR - HX_I + 3.3 + 0.2), (yb, Z_RO - 8.0, XR - HX_I + 0.1))):   # spacer tubes on the bolts
-        add(f"hand_spacer_{i}_{nm}", cylX(2.5, s * x_a, s * (XR + HX_I - 4.05), py, pz).cut(cylX(1.15, -99, 99, py, pz)), C_BODY, group=G['ro'], kind="print", mat="PLA")
-        add(f"bolt_m2x35_hand_{i}_{nm}", cylX(1.0, s * (XR - HX_O - 0.5), s * (XR + HX_O - 0.3), py, pz).union(cylX(1.9, s * (XR - HX_O - 0.5), s * (XR - HX_O - 2.0), py, pz)).union(cylX(2.2, s * (XR + HX_O - 1.9), s * (XR + HX_O - 0.3), py, pz)), C_METAL, group=G['ro'], mass=0.9, check=False)
-    gsv = es_servo_x(s, xgb, -1, ya, F_Z, +1, gs)
-    add(f"servo_grip_sts3032_{nm}", gsv, C_SERVO2, group=G['ro'], mass=20.0)
-    GHORN = cylX(3.8, s * (xg0 + 0.05), s * (xg0 - gs['spl'] - 0.5), ya, F_Z).union(box(s * (xg0 - gs['spl'] - 0.5), s * (xg0 - gs['spl'] - 1.9), ya - 2.0, ya + 2.0, F_Z, F_Z - 9.0))
-    for gk, py, sy in (("ga", ya, +1), ("gb", yb, -1)):
-        xa_, xb_ = XR - FP[0], XR - FP[1]                                           # finger plane |X|
-        fg = cylX(4.5, s * xa_, s * xb_, py, F_Z)                                   # hub
-        fg = fg.union(box(s * xa_, s * xb_, py - 2.6, py + 2.6, F_Z, F_Z - 13.0))   # web
-        yr = SH['y'] + sy * BALL_C                                                  # finger line (bar, rods, balls)
-        xe = XR + max(FX[sy]) + 3.0
-        jaw = cylX(3.5, s * xa_, s * xe, yr, F_Z - 15.5).union(cq.Workplane("XY").sphere(3.5).translate((s * xe, yr, F_Z - 15.5)))   # palm bar, round
-        jaw = jaw.union(box(s * xa_, s * xb_, py - 2.6, py + 2.6, F_Z - 13.0, F_Z - 15.5))
-        for fx in FX[sy]:
-            jaw = jaw.union(cylZ(4.0, F_Z - R_PAD + BALL_R - 1.0, F_Z - 15.5, s * (XR + fx), yr))         # finger
-            jaw = jaw.union(cylZ(2.0, F_Z - R_PAD, F_Z - R_PAD + BALL_R, s * (XR + fx), yr))               # peg into the ball
-        fg = fg.union(jaw)
-        for k in (-1, 0, 1):                                                        # sector gear facing the other finger
-            ang = (180 if sy > 0 else 0) + k * 30 + (0 if sy > 0 else 15)
-            tooth = box(s * xa_, s * xb_, py + 5.2, py + 7.0, F_Z - 0.7, F_Z + 0.7).rotate((0, py, F_Z), (1, py, F_Z), ang)
-            fg = fg.union(tooth)
-        fg = fg.union(cylX(5.6, s * xa_, s * xb_, py, F_Z).intersect(box(-99, 99, py - sy * 7, py - sy * 0.5, F_Z - 4.5, F_Z + 4.5)))
-        if sy > 0:   # finger A: horn pocket on the servo side, counter-bearing hole on the cover side
-            fg = fg.cut(cylX(2.15, s * (xa_ - 1), s * (xa_ + 1.0), py, F_Z)).cut(GHORN)
-        else:
-            fg = fg.cut(cylX(1.15, s * (xa_ - 1), s * (xb_ + 1), py, F_Z))
-        fg = fg.clean()
-        add(f"finger_{gk[1]}_{nm}", fg, C_BODY, group=G[gk], kind="print", mat="PETG", export=f"finger_{gk[1]}" if s > 0 else None)
-        for k_, fx in enumerate(FX[sy]):   # soft TPU ball tips, glued on the pegs: thumb against two
-            ball = cq.Workplane("XY").sphere(BALL_R).translate((s * (XR + fx), yr, F_Z - R_PAD))
-            ball = ball.cut(cylZ(4.05, F_Z - R_PAD + BALL_R - 1.0, F_Z, s * (XR + fx), yr)).cut(cylZ(2.05, F_Z - R_PAD - 0.5, F_Z, s * (XR + fx), yr))
-            add(f"finger_pad_{gk[1]}{k_}_{nm}", ball, C_CORAL, group=G[gk], kind="print", mat="TPU", export="finger_ball" if (s > 0 and sy > 0) else None)
-    add(f"grip_horn_{nm}", GHORN, C_WHITE, group=G['ga'], mass=0.2, check=False)
+    ya, za = G_YA, G_ZA
+    b_, hf_, hb_ = st_parts((s * XR, ya, za), (s, 0, 0), (0, 1, 0))                 # body towards +Y, width along Z
+    add(f"servo_grip_sts3215_{nm}", b_, C_SERVO2, group=G['ro'], mass=55.0)
+    add(f"horn_grip_{nm}", hf_, C_METAL, group=G['ga'], mass=3.0, check=False)
+    add(f"horn_grip_idler_{nm}", hb_, C_METAL, group=G['ga'], mass=2.0, check=False)
+    xw0, xw1 = ST_T + 0.05, HORN_F - 0.3                                            # housing walls on the servo faces
+    zr0, zr1 = za + ST_W + 0.3, Z_RO - 1.4                                          # roof
+    zp0, zp1 = za - ST_W - 0.3, za - ST_W - 4.3                                     # bottom plate under the far end
+    hand = box(s * (XR - xw1), s * (XR + xw1), SH['y'] - 9.0, ya + 36.5, zr0, zr1)  # roof (on the roll horn)
+    for sx in (-1, 1):
+        hand = hand.union(box(s * (XR + sx * xw0), s * (XR + sx * xw1), ya + 20.0, ya + 36.5, zp1, zr1))
+    hand = hand.union(box(s * (XR - xw1), s * (XR + xw1), ya + 20.0, ya + 36.5, zp1, zp0))
+    hand = hand.union(box(s * (XR - xw1), s * (XR + xw1), ya + ST_F + 0.3, ya + 36.5, zp1, zr1))      # end wall
+    for sx, l in ((1, st['holes_f'][1]), (-1, st['holes_b'][1])):                   # 2 M2 per face into the servo body
+        for dz in (-st['hw'], st['hw']): hand = hand.cut(cylX(1.1, s * (XR + sx * (xw0 - 1)), s * (XR + sx * (xw1 + 1)), ya + l, za + dz))
+    for fx in (-G_FIX_X, G_FIX_X):                                                  # fixed fingers
+        hand = hand.union(cylZ(4.5, za + G_THUMB[1] + BALL_R - 1.0, zp0, s * (XR + fx), ya + G_FIX_Y))
+        hand = hand.union(cylZ(2.0, za + G_THUMB[1], za + G_THUMB[1] + BALL_R, s * (XR + fx), ya + G_FIX_Y))
+    hand = hand.cut(cylZ(1.6, zr1 - 3.5, zr1 + 1, s * XR, SH['y']))                  # roll horn centre screw
+    for dx in (-5.0, 5.0): hand = hand.cut(cylZ(0.8, zr1 - 3.5, zr1 + 1, s * (XR + dx), SH['y']))   # 2 horn screws
+    add(f"hand_{nm}", hand, C_BODY, group=G['ro'], kind="print", mat="PETG", export="hand" if s > 0 else None)
+    for k_, fx in enumerate((-G_FIX_X, G_FIX_X)):
+        ball = sphere(BALL_R, (s * (XR + fx), ya + G_FIX_Y, za + G_THUMB[1]))
+        ball = ball.cut(cylZ(4.55, za + G_THUMB[1] + BALL_R - 1.0, za, s * (XR + fx), ya + G_FIX_Y)).cut(cylZ(2.05, za + G_THUMB[1] - 0.5, za, s * (XR + fx), ya + G_FIX_Y))
+        add(f"finger_pad_b{k_}_{nm}", ball, C_CORAL, group=G['ro'], kind="print", mat="TPU", export="finger_ball" if s > 0 and k_ == 0 else None)
+    # moving jaw: fork legs on both horns -> bar under the servo -> thumb
+    leg = [(ya - 8.0, za), (ya - 8.0, za - 20.5), (ya + 8.0, za - 20.5), (ya + 8.0, za)]
+    jaw = None
+    for sx in (-1, 1):
+        a, bb_ = XR + sx * (HORN_F + 0.05), XR + sx * (HORN_F + 3.0)
+        l = plate_x(leg, s * a, s * bb_).union(cylX(12.0, s * a, s * bb_, ya, za))
+        lo_, hi_ = sorted((s * a, s * bb_))
+        for hh in horn_holes((0, ya, za), 'x', lo_ - 1, hi_ + 1): l = l.cut(hh)
+        jaw = l if jaw is None else jaw.union(l)
+    jaw = jaw.union(box(s * (XR - HORN_F - 3.0), s * (XR + HORN_F + 3.0), ya - 8.0, ya + 8.0, za - 20.5, za - 16.0))   # bar under the servo
+    tb = (s * XR, ya + G_THUMB[0], za + G_THUMB[1])
+    p0 = (s * XR, ya + 4.0, za - 18.0)
+    d = cq.Vector(*tb) - cq.Vector(*p0); pe = cq.Vector(*tb) - d.normalized() * (BALL_R - 1.0)
+    jaw = jaw.union(rod(p0, (pe.x, pe.y, pe.z), 4.5)).union(rod((pe.x, pe.y, pe.z), tb, 2.0))
+    add(f"finger_a_{nm}", jaw, C_BODY, group=G['ga'], kind="print", mat="PETG", export="finger_a" if s > 0 else None)
+    ball = sphere(BALL_R, tb).cut(rod(p0, (pe.x, pe.y, pe.z), 4.55)).cut(rod((pe.x, pe.y, pe.z), tb, 2.05))
+    add(f"finger_pad_a0_{nm}", ball, C_CORAL, group=G['ga'], kind="print", mat="TPU")
     ARM_JOINTS[nm] = G
 
 # ---------------------------------------------------------------- CABLES (bundles, waypoints in free space)
@@ -642,7 +644,7 @@ for s, nm in ((1, "L"), (-1, "R")):
           conductors="anello di servizio spalla -> connettore servo apertura", awg=24)
     cable(f"cable_arm_upper_{nm}", [(s * (X_AB - 6.0), SH['y'] - 15.6, SH['z'] - 18), (s * (X_AB - 6.0), SH['y'] - 15.6, E_Z + 20), (s * (X_AB - 17.4), SH['y'] - 9.0, E_Z + 14)], 1.2, "blu", group=f"ab{nm}", conductors="catena ST + SC (4 fili)", awg=24)
     cable(f"cable_arm_fore_{nm}", [(s * (X_AB - 17.4), SH['y'] - 16.5, E_Z - 6), (s * (X_AB - 12.0), SH['y'] - 16.5, E_Z - 22), (s * (X_AB - 12.0), SH['y'] - 16.5, FA_BOT + 2), (s * (X_AB - 17.4), SH['y'] - 9.0, W_Z + 14)], 1.1, "blu", group=f"el{nm}", conductors="catena ST + SC (4 fili)", awg=24)
-    cable(f"cable_hand_{nm}", [(s * (XR + 12.0), SH['y'] + FY, F_Z + 18.8), (s * (XR + 8.0), SH['y'] - 2.0, Z_RO - 4.3), (s * (XR + 8.0), SH['y'] - HY_O - 0.8, Z_RO - 4.3)], 0.6, "blu", group=f"ro{nm}", conductors="bus ST -> servo pinza", awg=28)
+    cable(f"cable_hand_{nm}", [(s * (XR - ST_T - 2.0), G_YA + 14.0, G_ZA + 8.0), (s * (XR - ST_T - 2.0), G_YA + 9.0, G_ZA + 13.0), (s * (XR - 6.0), G_YA + 9.0, Z_RO - 0.8), (s * (XR + 8.0), SH['y'] - 9.6, Z_RO + 3.0)], 0.6, "blu", group=f"ro{nm}", conductors="bus ST -> servo pinza", awg=28)
     cable(f"cable_hand_loop_{nm}", [(s * (XR + 8.0), SH['y'] - 6.4, Z_RO + 6.0), (s * (XR + 8.0), SH['y'] - 9.6, Z_RO + 6.0), (s * (XR + 8.0), SH['y'] - 16.0, Z_RO + 3.0), (s * (XR + 8.0), SH['y'] - 16.0, Z_RO + 0.7)], 0.6, "blu", group=f"wr{nm}", conductors="anello bus ST (rotazione ±90°)", awg=28)
     cable(f"cable_arm_wrist_{nm}", [(s * (X_AB - 17.4), SH['y'] - 9.0, W_Z + 12), (s * (XR - 9.0), SH['y'] - 9.6, WB_TOP - 4), (s * (XR - 9.0), SH['y'] - 9.6, Z_RO + 3)], 0.6, "blu", group=f"wr{nm}", conductors="bus SC polso -> rotazione", awg=28)
 cable("cable_neck_base", [(-12, YBK + 5.5, 98), (-6, -14, 101), (-1, 6.5, 73.5 + DZ)], 1.6, "wht", conductors="5V 6V GND GND TX RX DATA-ST", awg=28)
@@ -665,8 +667,6 @@ def split_part(name, val, tags, axis="y"):
         PARTS.insert(idx, q); idx += 1
 split_part("belly", -24.0, ("back", "main"))                 # removable back cover carries the bus interface + ESP32
 split_part("head_shell", -24.0, ("back", "main"))            # removable back cover of the head
-for nm, s in (("L", 1), ("R", -1)):                          # hand: body + removable inner cheek (cover)
-    split_part(f"hand_{nm}", s * (XR - HX_I + 1.05), ("cover", "body") if s > 0 else ("body", "cover"), axis="x")
 for nm in ("L", "R"):
     for base in ("upper_arm", "forearm", "wrist_block", "hand"):
         split_part(f"{base}_{nm}", SH['y'], ("hb", "hf")) if base != "hand" else None     # clamshell halves, servo axes lie in the split plane
@@ -698,8 +698,8 @@ for nm, s in (("L", 1), ("R", -1)):
     JOINTS[J['el']] = (J['ab'], (0, SH['y'], E_Z), (1, 0, 0))
     JOINTS[J['wr']] = (J['el'], (0, SH['y'], W_Z), (1, 0, 0))
     JOINTS[J['ro']] = (J['wr'], (s * XR, SH['y'], Z_RO), (0, 0, 1))
-    JOINTS[J['ga']] = (J['ro'], (0, SH['y'] + FY, F_Z), (1, 0, 0))
-    JOINTS[J['gb']] = (J['ro'], (0, SH['y'] - FY, F_Z), (1, 0, 0))
+    JOINTS[J['ga']] = (J['ro'], (0, G_YA, G_ZA), (-1, 0, 0))                    # + = jaw opens
+    JOINTS[J['gb']] = (J['ro'], (0, G_YA, G_ZA), (-1, 0, 0))                    # (no parts)
 def jloc(j, ang):
     par, p, ax = JOINTS[j]
     return Loc(V(*p)) * Loc(V(0, 0, 0), V(*ax), ang) * Loc(V(-p[0], -p[1], -p[2]))
@@ -709,7 +709,7 @@ def world_loc(group, pose):
 def posed(pose): return [(p, p['shape'].moved(world_loc(p['group'], pose))) for p in PARTS]
 
 # ---------------------------------------------------------------- arm kinematics + pose search (2D, conservative keep-outs)
-LIM = dict(sh=(-10, 170), ab=(-5, 95), el=(-95, 95), wr=(-95, 95), ro=(-90, 90), g=(0, 45))
+LIM = dict(sh=(-10, 170), ab=(-5, 95), el=(-95, 95), wr=(-95, 95), ro=(-90, 90), g=(0, G_OPEN_MAX))
 def fk(a1, a2, a3):
     r = math.radians
     E = (SH['y'] + L1 * math.sin(r(a1)), SH['z'] - L1 * math.cos(r(a1)))
@@ -717,7 +717,7 @@ def fk(a1, a2, a3):
     G = (W[0] + LG * math.sin(r(a1 + a2 + a3)), W[1] - LG * math.cos(r(a1 + a2 + a3)))
     return E, W, G
 RE = RS + LINK_T / 2 + GROUSER_H + 0.5
-HAND_R = HY_O + 0.6                           # hand half-depth in the arm plane
+HAND_R = (SH['y'] - (G_YA - 12.0)) + 0.6    # hand half-depth in the arm plane (servo end + horn side)
 TQ = [(-YT, ZT), (YT, ZT), (YB, WZ), (-YB, WZ)]
 def track_dist(y, z):
     """distance from the track envelope in the Y-Z plane (negative inside)."""
@@ -759,8 +759,7 @@ def search(gz, gabs_list, y_from, y_to):
             r = solve(gy, gz, ga)
             if r: return gy, ga, r
     return None
-PAD_IN = BALL_C - BALL_R
-GRIP_CUBE = math.degrees(math.asin((CUBE / 2 - PAD_IN + 0.3) / R_PAD))
+GRIP_CUBE = grip_angle_for(CUBE + 0.6)
 pick = search(CUBE / 2 + 3.5, [0, 5, 10, 15, 20, 25, 30, 35, 40], 50, 170)
 show = search(ZV + 2, [180, 170, 160, 150], 55, 160)
 rest = None
