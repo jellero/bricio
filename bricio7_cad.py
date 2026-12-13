@@ -633,6 +633,26 @@ def es_servo_x(s, xb, d, yc, zc_out, along, es=es):
     zm = (za + zb_) / 2
     for hz in (zm - ES_HOLE, zm + ES_HOLE): sv = sv.cut(cylX(0.9, X(es['fl_h'] - 1), X(es['fl_h'] + 3), yc, hz))
     return sv
+def gear_pts(cy, cz, rp, phase, a_lo=None, a_hi=None, m=1.0, back=0.05):
+    """involute spur outline in (Y, Z), module m, 20 deg: the whole gear, or a pie with the teeth whose centres fall in [a_lo, a_hi] (deg)."""
+    zt = round(2 * rp / m); pitch = 360.0 / zt; ap = math.radians(20.0)
+    ra, rf, rb = rp + m, rp - 1.25 * m, rp * math.cos(ap)
+    inv = lambda a: math.tan(a) - a
+    half = math.pi / (2 * zt) - back / rp
+    r0 = max(rb, rf)
+    rs = [r0 + (ra - r0) * k / 5 for k in range(6)]
+    off = lambda r: half + inv(ap) - inv(math.acos(min(1.0, rb / r)))
+    P = lambda r, a: (cy + r * math.cos(a), cz + r * math.sin(a))
+    cs = [phase + pitch * k for k in range(-zt, 2 * zt)]
+    cs = [c for c in cs if phase - 1e-6 <= c < phase + 360 - 1e-6] if a_lo is None else [c for c in cs if a_lo <= c <= a_hi]
+    pts = [] if a_lo is None else [(cy, cz)]
+    for c in sorted(cs):
+        cr = math.radians(c)
+        pts.append(P(rf, cr - off(r0)))
+        pts += [P(r, cr - off(r)) for r in rs]
+        pts += [P(r, cr + off(r)) for r in reversed(rs)]
+        pts.append(P(rf, cr + off(r0)))
+    return pts
 def plate_x(pts_yz, x_a, x_b):
     """plate normal to X: polygon in (Y, Z) extruded between x_a and x_b."""
     return cq.Workplane("YZ").polyline(pts_yz).close().extrude(abs(x_b - x_a)).translate((min(x_a, x_b), 0, 0))
@@ -651,7 +671,7 @@ def fork_x(xc, zc, z_to, half, x_in, x_out, y=None):
     return f
 ARM_JOINTS = {}
 for s, nm in ((1, "L"), (-1, "R")):
-    G = {k: f"{k}{nm}" for k in ("sh", "ab", "el", "wr", "ro", "ga", "gb", "da", "db")}
+    G = {k: f"{k}{nm}" for k in ("sh", "ab", "el", "wr", "ro", "ga", "gb", "da", "db", "gs")}
     xc = s * X_AB
     hf_, hb_ = SHOULDER_HORNS[nm]
     add(f"horn_shoulder_{nm}", hf_, C_METAL, group=G['sh'], mass=3.0, check=False)
@@ -797,18 +817,19 @@ for s, nm in ((1, "L"), (-1, "R")):
     for side, gy in (("a", GA_Y), ("b", GB_Y)):                                    # pockets under the blade: the finger hubs turn here
         for uc in F_U[side]: bl = bl.cut(box(U(uc - F_W / 2 - 0.5), U(uc + F_W / 2 + 0.5), gy - 6.5, gy + 6.5, GP_Z, GP_Z + F_T / 2 + 1.1))
     add(f"hand_{nm}", bl, C_BODY, group=G['ro'], kind="print", mat="PETG", export="hand" if s > 0 else None)
-    # gears (module 1): 12-tooth pinion on the servo; shaft A carries one piece with two toothed arcs (up: pinion, in: shaft B),
-    # shaft B one toothed arc: 24-tooth pitch circles, only the arcs the 40 deg stroke uses (+ 6 deg each end)
-    def sector(gy, arcs):
+    # gears (module 1, 20 deg involute): 12-tooth pinion on the servo (turns 2x the fingers); shaft A carries one piece with two
+    # toothed arcs (up: pinion, in: shaft B); the B finger hub carries its own toothed arc. Only the arcs the stroke uses.
+    def sector(gy, arcs, phase):
         g_ = cylX(4.0, U(GG_U[0]), U(GG_U[1]), gy, GP_Z)
         for a0, a1 in arcs:
-            pts = [(gy, GP_Z)] + [(gy + (G_RF + 1.0) * math.cos(math.radians(a)), GP_Z + (G_RF + 1.0) * math.sin(math.radians(a))) for a in [a0 + (a1 - a0) * k / 16 for k in range(17)]]
-            g_ = g_.union(plate_x(pts, U(GG_U[0]), U(GG_U[1])))
+            g_ = g_.union(plate_x(gear_pts(gy, GP_Z, G_RF, phase, a0, a1), U(GG_U[0]), U(GG_U[1])))
         return g_.cut(cylX(1.55, U(GG_U[0] - 1), U(GG_U[1] + 1), gy, GP_Z))
-    add(f"grip_gear_s_{nm}", cylX(G_RS + 1.0, U(GG_U[0]), U(GG_U[1]), ys, zs).cut(cylX(2.45, U(GU_OUT - 2.1), U(GG_U[1] + 1), ys, zs)).cut(cylX(1.1, U(GG_U[0] - 1), U(GG_U[1] + 1), ys, zs)),
-        C_WHITE, group=G['ro'], kind="print", mat="PETG", export="grip_gear_s" if s > 0 else None)
-    add(f"grip_gear_a_{nm}", sector(GA_Y, ((88.0, 96.0 + G_MAX), (174.0, 186.0 + G_MAX))), C_WHITE, group=G['ga'], kind="print", mat="PETG", export="grip_gear_a" if s > 0 else None)
-    SECT_B = sector(GB_Y, ((-6.0 - G_MAX, 6.0),))                                # teeth on the B finger hub (one piece)
+    pin = plate_x(gear_pts(ys, zs, G_RS, 270.0), U(GG_U[0]), U(GG_U[1]))
+    add(f"grip_gear_s_{nm}", pin.cut(cylX(2.45, U(GU_OUT - 2.1), U(GG_U[1] + 1), ys, zs)).cut(cylX(1.1, U(GG_U[0] - 1), U(GG_U[1] + 1), ys, zs)),
+        C_WHITE, group=G['gs'], kind="print", mat="PETG", export="grip_gear_s" if s > 0 else None)
+    add(f"grip_gear_a_{nm}", sector(GA_Y, ((80.0, 145.0), (170.0, 235.0)), 97.5), C_WHITE, group=G['ga'], kind="print", mat="PETG", export="grip_gear_a" if s > 0 else None)
+    SECT_B = sector(GB_Y, ((-50.0, 20.0),), 0.0)                                  # B sector: sits in a slot of the B finger hub
+    add(f"grip_gear_b_{nm}", SECT_B, C_WHITE, group=G['gb'], kind="print", mat="PETG", export="grip_gear_b" if s > 0 else None)
     for gk, gy, u_end in (("a", GA_Y, F_U['a'][0] + F_W / 2 + 0.3), ("b", GB_Y, LUG_B[0][1] + 0.3)):
         add(f"shaft_grip_{gk}_{nm}", cylX(1.5, U(-u_end), U(u_end), gy, GP_Z), C_METAL, group=G['g' + gk], mass=1.0, check=False)
     # fingers: built pointing down in the shaft frame, then spread by G_OPEN0 (A towards +Y, B towards -Y)
@@ -833,7 +854,7 @@ for s, nm in ((1, "L"), (-1, "R")):
             ang = sgn * G_OPEN0
             tag = f"{side}{k_}"
             fw = rot(pr, ang, gy, GP_Z)
-            if side == "b": fw = fw.union(SECT_B).cut(cylX(1.55, X(u0_ - 1), X(u1_ + 1), gy, GP_Z))
+            if side == "b": fw = fw.cut(cylX(6.0, X(GG_U[0] - 0.2), X(GG_U[1] + 0.2), gy, GP_Z)).cut(SECT_B)   # hub slot for the B sector
             add(f"finger_{tag}_{nm}", fw, C_TRACK, group=G['g' + side], kind="print", mat="PETG", export="finger" if (s > 0 and tag == "a0") else ("finger_b" if (s > 0 and side == "b") else None))
             add(f"finger_tip_{tag}_{nm}", rot(di, ang, gy, GP_Z), C_TRACK, group=G['d' + side], kind="print", mat="PETG", export="finger_tip" if (s > 0 and tag == "a0") else None)
             add(f"finger_pad_{tag}p_{nm}", rot(pp, ang, gy, GP_Z), C_CORAL, group=G['g' + side], kind="print", mat="TPU", export="finger_pad" if (s > 0 and tag == "a0") else None)
@@ -911,6 +932,7 @@ for nm, s in (("L", 1), ("R", -1)):
     JOINTS[J['ro']] = (J['wr'], (s * XR, SH['y'], Z_RO), (0, 0, 1))
     JOINTS[J['ga']] = (J['ro'], (0, GA_Y, GP_Z), (-1, 0, 0))                    # + = side A closes
     JOINTS[J['gb']] = (J['ro'], (0, GB_Y, GP_Z), (-1, 0, 0))                    # pose value -g: side B closes
+    JOINTS[J['gs']] = (J['ro'], (0, GS_Y, GS_Z), (1, 0, 0))                     # pinion: pose value 2g (G_RF / G_RS)
     o_ = math.radians(G_OPEN0)
     def knuckle(gy, sgn):                                                         # distal pivot: (yi + 3.5, -F_LP) in the finger frame, spread by sgn*G_OPEN0
         yk, zk, a = -sgn * (F_T / 2 - (F_T - 1.0) / 2), -F_LP, math.radians(sgn * G_OPEN0)
@@ -946,13 +968,13 @@ def track_dist(y, z):
         d = min(d, math.hypot(y - ay - t * dy, z - az - t * dz))
     return -1 if inside else d - RE
 def seg_pts(a, b, n=12): return [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(n + 1)]
-def clear2d(a1, a2, a3, margin=2.0):
+def clear2d(a1, a2, a3, margin=2.0, head=True):
     S = (SH['y'], SH['z']); E, W, G = fk(a1, a2, a3)
     for (a, b, r) in ((S, E, R_AB), (E, W, FA_R), (W, G, HAND_R)):
         for (y, z) in seg_pts(a, b):
             rr = r + margin
             if r != HAND_R and z - rr < 1.0: return False                                       # ground (links)
-            if HE['yc'] - HE['d'] / 2 - rr < y < YF + 1.0 + rr and z + rr > HE['z0']: return False   # head (and ears)
+            if head and HE['yc'] - HE['d'] / 2 - rr < y < YF + 1.0 + rr and z + rr > HE['z0']: return False   # head (and ears); 2D = whole width
             if track_dist(y, z) < rr: return False                                            # track modules
     tip = (G[0] + (R_TIP - R_PAD) * math.sin(math.radians(a1 + a2 + a3)), G[1] - (R_TIP - R_PAD) * math.cos(math.radians(a1 + a2 + a3)))
     if tip[1] < 1.0 or W[1] - HAND_R < 1.0: return False                                       # fingertips / wrist above the floor
@@ -980,13 +1002,97 @@ def search(gz, gabs_list, y_from, y_to):
 GRIP_CUBE = grip_angle_for(CUBE + 0.6)
 pick = search(CUBE / 2 + 3.5, [0, 5, 10, 15, 20, 25, 30, 35, 40, 45], 50, 200)
 show = search(ZV + 2, [180, 170, 160, 150], 55, 160)
-BALL_D = 40.0                                  # ping-pong ball: the hand comes down vertical and wraps it
-GRIP_BALL = grip_angle_for(BALL_D + 0.6)
+BALL_D = 40.0                                  # ping-pong ball: the hand comes down vertical, the ball goes up between the fingers
+def _fpt(g, yf, zf, distal):                   # side A finger point (finger frame) -> (y from the grip centre, z) at grip angle g
+    if distal:
+        ky, kz, c = -F_T / 2 + (F_T - 1.0) / 2, -F_LP, math.radians(-G_CPL * g)
+        yf, zf = ky + (yf - ky) * math.cos(c) - (zf - kz) * math.sin(c), kz + (yf - ky) * math.sin(c) + (zf - kz) * math.cos(c)
+    p = math.radians(G_OPEN0 - g)
+    return (GA_Y - GC_Y) + yf * math.cos(p) - zf * math.sin(p), GP_Z + yf * math.sin(p) + zf * math.cos(p)
+def _segs(g):                                   # pad faces of side A (proximal, distal) as 2D segments, many points
+    yp = -F_T / 2 - PAD_T
+    return [[_fpt(g, yp, -7.0 - (F_LP - 13.0) * k / 12, False) for k in range(13)],
+            [_fpt(g, yp, -F_LP - 6.0 - (F_LD - 9.2) * k / 12, True) for k in range(13)]]
+def _dseg(pts, y, z):
+    best = (1e9, None)
+    for (y0, z0), (y1, z1) in zip(pts, pts[1:]):
+        dy, dz = y1 - y0, z1 - z0; t = max(0.0, min(1.0, ((y - y0) * dy + (z - z0) * dz) / (dy * dy + dz * dz)))
+        py, pz = y0 + t * dy, z0 + t * dz; d = math.hypot(y - py, z - pz)
+        if d < best[0]: best = (d, (py, pz))
+    return best
+def _dA(g, y, z):
+    return min((_dseg(sg, y, z) for sg in _segs(g)), key=lambda x: x[0])
+BALL_RA = math.sqrt((BALL_D / 2) ** 2 - (F_U['a'][0] - F_W / 2 + 0.5) ** 2)   # ball section in the plane of the A pads' inner edge
+BALL_RB = BALL_D / 2
+def _balance(g, z):                              # ball centre y where both sides are equally far from touching
+    lo, hi = -8.0, 8.0
+    for _ in range(40):
+        m_ = (lo + hi) / 2
+        h = (_dA(g, m_, z)[0] - BALL_RA) - (_dA(g, -m_, z)[0] - BALL_RB)
+        lo, hi = (m_, hi) if h > 0 else (lo, m_)
+    y = (lo + hi) / 2
+    return y, _dA(g, y, z)[0] - BALL_RA
+def _tip_z(g):
+    cy, cz = _fpt(g, -F_T / 2 + 3.2, -F_LP - F_LD + 3.2, True)
+    return cz - 3.2
+def _contact(zc):                               # close from open until the first touch: (g, y centre, contact A, contact B) or None
+    if _balance(0.0, zc)[1] < 1.0: return None                                   # the open hand must come down over it with 1 mm play
+    for k in range(int(G_MAX * 10) + 1):
+        gg = k / 10.0; y, e = _balance(gg, zc)
+        if e <= 0:
+            lo, hi = max(0.0, gg - 0.1), gg
+            for _ in range(20):
+                m_ = (lo + hi) / 2; lo, hi = (lo, m_) if _balance(m_, zc)[1] <= 0 else (m_, hi)
+            y, _ = _balance(hi, zc)
+            return hi, y, _dA(hi, y, zc)[1], _dA(hi, -y, zc)[1]
+    return None
+def _ball_grip():                                # ball height in the hand: first touch on the fingertip pads, as far under the equator as it goes
+    best = None
+    zc = GP_Z - F_T / 2 - 1.5 - BALL_D / 2
+    while zc > GP_Z - F_LP - F_LD:
+        r = _contact(zc)
+        if r:
+            g, y, ca, cb = r
+            wrap = min(math.degrees(math.atan2(zc - ca[1], abs(ca[0] - y))), math.degrees(math.atan2(zc - cb[1], abs(-cb[0] - y))))
+            floor_ok = _tip_z(g) >= zc - BALL_D / 2 + 1.5                              # fingertips 1.5 mm above the floor
+            top_ok = zc + BALL_D / 2 <= GP_Z - max(F_T / 2 + 0.5, (G_RF + 1.0) * math.sin(math.radians(max(0.0, 46.0 - g)))) - 1.0
+            if floor_ok and top_ok and (best is None or wrap > best[0]): best = (wrap, g, y, zc, ca, cb)
+        zc -= 0.25
+    if best is None: raise RuntimeError("ball: no grip found")
+    return best[1:]
+GRIP_BALL, BALL_YC, BALL_ZC, _ca, _cb = _ball_grip()
+BALL_WRAP = (math.degrees(math.atan2(BALL_ZC - _ca[1], abs(_ca[0] - BALL_YC))), math.degrees(math.atan2(BALL_ZC - _cb[1], abs(-_cb[0] - BALL_YC))))   # contact below the equator (deg)
+print("ball grip", round(GRIP_BALL, 2), "centre", round(BALL_YC, 2), round(BALL_ZC - GP_Z, 2), "wrap A/B", [round(x, 1) for x in BALL_WRAP], "tip", round(_tip_z(GRIP_BALL) - (BALL_ZC - BALL_D / 2), 2), flush=True)
+BALL_L, BALL_DY = W_Z - BALL_ZC, GC_Y + BALL_YC - SH['y']   # wrist -> ball centre in the hand frame
+def solve_ball(gy, gz, ga, head=True):
+    a = math.radians(ga)
+    W = (gy - BALL_DY * math.cos(a) - BALL_L * math.sin(a), gz - BALL_DY * math.sin(a) + BALL_L * math.cos(a))
+    for a1, a2 in ik2(*W):
+        a3 = ga - a1 - a2
+        if ok_lim(a1, a2, a3) and clear2d(a1, a2, a3, head=head): return (round(a1, 2), round(a2, 2), round(a3, 2))
+    return None
+def _tips_floor(ga, g):                          # lowest fingertip above the floor, ball on the floor, hand tilted by ga
+    a = math.radians(ga); lo = 1e9
+    for sg in (1, -1):
+        ty, tz = _fpt(g, -F_T / 2 + 3.2, -F_LP - F_LD + 3.2, True); ty *= sg
+        dy, dz = ty - BALL_YC, tz - BALL_ZC
+        lo = min(lo, BALL_D / 2 + dy * math.sin(a) + dz * math.cos(a) - 3.2)
+    return lo
 def search_ball():                            # hand nearly vertical, wrist kept off its end stop (the wide wrist block)
-    for ga in (0, 3, 5, 8, 10):
+    cands = []
+    for ga in range(0, 46):
+        if min(_tips_floor(ga, gg) for gg in (0.0, GRIP_BALL)) < 1.5: continue
+        if len(cands) > 40: break
         for gy in [50 + 0.5 * k for k in range(360)]:
-            r = solve(gy, BALL_D / 2, ga)
-            if r and r[2] > -88: return gy, ga, r
+            r = solve_ball(gy, BALL_D / 2, ga)
+            if r and r[2] > -88:
+                a_ = math.radians(ga)                                                # the open hand comes in along its own axis: the open V only
+                for lift in (25, 22, 20, 18, 16, 14, 12, 10, 8):                     # gains play as it rises; longest stroke the arm reaches
+                    up = solve_ball(gy + lift * math.sin(a_), BALL_D / 2 + lift * math.cos(a_), ga, head=False)   # checked in 3D (pose sopra_palla)
+                    if up: cands.append((lift, gy, ga, r, up)); break
+    if not cands: return None
+    lift, gy, ga, r, up = max(cands, key=lambda c: (c[0], -c[2]))
+    return gy, ga, r, up, lift
 pick_ball = search_ball()
 rest = None
 for a1 in range(0, 140, 2):
@@ -1002,7 +1108,7 @@ def arm_pose(a1, a2, a3, g, ro=0.0, side=("L", "R"), ab=0.0):
     out = {}
     for nm in side:
         J = ARM_JOINTS[nm]
-        out.update({J['sh']: a1, J['ab']: ab, J['el']: a2, J['wr']: a3, J['ro']: ro if nm == "L" else -ro, J['ga']: g, J['gb']: -g, J['da']: G_CPL * g, J['db']: -G_CPL * g})
+        out.update({J['sh']: a1, J['ab']: ab, J['el']: a2, J['wr']: a3, J['ro']: ro if nm == "L" else -ro, J['ga']: g, J['gb']: -g, J['da']: G_CPL * g, J['db']: -G_CPL * g, J['gs']: (G_RF / G_RS) * g})
     return out
 def first_clear(cands, margin=1.0):
     for c in cands:
@@ -1015,6 +1121,7 @@ POSES = {
     "presa": dict(pan=0, tilt=-35, **arm_pose(*pick[2], GRIP_CUBE)),
     "presa_ruotata": dict(pan=0, tilt=-35, **arm_pose(*pick[2], GRIP_CUBE, 90)),
     "presa_palla": dict(pan=0, tilt=-35, **arm_pose(*pick_ball[2], GRIP_BALL)),
+    "sopra_palla": dict(pan=0, tilt=-35, **arm_pose(*pick_ball[3], 0.0)),
     "mostra": dict(pan=0, tilt=-10, **arm_pose(*show[2], GRIP_CUBE, 45)),
     "saluta": dict(pan=25, tilt=12, **arm_pose(*REST, 8, 0, ("L",)), **arm_pose(*WAVE, 30, 45, ("R",))),
     "saluta2": dict(pan=25, tilt=12, **arm_pose(*REST, 8, 0, ("L",)), **arm_pose(*WAVE, 30, -45, ("R",))),
@@ -1029,7 +1136,7 @@ POSES = {
 def bb_overlap(a, b):
     A, B = a.BoundingBox(), b.BoundingBox()
     return not (A.xmax < B.xmin or B.xmax < A.xmin or A.ymax < B.ymin or B.ymax < A.ymin or A.zmax < B.zmin or B.zmax < A.zmin)
-ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("grip_gear", "grip_gear"), ("finger_b", "grip_gear_a"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("visor", "head_shell"), ("neck_collar", "belly"), ("belly_badge", "belly")]
+ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("grip_gear", "grip_gear"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("visor", "head_shell"), ("neck_collar", "belly"), ("belly_badge", "belly")]
 def allowed(a, b):
     for x, y in ALLOWED:
         if (a.startswith(x) and b.startswith(y)) or (b.startswith(x) and a.startswith(y)): return True
@@ -1105,7 +1212,7 @@ else:
     J = ARM_JOINTS["L"]
     apm = [x for x in parts_m if x['g'] in J.values()]
     piv_z = dict(sh=SH['z'], ab=SH['z'], el=E_Z, wr=W_Z)
-    down = {"sh": set(J.values()), "ab": set(J.values()) - {J['sh']}, "el": set(J.values()) - {J['sh'], J['ab']}, "wr": {J['wr'], J['ro'], J['ga'], J['gb'], J['da'], J['db']}}
+    down = {"sh": set(J.values()), "ab": set(J.values()) - {J['sh']}, "el": set(J.values()) - {J['sh'], J['ab']}, "wr": {J['wr'], J['ro'], J['ga'], J['gb'], J['da'], J['db'], J['gs']}}
     def torque(joint, obj):
         t = sum(x['m'] * (piv_z[joint] - x['c'][2]) for x in apm if x['g'] in down[joint])
         return (t + obj * (piv_z[joint] - (W_Z - LG))) / 10000.0
@@ -1115,9 +1222,23 @@ else:
                   max_obj_2x=round(((servo_t[j] / 2) - torque(j, 0)) * 10000 / (piv_z[j] - (W_Z - LG)), 0),
                   max_obj_cont=round((6.5 - torque(j, 0)) * 10000 / (piv_z[j] - (W_Z - LG)), 0)) for j in ("sh", "ab", "el", "wr")}
     grip_force = 4.5 * (G_RF / G_RS) / (2 * G_RCONT) * 9.81   # STS3032 stall (4.5 kg*cm), 1:2 gears, shared by both sides: squeeze at the pads
+    ball_w, ball_hits = {}, []                    # the ball in its pose: centre from the hand frame, overlap with every part, fingertips vs floor
+    pzb = POSES['presa_palla']
+    for nm_, s_ in (("L", 1), ("R", -1)):
+        c_ = cq.Vertex.makeVertex(s_ * X_AB, GC_Y + BALL_YC, BALL_ZC).moved(world_loc(ARM_JOINTS[nm_]['ro'], pzb)).Center()
+        ball_w[nm_] = [round(c_.x, 2), round(c_.y, 2), round(c_.z, 2)]
+    sph = {nm_: cq.Solid.makeSphere(BALL_D / 2, cq.Vector(*ball_w[nm_])) for nm_ in ball_w}
+    for p_, sh_ in posed(pzb):
+        for nm_, sp_ in sph.items():
+            if not bb_overlap(sh_, sp_): continue
+            try: v_ = sh_.intersect(sp_).Volume()
+            except Exception: v_ = -1
+            if v_ > 0.05 or v_ < 0: ball_hits.append(dict(part=p_['name'], side=nm_, vol=round(v_, 2)))
+    tip_floor = min(sh_.BoundingBox().zmin for p_, sh_ in posed(pzb) if p_['name'].startswith('finger'))
+    print("  ball centres", ball_w, "hits", ball_hits, "fingertips above floor", round(tip_floor, 2), flush=True)
     report['arm'] = dict(dof=6, L1=L1, L2=L2, LG=round(LG, 1), reach=round(L1 + L2 + LG, 1), arm_mass_g=round(sum(x['m'] for x in apm), 1), torques=tq,
                          roll_torque_kgcm="< 0.05 (oggetto centrato)", grip_force_N=round(grip_force, 2),
-                         grip_open_mm=round(G_OPEN_MM, 1), grip_cube_deg=round(GRIP_CUBE, 1), grip_cpl=G_CPL, ball_d=BALL_D, grip_ball_deg=round(GRIP_BALL, 1), pick_ball=dict(y=pick_ball[0], grip_abs=pick_ball[1]),
+                         grip_open_mm=round(G_OPEN_MM, 1), grip_cube_deg=round(GRIP_CUBE, 1), grip_cpl=G_CPL, ball_d=BALL_D, grip_ball_deg=round(GRIP_BALL, 1), pick_ball=dict(y=pick_ball[0], grip_abs=pick_ball[1], joints=pick_ball[2], above=pick_ball[3]), ball_c=ball_w, ball_hits=ball_hits, ball_wrap_deg=[round(x, 1) for x in BALL_WRAP], ball_tip_floor=round(tip_floor, 2), ball_lift_mm=pick_ball[4],
                          pick=dict(y=pick[0], grip_abs=pick[1], joints=pick[2]), show=dict(y=show[0], grip_abs=show[1], joints=show[2]),
                          rest=REST, limits=LIM)
     rpm = 180.0; MOT_T = 0.6; Wt = M / 1000 * 9.81; Lc = Y_FRONT - Y_REAR; Bt = 2 * TX
@@ -1184,7 +1305,7 @@ PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "P
          "hubcap": "PLA corallo", "belly_main": "PLA azzurro pastello, apertura dietro sul piatto, supporti", "belly_back": "PLA azzurro pastello, faccia esterna sul piatto",
          "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "PETG, di piatto, supporti sotto la tazza dell'altoparlante, 5 perimetri, 40% gyroid", "shoulder_plate": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid", "neck_bridge": "PETG, ponte sul piatto e sede dei cuscinetti in alto, supporti sotto la piastrina del servo, 5 perimetri", "finger_ball": "TPU 85A, 2 perimetri, 15% gyroid: sfera morbida", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
          "head_shell_main": "PLA azzurro pastello, apertura dietro sul piatto, supporti", "head_shell_back": "PLA azzurro pastello", "visor": "PETG trasparente fumé, 1,2 mm, 100% concentrico, di piatto sul vetro liscio (quella faccia va fuori)", "ear": "PLA corallo",
-         "head_frame": "PETG 100%, piastra frontale sul piatto", "finger": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_tip": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_pad": "TPU 85A, sul piatto (stampa 12 pezzi)", "grip_gear_s": "PETG 100%, modulo 1, 12 denti", "grip_gear_a": "PETG 100%, modulo 1, due settori da 24 denti sullo stesso mozzo", "finger_b": "PETG 100%, di fianco: dito singolo con il settore da 24 denti sul mozzo", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
+         "head_frame": "PETG 100%, piastra frontale sul piatto", "finger": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_tip": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_pad": "TPU 85A, sul piatto (stampa 12 pezzi)", "grip_gear_s": "PETG 100%, modulo 1, 12 denti", "grip_gear_a": "PETG 100%, modulo 1, due settori da 24 denti sullo stesso mozzo", "finger_b": "PETG 100%, di fianco: dito singolo con la fessura per il settore", "grip_gear_b": "PETG 100%, modulo 1, settore da 24 denti (nella fessura del mozzo del dito B)", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
 def pnote(k):
     for c in CHIRAL:
         if k.startswith(c): return ("PETG, piastra sul piatto, 5 perimetri, 40% gyroid" if c == "shoulder_bracket" else
@@ -1217,7 +1338,7 @@ STEPS = [
  ("Testa", ["head_frame", "servo_tilt", "bearing_683", "display", "xiao", "camera", "antenna_ufl", "cable_head", "cable_display", "head_shell_main", "visor", "eye_", "cheek_", "smile", "ear_", "head_shell_back"],
   "Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3×14 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio è una copertura: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fumé con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2", "6 viti M2×8, biadesivo trasparente"),
  ("Pinze e polsi", ["hand_", "servo_grip", "grip_gear", "shaft_grip", "finger_", "cable_hand", "wrist_block", "servo_roll", "roll_horn"],
-  "Pinza a tre dita su una lama, con i due servo affiancati. Avvita la squadretta del servo di rotazione (SCS0009) sotto il ponte del polso con 2 viti M2: il servo sta capovolto e il suo corpo gira insieme alla mano. Le alette del servo di rotazione si avvitano sulle due colonnine della lama (2 viti M2). Lo STS3032 sta coricato accanto: infila il corpo nella finestra della guancia e avvita le due alette sulla guancia (2 viti M2). Sull'uscita va il pignone da 12 denti (vite centrale del servo): sta al centro della mano, appena sopra la lama. Infila i due alberi (tondino M3): l'albero A passa nel primo dito, nel primo supporto, nel settore dentato, nel secondo supporto e nel secondo dito; l'albero B passa nel primo supporto a forcella, nel dito singolo (i denti sono sul suo mozzo) e nel secondo supporto. Fissa dita e settore agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. Il settore A ingrana con il pignone sopra e con il mozzo del dito B di lato: i due lati chiudono insieme e tutti gli ingranaggi stanno al centro, tra le dita. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Il cavo del bus scende dietro il ponte del polso con un'asola che permette ±90° di rotazione.", "per lato: 6 viti M2×6, tondino M3 da 27 mm (albero A) e 18 mm (albero B), 6 viti M1.6×10 + dadi, cianoacrilato"),
+  "Pinza a tre dita su una lama, con i due servo affiancati. Avvita la squadretta del servo di rotazione (SCS0009) sotto il ponte del polso con 2 viti M2: il servo sta capovolto e il suo corpo gira insieme alla mano. Le alette del servo di rotazione si avvitano sulle due colonnine della lama (2 viti M2). Lo STS3032 sta coricato accanto: infila il corpo nella finestra della guancia e avvita le due alette sulla guancia (2 viti M2). Sull'uscita va il pignone da 12 denti (vite centrale del servo): sta al centro della mano, appena sopra la lama. Infila i due alberi (tondino M3): l'albero A passa nel primo dito, nel primo supporto, nel settore dentato, nel secondo supporto e nel secondo dito; l'albero B passa nel primo supporto a forcella, nel dito singolo con il suo settore dentato infilato nella fessura del mozzo, e nel secondo supporto. Fissa dita e settori agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. Il settore A ingrana con il pignone sopra e con il settore B di lato: i due lati chiudono insieme e tutti gli ingranaggi stanno al centro, tra le dita. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Il cavo del bus scende dietro il ponte del polso con un'asola che permette ±90° di rotazione.", "per lato: 6 viti M2×6, tondino M3 da 27 mm (albero A) e 18 mm (albero B), 6 viti M1.6×10 + dadi, cianoacrilato"),
  ("Avambracci e braccia", ["forearm_", "servo_wrist", "horn_wrist", "upper_arm_", "servo_elbow", "horn_elbow", "horn_abd", "cable_arm_fore", "cable_arm_wrist", "cable_arm_upper"],
   "Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5: giunto rigido e senza gioco. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due metà si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due metà si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.", "per lato: 8 viti M2×6, 24 viti M2.5×6"),
  ("Spalle e montaggio braccia", ["horn_shoulder", "shoulder_bracket", "servo_abd", "cable_arm_loop"],
