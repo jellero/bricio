@@ -4510,7 +4510,7 @@
    "cable_"
   ],
   [
-   "Filamento: PLA crema e corallo, PETG crema e grigio, TPU 95A",
+   "Filamento: PLA azzurro pastello e corallo, PETG crema e grigio, TPU 95A",
    1,
    "circa 750 g",
    14.0,
@@ -4523,20 +4523,12 @@
  "cost_eur": 388.0,
  "print_parts": [
   {
-   "stl": "antenna",
-   "qty": 1,
-   "mat": "PLA",
-   "g": 0.4,
-   "part": "antenna",
-   "note": "PLA corallo"
-  },
-  {
    "stl": "belly_back",
    "qty": 1,
    "mat": "PLA",
    "g": 13.2,
    "part": "belly_back",
-   "note": "PLA crema, faccia esterna sul piatto"
+   "note": "PLA azzurro pastello, faccia esterna sul piatto"
   },
   {
    "stl": "belly_badge",
@@ -4552,7 +4544,7 @@
    "mat": "PLA",
    "g": 29.5,
    "part": "belly_main",
-   "note": "PLA crema, apertura dietro sul piatto, supporti"
+   "note": "PLA azzurro pastello, apertura dietro sul piatto, supporti"
   },
   {
    "stl": "core",
@@ -4568,7 +4560,7 @@
    "mat": "PETG",
    "g": 6.4,
    "part": "core_lid_front",
-   "note": "PETG o PLA crema, faccia sopra in basso"
+   "note": "PETG o PLA azzurro pastello, faccia sopra in basso"
   },
   {
    "stl": "core_tray",
@@ -4784,7 +4776,7 @@
    "mat": "PLA",
    "g": 15.4,
    "part": "head_shell_back",
-   "note": "PLA crema"
+   "note": "PLA azzurro pastello"
   },
   {
    "stl": "head_shell_main",
@@ -4792,7 +4784,7 @@
    "mat": "PLA",
    "g": 41.0,
    "part": "head_shell_main",
-   "note": "PLA crema, apertura dietro sul piatto, supporti"
+   "note": "PLA azzurro pastello, apertura dietro sul piatto, supporti"
   },
   {
    "stl": "hubcap",
@@ -5118,7 +5110,6 @@
     "cheek_",
     "smile",
     "ear_",
-    "antenna",
     "head_shell_back"
    ],
    "text": "Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3\u00d714 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio \u00e8 una copertura: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fum\u00e9 con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2",
@@ -6697,10 +6688,6 @@
    "PLA"
   ],
   "ear_R": [
-   "print",
-   "PLA"
-  ],
-  "antenna": [
    "print",
    "PLA"
   ],

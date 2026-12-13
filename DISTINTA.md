@@ -43,21 +43,20 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Altoparlante 28 mm 8 Ω 1 W | 1 | pancia | Ø28 × 5 mm |  | standard | 0.8 |
 | Inserti a caldo M2/M2.5/M3 + viti (M2 × 6 per gli STS3215, M2.5 × 6 per le squadrette) | 110 |  |  |  | standard | 5.5 |
 | Cavo siliconico + connettori JST/Dupont | 1 | vedi tabella cablaggio |  |  |  | 4.0 |
-| Filamento: PLA crema e corallo, PETG crema e grigio, TPU 95A | 1 | circa 750 g |  |  |  | 14.0 |
+| Filamento: PLA azzurro pastello e corallo, PETG crema e grigio, TPU 95A | 1 | circa 750 g |  |  |  | 14.0 |
 | **Totale** | | | | | | **388.0** |
 
 ## Da stampare e da fresare
 
-57 file in `out7/`, 231 pezzi, circa 649 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
+56 file in `out7/`, 230 pezzi, circa 649 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
 
 | File | Q.tà | Materiale | g | Come stamparlo |
 |---|---:|---|---:|---|
-| `antenna.stl` | 1 | PLA | 0.4 | PLA corallo |
-| `belly_back.stl` | 1 | PLA | 13.2 | PLA crema, faccia esterna sul piatto |
+| `belly_back.stl` | 1 | PLA | 13.2 | PLA azzurro pastello, faccia esterna sul piatto |
 | `belly_badge.stl` | 1 | PLA | 0.4 | PLA corallo |
-| `belly_main.stl` | 1 | PLA | 29.5 | PLA crema, apertura dietro sul piatto, supporti |
+| `belly_main.stl` | 1 | PLA | 29.5 | PLA azzurro pastello, apertura dietro sul piatto, supporti |
 | `core.stl` | 1 | PETG | 82.9 | PETG, 4 pareti, 30% gyroid, fondo sul piatto |
-| `core_lid.stl` | 2 | PETG | 6.4 | PETG o PLA crema, faccia sopra in basso |
+| `core_lid.stl` | 2 | PETG | 6.4 | PETG o PLA azzurro pastello, faccia sopra in basso |
 | `core_tray.stl` | 1 | PETG | 4.1 | PETG, piatto |
 | `ear.stl` | 2 | PLA | 2.2 | PLA corallo |
 | `finger_a0.stl` | 2 | PETG | 2.4 |  |
@@ -84,8 +83,8 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `hand_lid_sx.stl` | 1 | PETG | 4.5 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
 | `hand_sx.stl` | 1 | PETG | 13.5 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
 | `head_frame.stl` | 1 | PETG | 14.1 | PETG 100%, piastra frontale sul piatto |
-| `head_shell_back.stl` | 1 | PLA | 15.4 | PLA crema |
-| `head_shell_main.stl` | 1 | PLA | 41.0 | PLA crema, apertura dietro sul piatto, supporti |
+| `head_shell_back.stl` | 1 | PLA | 15.4 | PLA azzurro pastello |
+| `head_shell_main.stl` | 1 | PLA | 41.0 | PLA azzurro pastello, apertura dietro sul piatto, supporti |
 | `hubcap.stl` | 8 | PLA | 0.7 | PLA corallo |
 | `idler.stl` | 6 | PETG | 8.0 | PETG 50%, di fianco |
 | `motor_clamp.stl` | 2 | PETG | 0.6 | PETG 100% |

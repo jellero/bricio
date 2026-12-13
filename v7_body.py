@@ -8,7 +8,7 @@ def add(name, wp, color, group="base", kind="buy", mat=None, mass=None, export=N
     PARTS.append(dict(name=name, shape=sh, color=color, group=group, kind=kind, mat=mat, mass=mass,
                       export=export, check=check and not cable, alpha=alpha, cable=cable))
     return sh
-C_BODY = (0.97, 0.94, 0.88); C_CORAL = (1.0, 0.47, 0.40); C_FRAME = (0.45, 0.47, 0.52); C_TRACK = (0.22, 0.23, 0.26)
+C_BODY = (0.80, 0.89, 0.96); C_CORAL = (1.0, 0.47, 0.40); C_FRAME = (0.45, 0.47, 0.52); C_TRACK = (0.22, 0.23, 0.26)
 C_PCB = (0.11, 0.21, 0.52); C_BLK = (0.08, 0.08, 0.10); C_METAL = (0.72, 0.74, 0.78); C_SERVO = (0.18, 0.37, 0.82)
 C_CELL = (0.83, 0.27, 0.18); C_VISOR = (0.10, 0.11, 0.16); C_WHEEL = (0.74, 0.76, 0.80); C_WHITE = (0.98, 0.98, 0.98)
 C_PINK = (1.0, 0.62, 0.66); C_SERVO2 = (0.10, 0.10, 0.12); C_MINT = (0.55, 0.85, 0.80)
@@ -415,7 +415,6 @@ add("smile", cylY(3.2, yd1, yd1 + 0.3, 0, ZV - 9.0).cut(cylY(2.2, yd1 - 1, yd1 +
 for s, nm in ((1, "L"), (-1, "R")):
     xw = s * HE['w'] / 2
     add(f"ear_{nm}", fil(cylX(10.0, xw - s * 3.0, xw + s * 4.0, HE['yc'], ZV), 1.5).cut(cylX(4.0, xw + s * 2.5, xw + s * 5.0, HE['yc'], ZV)), C_CORAL, group="tilt", kind="print", mat="PLA", export="ear" if s > 0 else None)
-add("antenna", cylZ(1.5, HE['z0'] + HE['h'] - 3, HE['z0'] + HE['h'] + 12, 0, -4).union(sphere(4.0, (0, -4, HE['z0'] + HE['h'] + 15))), C_CORAL, group="tilt", kind="print", mat="PLA")
 
 # ---------------------------------------------------------------- ARMS: shoulder pitch, abduction, elbow, wrist pitch (STS3215, dual horn forks), wrist roll + gripper (SCS0009)
 E_Z = SH['z'] - L1; W_Z = E_Z - L2

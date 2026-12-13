@@ -144,7 +144,7 @@ def add(name, wp, color, group="base", kind="buy", mat=None, mass=None, export=N
     PARTS.append(dict(name=name, shape=sh, color=color, group=group, kind=kind, mat=mat, mass=mass,
                       export=export, check=check and not cable, alpha=alpha, cable=cable))
     return sh
-C_BODY = (0.97, 0.94, 0.88); C_CORAL = (1.0, 0.47, 0.40); C_FRAME = (0.45, 0.47, 0.52); C_TRACK = (0.22, 0.23, 0.26)
+C_BODY = (0.80, 0.89, 0.96); C_CORAL = (1.0, 0.47, 0.40); C_FRAME = (0.45, 0.47, 0.52); C_TRACK = (0.22, 0.23, 0.26)
 C_PCB = (0.11, 0.21, 0.52); C_BLK = (0.08, 0.08, 0.10); C_METAL = (0.72, 0.74, 0.78); C_SERVO = (0.18, 0.37, 0.82)
 C_CELL = (0.83, 0.27, 0.18); C_VISOR = (0.10, 0.11, 0.16); C_WHEEL = (0.74, 0.76, 0.80); C_WHITE = (0.98, 0.98, 0.98)
 C_PINK = (1.0, 0.62, 0.66); C_SERVO2 = (0.10, 0.10, 0.12); C_MINT = (0.55, 0.85, 0.80)
@@ -551,7 +551,6 @@ add("smile", cylY(3.2, yd1, yd1 + 0.3, 0, ZV - 9.0).cut(cylY(2.2, yd1 - 1, yd1 +
 for s, nm in ((1, "L"), (-1, "R")):
     xw = s * HE['w'] / 2
     add(f"ear_{nm}", fil(cylX(10.0, xw - s * 3.0, xw + s * 4.0, HE['yc'], ZV), 1.5).cut(cylX(4.0, xw + s * 2.5, xw + s * 5.0, HE['yc'], ZV)), C_CORAL, group="tilt", kind="print", mat="PLA", export="ear" if s > 0 else None)
-add("antenna", cylZ(1.5, HE['z0'] + HE['h'] - 3, HE['z0'] + HE['h'] + 12, 0, -4).union(sphere(4.0, (0, -4, HE['z0'] + HE['h'] + 15))), C_CORAL, group="tilt", kind="print", mat="PLA")
 
 # ---------------------------------------------------------------- ARMS: shoulder pitch, abduction, elbow, wrist pitch (STS3215, dual horn forks), wrist roll + gripper (SCS0009)
 E_Z = SH['z'] - L1; W_Z = E_Z - L2
@@ -1016,7 +1015,7 @@ POSES = {
 def bb_overlap(a, b):
     A, B = a.BoundingBox(), b.BoundingBox()
     return not (A.xmax < B.xmin or B.xmax < A.xmin or A.ymax < B.ymin or B.ymax < A.ymin or A.zmax < B.zmin or B.zmax < A.zmin)
-ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("grip_gear", "grip_gear"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("antenna", "head_shell"), ("visor", "head_shell"), ("neck_collar", "belly"), ("belly_badge", "belly")]
+ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("grip_gear", "grip_gear"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("visor", "head_shell"), ("neck_collar", "belly"), ("belly_badge", "belly")]
 def allowed(a, b):
     for x, y in ALLOWED:
         if (a.startswith(x) and b.startswith(y)) or (b.startswith(x) and a.startswith(y)): return True
@@ -1162,16 +1161,16 @@ BOM = [
  ("Altoparlante 28 mm 8 Ω 1 W", 1, "pancia", 0.8, "Ø28 × 5 mm", "", "standard", "speaker"),
  ("Inserti a caldo M2/M2.5/M3 + viti (M2 × 6 per gli STS3215, M2.5 × 6 per le squadrette)", 110, "", 0.05, "", "", "standard", "screws"),
  ("Cavo siliconico + connettori JST/Dupont", 1, "vedi tabella cablaggio", 4.0, "", "", "", "cable_"),
- ("Filamento: PLA crema e corallo, PETG crema e grigio, TPU 95A", 1, "circa 750 g", 14.0, "", "", "", ""),
+ ("Filamento: PLA azzurro pastello e corallo, PETG crema e grigio, TPU 95A", 1, "circa 750 g", 14.0, "", "", "", ""),
 ]
 report['bom_buy'] = BOM
 report['cost_eur'] = round(sum(r[1] * r[3] for r in BOM), 0)
-PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "PETG, piatto", "core_lid": "PETG o PLA crema, faccia sopra in basso",
+PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "PETG, piatto", "core_lid": "PETG o PLA azzurro pastello, faccia sopra in basso",
          "motor_clamp": "PETG 100%", "spacer": "PETG 100%", "sprocket": "PETG 50%, di fianco", "idler": "PETG 50%, di fianco", "track_link": "TPU 95A, 4 pareti, a lotti da 25",
-         "hubcap": "PLA corallo", "belly_main": "PLA crema, apertura dietro sul piatto, supporti", "belly_back": "PLA crema, faccia esterna sul piatto",
+         "hubcap": "PLA corallo", "belly_main": "PLA azzurro pastello, apertura dietro sul piatto, supporti", "belly_back": "PLA azzurro pastello, faccia esterna sul piatto",
          "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "PETG, di piatto, supporti sotto la tazza dell'altoparlante, 5 perimetri, 40% gyroid", "shoulder_plate": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid", "neck_bridge": "PETG, ponte sul piatto e sede dei cuscinetti in alto, supporti sotto la piastrina del servo, 5 perimetri", "finger_ball": "TPU 85A, 2 perimetri, 15% gyroid: sfera morbida", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
-         "head_shell_main": "PLA crema, apertura dietro sul piatto, supporti", "head_shell_back": "PLA crema", "visor": "PETG trasparente fumé, 1,2 mm, 100% concentrico, di piatto sul vetro liscio (quella faccia va fuori)", "ear": "PLA corallo",
-         "antenna": "PLA corallo", "head_frame": "PETG 100%, piastra frontale sul piatto", "finger": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_tip": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_pad": "TPU 85A, sul piatto (stampa 12 pezzi)", "hand_lid": "PETG, faccia superiore sul piatto", "grip_gear_s": "PETG 100%, modulo 1, 10 denti", "grip_gear_f": "PETG 100%, modulo 1, 20 denti (stampa 4 pezzi)", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
+         "head_shell_main": "PLA azzurro pastello, apertura dietro sul piatto, supporti", "head_shell_back": "PLA azzurro pastello", "visor": "PETG trasparente fumé, 1,2 mm, 100% concentrico, di piatto sul vetro liscio (quella faccia va fuori)", "ear": "PLA corallo",
+         "head_frame": "PETG 100%, piastra frontale sul piatto", "finger": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_tip": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_pad": "TPU 85A, sul piatto (stampa 12 pezzi)", "hand_lid": "PETG, faccia superiore sul piatto", "grip_gear_s": "PETG 100%, modulo 1, 10 denti", "grip_gear_f": "PETG 100%, modulo 1, 20 denti (stampa 4 pezzi)", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
 def pnote(k):
     for c in CHIRAL:
         if k.startswith(c): return ("PETG, piastra sul piatto, 5 perimetri, 40% gyroid" if c == "shoulder_bracket" else
@@ -1201,7 +1200,7 @@ STEPS = [
   "Interfaccia bus su 4 distanziali M2.5 dentro il coperchio, ESP32-S3 sotto. Due canali half-duplex: UART1 → bus ST (STS3215 e STS3032), UART2 → bus SC (SCS0009). Ogni regolatore alimenta il suo lato. Per braccio bastano 4 fili: V+, GND, DATA-ST, DATA-SC.", "4 distanziali M2.5, 4 viti M2.5"),
  ("Collo", ["pan_horn", "neck_coupler", "neck_tube", "neck_collar", "neck_tblock", "tilt_horn", "tilt_pin", "cable_neck_tube"],
   "Porta il servo collo al centro (posizione 2048) prima di montare la squadretta. Squadretta in alluminio sul servo, flangia sopra con 2 viti M2, tubo infilato dall'alto nei cuscinetti e bloccato nella flangia con un grano M3. I 7 fili passano dalla finestra in basso. Collare sopra la pancia, blocco a T in cima bloccato con l'altro grano M3; inserto a caldo M3 nel lato del blocco per il perno tilt.", "2 viti M2×6, 2 grani M3×4, 1 inserto M3"),
- ("Testa", ["head_frame", "servo_tilt", "bearing_683", "display", "xiao", "camera", "antenna_ufl", "cable_head", "cable_display", "head_shell_main", "visor", "eye_", "cheek_", "smile", "ear_", "antenna", "head_shell_back"],
+ ("Testa", ["head_frame", "servo_tilt", "bearing_683", "display", "xiao", "camera", "antenna_ufl", "cable_head", "cable_display", "head_shell_main", "visor", "eye_", "cheek_", "smile", "ear_", "head_shell_back"],
   "Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3×14 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio è una copertura: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fumé con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2", "6 viti M2×8, biadesivo trasparente"),
  ("Pinze e polsi", ["hand_", "servo_grip", "grip_gear", "shaft_grip", "finger_", "cable_hand", "wrist_block", "servo_roll", "roll_horn"],
   "Pinza a tre dita con un solo servo incassato nel palmo. Lo STS3032 sta coricato nel palmo e si avvita con 2 viti M2 sulle due colonnine accanto alle alette. Sull'uscita va l'ingranaggio da 10 denti (vite centrale del servo). Infila i due alberi (tondino M3, 43 mm) attraverso le pareti: sull'albero A vanno le due dita affiancate e un ingranaggio da 20 denti, sull'albero B il dito singolo e l'altro ingranaggio da 20. Fissa dita e ingranaggi agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. I due ingranaggi grandi ingranano tra loro: i due lati chiudono insieme. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Chiudi con il coperchio (4 viti M2) e avvita il coperchio alla squadretta di rotazione con la vite centrale + 2 viti M2. Il cavo del bus esce dal foro nel coperchio: lascia un'asola che permetta ±90°.", "per lato: 6 viti M2×6, 2 tondini M3 × 43 mm, 6 viti M1.6×10 + dadi, cianoacrilato"),
