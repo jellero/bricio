@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------- registry
 PARTS = []
 DENS = dict(PLA=1.24, PETG=1.27, TPU=1.21, acrylic=1.19, Al=2.70)
-FILL = dict(PLA=0.85, PETG=0.80, TPU=1.0, acrylic=1.0, Al=1.0)
+FILL = dict(PLA=0.85, PETG=1.0, TPU=1.0, acrylic=1.0, Al=1.0)   # every mechanical part (PETG, TPU tracks) printed solid; PLA = shells only
 def add(name, wp, color, group="base", kind="buy", mat=None, mass=None, export=None, check=True, alpha=1.0, cable=False):
     vals = [v for v in wp.vals() if isinstance(v, cq.Shape)] if isinstance(wp, cq.Workplane) else [wp]
     sh = vals[0] if len(vals) == 1 else cq.Compound.makeCompound(vals)
@@ -447,10 +447,10 @@ GS_Y = (GY0 + GY1) / 2                        # grip servo output axis Y
 G_EXT = (gs['fl_span'] - gs['L']) / 2
 GZ1 = WB_BOT - 1.5 - G_EXT; GZ0 = GZ1 - gs['L']   # grip servo along Z: its upper flange tab clears the wrist bridge
 GS_Z = GZ0 + gs['out_off']                    # grip servo output axis Z (output near the lower end)
-GU_OUT = 1.95                                 # grip servo output face along u (output towards -u): the pinion sits at the hand centre
+GU_OUT = 3.7                                 # grip servo output face along u (output towards -u): the pinion sits at the hand centre
 GU_B = GU_OUT + gs['H'] + gs['hump_h']        # grip servo base face
 CH_U = (GU_B - gs['fl_h'] - gs['fl_t'] - 3.0, GU_B - gs['fl_h'] - gs['fl_t'])   # cheek: the grip servo flange screws here
-GG_U = (GU_OUT - 3.7, GU_OUT - 0.2)           # gear plane: the hand centre, between the fingers
+GG_U = (GU_OUT - 7.2, GU_OUT - 0.2)           # gear plane, 7 mm face: the hand centre, between the fingers
 G_RS, G_RF = 6.0, 12.0                        # gear pitch radii: pinion, finger shafts (module 1: 12 teeth and 24-tooth sectors)
 GA_Y = GS_Y                                   # shaft A (2 fingers), right under the pinion
 GB_Y = GA_Y - 2 * G_RF                        # shaft B (1 finger)
@@ -459,12 +459,13 @@ GP_Z = GS_Z - G_RS - G_RF                     # finger shafts Z
 BL_T = 3.0
 BL_TOP = GZ0 - G_EXT - 0.45; BL_BOT = BL_TOP - BL_T   # blade
 F_LP, F_LD, F_T, F_W = 26.0, 22.0, 10.0, 8.5   # phalanx lengths, thickness (Y, at the base), width (u)
-LUG_A = 4.5                                   # the two A fingers sit outside +-LUG_A; two thin supports hold shaft A beside the sector
+F_WB = 12.0                                    # B finger width: its hub carries the 7 mm B sector in a slot
+LUG_A = 6.3                                   # the two A fingers sit outside +-LUG_A; two thin supports hold shaft A beside the sector
 F_U = {"a": (LUG_A + 0.3 + F_W / 2, -(LUG_A + 0.3 + F_W / 2)), "b": (0.0,)}   # finger centres along u
-LUG_B = ((F_W / 2 + 0.3, F_W / 2 + 4.3), (-(F_W / 2 + 4.3), -(F_W / 2 + 0.3)))  # two supports around the B finger
+LUG_B = ((F_WB / 2 + 0.3, F_WB / 2 + 4.3), (-(F_WB / 2 + 4.3), -(F_WB / 2 + 0.3)))  # two supports around the B finger
 BU = (-(LUG_A + 0.3 + F_W + 1.5), max(RU1 + ES_EXT, CH_U[1]) + 0.5)   # blade along u
-BY = (GB_Y - 6.5, max(GY1, GA_Y + 6.0) + 4.5) # blade along Y
-G_OPEN0, G_CPL, G_MAX = 30.0, 0.6, 40.0       # open spread (deg), distal coupling, closing range (deg: contact at 33)
+BY = (GB_Y - 6.5, max(GY1, GA_Y + 6.0) + 8.0) # blade along Y
+G_OPEN0 = float(os.environ.get('G_OPEN0', 85.0)); G_CPL = 0.6; G_MAX = G_OPEN0 + 10.0   # open spread (deg), distal coupling, closing range (deg)
 PAD_T = 1.5
 def finger_face(g, t):                        # inner pad face Y (relative to the grip centre) of side A at distance t along the distal
     p = math.radians(G_OPEN0 - g); q = math.radians(G_OPEN0 - g - G_CPL * g)
@@ -672,17 +673,18 @@ for s, nm in ((1, "L"), (-1, "R")):
     def lug(u0, u1, yy): return box(U(u0), U(u1), yy - 5.0, yy + 5.0, GP_Z, BL_BOT + 0.1).union(cylX(5.0, U(u0), U(u1), yy, GP_Z))
     for u0, u1 in ((GG_U[1] + 0.3, LUG_A), (-LUG_A, GG_U[0] - 0.3)): bl = bl.union(lug(u0, u1, GA_Y))   # the A sector turns between them
     for u0, u1 in LUG_B: bl = bl.union(lug(u0, u1, GB_Y))
-    bl = bl.cut(box(U(GG_U[0] - 0.3), U(GG_U[1] + 0.3), GB_Y + 3.0, GA_Y + 9.2, BL_BOT - 1, BL_TOP + 1))   # slot: the sectors turn through the blade
+    bl = bl.cut(box(U(GG_U[0] - 0.3), U(GG_U[1] + 0.3), GB_Y - 2.0, GA_Y + 12.5, BL_BOT - 1, BL_TOP + 1))   # slot: the sectors turn through the blade
     for yy in (GA_Y, GB_Y): bl = bl.cut(cylX(1.6, U(BU[0] - 1), U(BU[1] + 1), yy, GP_Z))
     keep = [(U(hu), SH['y'], 6.0) for hu in R_HOLES] + [(xc, GA_Y, 11.0), (xc, GB_Y, 11.0), (U((CH_U[0] + CH_U[1]) / 2), GS_Y, 9.0), (xc, SH['y'], 2.0)]
     xa, xb = sorted((U(BU[0] + 2.5), U(BU[1] - 2.5)))
     pk = iso_pockets(xa, xb, BY[0] + 2.5, BY[1] - 2.5, 10.0, 2.4, keep, "XY", BL_BOT - 0.1, BL_TOP + 0.1)   # triangular through-holes
     if pk is not None: bl = bl.cut(pk)
     for side, gy in (("a", GA_Y), ("b", GB_Y)):                                    # pockets under the blade: the finger hubs turn here
-        for uc in F_U[side]: bl = bl.cut(box(U(uc - F_W / 2 - 0.5), U(uc + F_W / 2 + 0.5), gy - 6.5, gy + 6.5, GP_Z, GP_Z + F_T / 2 + 1.1))
+        fw_ = F_W if side == "a" else F_WB
+        for uc in F_U[side]: bl = bl.cut(box(U(uc - fw_ / 2 - 0.5), U(uc + fw_ / 2 + 0.5), gy - 6.5, gy + 6.5, GP_Z, GP_Z + F_T / 2 + 1.1))
     add(f"hand_{nm}", bl, C_BODY, group=G['ro'], kind="print", mat="PETG", export="hand" if s > 0 else None)
     # gears (module 1, 20 deg involute): 12-tooth pinion on the servo (turns 2x the fingers); shaft A carries one piece with two
-    # toothed arcs (up: pinion, in: shaft B); the B finger hub carries its own toothed arc. Only the arcs the stroke uses.
+    # half-moon sectors, full and toothed along the whole stroke (up: pinion, in: shaft B); the B sector sits in a slot of the B finger hub.
     def sector(gy, arcs, phase):
         g_ = cylX(4.0, U(GG_U[0]), U(GG_U[1]), gy, GP_Z)
         for a0, a1 in arcs:
@@ -691,8 +693,8 @@ for s, nm in ((1, "L"), (-1, "R")):
     pin = plate_x(gear_pts(ys, zs, G_RS, 270.0), U(GG_U[0]), U(GG_U[1]))
     add(f"grip_gear_s_{nm}", pin.cut(cylX(2.45, U(GU_OUT - 2.1), U(GG_U[1] + 1), ys, zs)).cut(cylX(1.1, U(GG_U[0] - 1), U(GG_U[1] + 1), ys, zs)),
         C_WHITE, group=G['gs'], kind="print", mat="PETG", export="grip_gear_s" if s > 0 else None)
-    add(f"grip_gear_a_{nm}", sector(GA_Y, ((80.0, 145.0), (170.0, 235.0)), 97.5), C_WHITE, group=G['ga'], kind="print", mat="PETG", export="grip_gear_a" if s > 0 else None)
-    SECT_B = sector(GB_Y, ((-50.0, 20.0),), 0.0)                                  # B sector: sits in a slot of the B finger hub
+    add(f"grip_gear_a_{nm}", sector(GA_Y, ((75.0, 190.0 + G_MAX),), 97.5), C_WHITE, group=G['ga'], kind="print", mat="PETG", export="grip_gear_a" if s > 0 else None)
+    SECT_B = sector(GB_Y, ((-(G_MAX + 10.0), 15.0),), 0.0)                                  # B sector: sits in a slot of the B finger hub
     add(f"grip_gear_b_{nm}", SECT_B, C_WHITE, group=G['gb'], kind="print", mat="PETG", export="grip_gear_b" if s > 0 else None)
     for gk, gy, u_end in (("a", GA_Y, F_U['a'][0] + F_W / 2 + 0.3), ("b", GB_Y, LUG_B[0][1] + 0.3)):
         add(f"shaft_grip_{gk}_{nm}", cylX(1.5, U(-u_end), U(u_end), gy, GP_Z), C_METAL, group=G['g' + gk], mass=1.0, check=False)
@@ -701,7 +703,8 @@ for s, nm in ((1, "L"), (-1, "R")):
     for side, gy, sgn in (("a", GA_Y, 1), ("b", GB_Y, -1)):
         kz = -F_LP
         for k_, uc in enumerate(F_U[side]):
-            u0_, u1_ = uc - F_W / 2, uc + F_W / 2
+            fwd = F_W if side == "a" else F_WB
+            u0_, u1_ = uc - fwd / 2, uc + fwd / 2
             yi_ = -sgn * F_T / 2                                                      # inner face (straight); outer face tapers
             def taper(z0, z1, t0, t1, ua, ub):
                 return plate_x([(yi_, z0), (yi_ + sgn * t0, z0), (yi_ + sgn * t1, z1), (yi_, z1)], X(ua), X(ub))

@@ -22,7 +22,7 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Cuscinetto 683ZZ | 1 | perno tilt | 3 × 7 × 3 mm | ISO | standard | 0.3 |
 | Squadretta in alluminio per STS3032 | 2 | pan e tilt | disco Ø18–20 | denti come lo scanalato dell'STS3032 | da verificare sul servo | 3.0 |
 | Squadretta folle posteriore per STS3215 | 8 | lato opposto all'uscita di ogni STS3215 | disco Ø20, 4 fori a 7 mm dal centro | si avvita sul perno posteriore del servo | inclusa in alcune confezioni: controlla prima di ordinarla | 12.0 |
-| Tondino acciaio Ø3 mm, tagliato a 27 mm e 18 mm | 4 | alberi delle dita: 2 per pinza (A 27 mm, B 18 mm) |  |  | standard | 1.2 |
+| Tondino acciaio Ø3 mm, tagliato a 31 mm e 21 mm | 4 | alberi delle dita: 2 per pinza (A 31 mm, B 21 mm) |  |  | standard | 1.2 |
 | Vite M1.6 × 10 + dado autobloccante | 12 | perni delle falangi in punta: 6 per pinza |  |  | standard | 0.6 |
 | Inserti a caldo in ottone M2.5 × 4 | 6 | pareti delle spalle: 3 per parete, dove si avvitano alla piastra base | Ø esterno 3.5 |  | standard | 0.6 |
 | Epossidica bicomponente 5 minuti | 1 | blocca i 6800ZZ nella loro sede stampata |  |  | standard | 4.0 |
@@ -43,67 +43,67 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Altoparlante 28 mm 8 Ω 1 W | 1 | pancia | Ø28 × 5 mm |  | standard | 0.8 |
 | Inserti a caldo M2/M2.5/M3 + viti (M2 × 6 per gli STS3215, M2.5 × 6 per le squadrette) | 110 |  |  |  | standard | 5.5 |
 | Cavo siliconico + connettori JST/Dupont | 1 | vedi tabella cablaggio |  |  |  | 4.0 |
-| Filamento: PLA azzurro pastello e corallo, PETG crema e grigio, TPU 95A | 1 | circa 750 g |  |  |  | 14.0 |
+| Filamento: PLA azzurro pastello e corallo, PETG crema e grigio, TPU 95A | 1 | circa 850 g (673 g nei pezzi, il resto supporti e prove) |  |  |  | 14.0 |
 | **Totale** | | | | | | **388.0** |
 
 ## Da stampare e da fresare
 
-52 file in `out7/`, 226 pezzi, circa 582 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
+52 file in `out7/`, 226 pezzi, circa 681 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
 
 | File | Q.tà | Materiale | g | Come stamparlo |
 |---|---:|---|---:|---|
 | `belly_back.stl` | 1 | PLA | 13.2 | PLA azzurro pastello, faccia esterna sul piatto |
 | `belly_badge.stl` | 1 | PLA | 0.4 | PLA corallo |
 | `belly_main.stl` | 1 | PLA | 29.5 | PLA azzurro pastello, apertura dietro sul piatto, supporti |
-| `core.stl` | 1 | PETG | 82.9 | PETG, 4 pareti, 30% gyroid, fondo sul piatto |
-| `core_lid.stl` | 2 | PETG | 6.4 | PETG o PLA azzurro pastello, faccia sopra in basso |
-| `core_tray.stl` | 1 | PETG | 4.1 | PETG, piatto |
+| `core.stl` | 1 | PETG | 103.6 | PETG 100%, fondo sul piatto |
+| `core_lid.stl` | 2 | PETG | 8.0 | PETG o PLA azzurro pastello, faccia sopra in basso |
+| `core_tray.stl` | 1 | PETG | 5.2 | PETG 100%, piatto |
 | `ear.stl` | 2 | PLA | 2.2 | PLA corallo |
-| `finger_a0.stl` | 2 | PETG | 2.4 |  |
-| `finger_a1.stl` | 2 | PETG | 2.4 |  |
-| `finger_b0.stl` | 2 | PETG | 2.0 |  |
+| `finger_a0.stl` | 2 | PETG | 3.0 |  |
+| `finger_a1.stl` | 2 | PETG | 3.0 |  |
+| `finger_b0.stl` | 2 | PETG | 3.2 |  |
 | `finger_pad_a0d.stl` | 2 | TPU | 0.2 |  |
 | `finger_pad_a0p.stl` | 2 | TPU | 0.2 |  |
 | `finger_pad_a1d.stl` | 2 | TPU | 0.2 |  |
 | `finger_pad_a1p.stl` | 2 | TPU | 0.2 |  |
-| `finger_pad_b0d.stl` | 2 | TPU | 0.2 |  |
-| `finger_pad_b0p.stl` | 2 | TPU | 0.2 |  |
-| `finger_tip_a0.stl` | 2 | PETG | 1.3 |  |
-| `finger_tip_a1.stl` | 2 | PETG | 1.3 |  |
-| `finger_tip_b0.stl` | 2 | PETG | 1.3 |  |
-| `forearm_hb_dx.stl` | 1 | PETG | 5.6 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `forearm_hb_sx.stl` | 1 | PETG | 5.6 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `forearm_hf_dx.stl` | 1 | PETG | 5.6 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `forearm_hf_sx.stl` | 1 | PETG | 5.6 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `grip_gear_a.stl` | 2 | PETG | 0.7 | PETG 100%, modulo 1, due settori da 24 denti sullo stesso mozzo |
-| `grip_gear_b.stl` | 2 | PETG | 0.4 | PETG 100%, modulo 1, settore da 24 denti (nella fessura del mozzo del dito B) |
-| `grip_gear_s.stl` | 2 | PETG | 0.3 | PETG 100%, modulo 1, 12 denti |
-| `hand_dx.stl` | 1 | PETG | 6.7 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
-| `hand_sx.stl` | 1 | PETG | 6.8 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
-| `head_frame.stl` | 1 | PETG | 14.1 | PETG 100%, piastra frontale sul piatto |
+| `finger_pad_b0d.stl` | 2 | TPU | 0.3 |  |
+| `finger_pad_b0p.stl` | 2 | TPU | 0.3 |  |
+| `finger_tip_a0.stl` | 2 | PETG | 1.6 |  |
+| `finger_tip_a1.stl` | 2 | PETG | 1.6 |  |
+| `finger_tip_b0.stl` | 2 | PETG | 2.5 |  |
+| `forearm_hb_dx.stl` | 1 | PETG | 7.0 | PETG 100%, piano di taglio sul piatto |
+| `forearm_hb_sx.stl` | 1 | PETG | 7.0 | PETG 100%, piano di taglio sul piatto |
+| `forearm_hf_dx.stl` | 1 | PETG | 7.0 | PETG 100%, piano di taglio sul piatto |
+| `forearm_hf_sx.stl` | 1 | PETG | 7.0 | PETG 100%, piano di taglio sul piatto |
+| `grip_gear_a.stl` | 2 | PETG | 2.3 | PETG 100%, modulo 1, mezza luna piena dentata (passo da 24 denti), 7 mm |
+| `grip_gear_b.stl` | 2 | PETG | 1.6 | PETG 100%, modulo 1, settore pieno dentato (passo da 24 denti), 7 mm, nella fessura del mozzo del dito B |
+| `grip_gear_s.stl` | 2 | PETG | 0.9 | PETG 100%, modulo 1, 12 denti, 7 mm |
+| `hand_dx.stl` | 1 | PETG | 8.6 | PETG 100%, bordo inferiore sul piatto |
+| `hand_sx.stl` | 1 | PETG | 8.6 | PETG 100%, bordo inferiore sul piatto |
+| `head_frame.stl` | 1 | PETG | 17.6 | PETG 100%, piastra frontale sul piatto |
 | `head_shell_back.stl` | 1 | PLA | 15.4 | PLA azzurro pastello |
 | `head_shell_main.stl` | 1 | PLA | 41.0 | PLA azzurro pastello, apertura dietro sul piatto, supporti |
 | `hubcap.stl` | 8 | PLA | 0.7 | PLA corallo |
-| `idler.stl` | 6 | PETG | 8.0 | PETG 50%, di fianco |
-| `motor_clamp.stl` | 2 | PETG | 0.6 | PETG 100% |
-| `neck_bridge.stl` | 1 | PETG | 4.9 | PETG, ponte sul piatto e sede dei cuscinetti in alto, supporti sotto la piastrina del servo, 5 perimetri |
+| `idler.stl` | 6 | PETG | 10.0 | PETG 100%, di fianco |
+| `motor_clamp.stl` | 2 | PETG | 0.7 | PETG 100% |
+| `neck_bridge.stl` | 1 | PETG | 6.2 | PETG 100%, ponte sul piatto e sede dei cuscinetti in alto, supporti sotto la piastrina del servo |
 | `neck_collar.stl` | 1 | PLA | 1.8 | PLA corallo |
-| `neck_coupler.stl` | 1 | PETG | 0.5 | PETG 100% |
-| `neck_tblock.stl` | 1 | PETG | 1.6 | PETG 100% |
-| `shoulder_bracket_dx.stl` | 1 | PETG | 20.1 | PETG, piastra sul piatto, 5 perimetri, 40% gyroid |
-| `shoulder_bracket_sx.stl` | 1 | PETG | 20.1 | PETG, piastra sul piatto, 5 perimetri, 40% gyroid |
-| `shoulder_plate.stl` | 2 | PETG | 3.9 | PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid |
+| `neck_coupler.stl` | 1 | PETG | 0.7 | PETG 100% |
+| `neck_tblock.stl` | 1 | PETG | 2.0 | PETG 100% |
+| `shoulder_bracket_dx.stl` | 1 | PETG | 25.2 | PETG 100%, piastra sul piatto |
+| `shoulder_bracket_sx.stl` | 1 | PETG | 25.2 | PETG 100%, piastra sul piatto |
+| `shoulder_plate.stl` | 2 | PETG | 4.9 | PETG 100%, di fianco con la faccia liscia sul piatto |
 | `spacer.stl` | 6 | PETG | 0.1 | PETG 100% |
-| `sprocket.stl` | 2 | PETG | 9.2 | PETG 50%, di fianco |
-| `torso_plate.stl` | 1 | PETG | 19.6 | PETG, di piatto, supporti sotto la tazza dell'altoparlante, 5 perimetri, 40% gyroid |
-| `track_link.stl` | 138 | TPU | 0.8 | TPU 95A, 4 pareti, a lotti da 25 |
-| `upper_arm_hb_dx.stl` | 1 | PETG | 5.8 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `upper_arm_hb_sx.stl` | 1 | PETG | 5.8 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `upper_arm_hf_dx.stl` | 1 | PETG | 5.8 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `upper_arm_hf_sx.stl` | 1 | PETG | 5.8 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `visor_acrylic.stl` | 1 | PETG | 4.4 |  |
-| `wrist_block_dx.stl` | 1 | PETG | 6.7 | PETG, piano di taglio sul piatto, 4 pareti 40% |
-| `wrist_block_sx.stl` | 1 | PETG | 6.7 | PETG, piano di taglio sul piatto, 4 pareti 40% |
+| `sprocket.stl` | 2 | PETG | 11.5 | PETG 100%, di fianco |
+| `torso_plate.stl` | 1 | PETG | 24.5 | PETG 100%, di piatto, supporti sotto la tazza dell'altoparlante |
+| `track_link.stl` | 138 | TPU | 0.8 | TPU 95A 100%, a lotti da 25 |
+| `upper_arm_hb_dx.stl` | 1 | PETG | 7.2 | PETG 100%, piano di taglio sul piatto |
+| `upper_arm_hb_sx.stl` | 1 | PETG | 7.2 | PETG 100%, piano di taglio sul piatto |
+| `upper_arm_hf_dx.stl` | 1 | PETG | 7.2 | PETG 100%, piano di taglio sul piatto |
+| `upper_arm_hf_sx.stl` | 1 | PETG | 7.2 | PETG 100%, piano di taglio sul piatto |
+| `visor_acrylic.stl` | 1 | PETG | 5.4 |  |
+| `wrist_block_dx.stl` | 1 | PETG | 8.4 | PETG 100%, piano di taglio sul piatto |
+| `wrist_block_sx.stl` | 1 | PETG | 8.4 | PETG 100%, piano di taglio sul piatto |
 
 ## Montaggio
 
@@ -171,7 +171,7 @@ Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla gua
 
 Pinza a tre dita su una lama, con i due servo affiancati. Avvita la squadretta del servo di rotazione (SCS0009) sotto il ponte del polso con 2 viti M2: il servo sta capovolto e il suo corpo gira insieme alla mano. Le alette del servo di rotazione si avvitano sulle due colonnine della lama (2 viti M2). Lo STS3032 sta coricato accanto: infila il corpo nella finestra della guancia e avvita le due alette sulla guancia (2 viti M2). Sull'uscita va il pignone da 12 denti (vite centrale del servo): sta al centro della mano, appena sopra la lama. Infila i due alberi (tondino M3): l'albero A passa nel primo dito, nel primo supporto, nel settore dentato, nel secondo supporto e nel secondo dito; l'albero B passa nel primo supporto a forcella, nel dito singolo con il suo settore dentato infilato nella fessura del mozzo, e nel secondo supporto. Fissa dita e settori agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. Il settore A ingrana con il pignone sopra e con il settore B di lato: i due lati chiudono insieme e tutti gli ingranaggi stanno al centro, tra le dita. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Il cavo del bus scende dietro il ponte del polso con un'asola che permette ±90° di rotazione.
 
-*Viteria:* per lato: 6 viti M2×6, tondino M3 da 27 mm (albero A) e 18 mm (albero B), 6 viti M1.6×10 + dadi, cianoacrilato
+*Viteria:* per lato: 6 viti M2×6, tondino M3 da 31 mm (albero A) e 21 mm (albero B), 6 viti M1.6×10 + dadi, cianoacrilato
 
 ### 12. Avambracci e braccia
 
