@@ -436,22 +436,23 @@ ES_EXT = (es['fl_span'] - es['L']) / 2        # flange overhang at each end
 ES_HOLE = es['hp'] / 2                        # flange holes +- from the body centre (official drawing: 28.4 mm)
 Z_RB = Z_RO - ES_TOP                          # roll servo base (lowest face)
 Z_RF = Z_RB + es['fl_h']                      # roll servo flange underside: two posts of the blade hold it
-RU0, RU1 = -(es['L'] - es['out_off']), es['out_off']   # roll body along u = s*(x - X_AB), output end towards +u
+RU0, RU1 = -es['out_off'], es['L'] - es['out_off']   # roll body along u = s*(x - X_AB), output end towards -u
 R_HOLES = ((RU0 + RU1) / 2 - ES_HOLE, (RU0 + RU1) / 2 + ES_HOLE)
 # 3-finger adaptive gripper on a blade: STS3032 lying beside the roll servo (output along +u); a 12-tooth pinion on its output drives a
 # 24-tooth gear on shaft A (2 fingers on one central support); shaft A meshes 1:1 with shaft B (1 finger between two supports).
 # Each finger: proximal + distal phalanx (distal curls with the proximal, ratio G_CPL); TPU pads on the inner faces.
 gs = P['gs']
-GY0 = SH['y'] + es['W'] / 2 + 0.3; GY1 = GY0 + gs['W']   # grip servo beside the roll servo (+Y)
+GY0 = SH['y'] + es['W'] / 2 + 0.5; GY1 = GY0 + gs['W']   # grip servo beside the roll servo (+Y)
 GS_Y = (GY0 + GY1) / 2                        # grip servo output axis Y
 G_EXT = (gs['fl_span'] - gs['L']) / 2
 GZ1 = WB_BOT - 1.5 - G_EXT; GZ0 = GZ1 - gs['L']   # grip servo along Z: its upper flange tab clears the wrist bridge
 GS_Z = GZ0 + gs['out_off']                    # grip servo output axis Z (output near the lower end)
-CH_U = (13.6, 16.6)                           # cheek: grip servo flange + shaft bearings
-GU0 = CH_U[0] - gs['fl_h'] - gs['fl_t']       # grip servo base face along u: its flange lands on the cheek
-GU_OUT = GU0 + gs['H'] + gs['hump_h']
-GG_U = (GU_OUT + 0.2, GU_OUT + 3.7)           # gear plane
-G_RS, G_RF = 6.0, 12.0                        # gear pitch radii: pinion, finger shafts (module 1: 12 and 24 teeth)
+GU_OUT = -15.1                                # grip servo output face along u (output towards -u, over the gears)
+GU_B = GU_OUT + gs['H'] + gs['hump_h']        # grip servo base face
+CH_U = (GU_B - gs['fl_h'] - gs['fl_t'] - 3.0, GU_B - gs['fl_h'] - gs['fl_t'])   # cheek: the grip servo flange screws here
+GG_U = (GU_OUT - 3.7, GU_OUT - 0.2)           # gear plane: under the blade, beyond the A1 finger, hidden by the end plate
+EP_U = (GG_U[0] - 3.3, GG_U[0] - 0.3)         # end plate: shaft ends + gear cover
+G_RS, G_RF = 6.0, 12.0                        # gear pitch radii: pinion, finger shafts (module 1: 12 teeth and 24-tooth sectors)
 GA_Y = GS_Y                                   # shaft A (2 fingers), right under the pinion
 GB_Y = GA_Y - 2 * G_RF                        # shaft B (1 finger)
 GC_Y = (GA_Y + GB_Y) / 2                      # grip centre Y (0.4 mm from the roll axis)
@@ -462,9 +463,9 @@ F_LP, F_LD, F_T, F_W = 26.0, 22.0, 10.0, 8.5   # phalanx lengths, thickness (Y, 
 LUG_A = 4.5                                   # central support of the two A fingers (half width)
 F_U = {"a": (LUG_A + 0.3 + F_W / 2, -(LUG_A + 0.3 + F_W / 2)), "b": (0.0,)}   # finger centres along u
 LUG_B = ((F_W / 2 + 0.3, F_W / 2 + 4.3), (-(F_W / 2 + 4.3), -(F_W / 2 + 0.3)))  # two supports around the B finger
-BU = (R_HOLES[0] - 4.5, CH_U[1])              # blade along u
+BU = (EP_U[0], RU1 + ES_EXT + 0.5)           # blade along u
 BY = (GB_Y - 6.5, max(GY1, GA_Y + 6.0) + 1.0) # blade along Y
-G_OPEN0, G_CPL, G_MAX = 30.0, 0.6, 50.0       # open spread (deg), distal coupling, closing range (deg)
+G_OPEN0, G_CPL, G_MAX = 30.0, 0.6, 40.0       # open spread (deg), distal coupling, closing range (deg: contact at 33)
 PAD_T = 1.5
 def finger_face(g, t):                        # inner pad face Y (relative to the grip centre) of side A at distance t along the distal
     p = math.radians(G_OPEN0 - g); q = math.radians(G_OPEN0 - g - G_CPL * g)
@@ -566,7 +567,18 @@ for s, nm in ((1, "L"), (-1, "R")):
     for sx, l in ((s, st['holes_f'][1]), (-s, st['holes_b'][1])):                  # elbow servo: 2 screws per side through the walls
         for dy in (-st['hw'], st['hw']): ua = ua.cut(cylX(1.1, xc + sx * ST_T, xc + sx * (ARM_WX + 1), SH['y'] + dy, E_Z + l))
     ua = ua.cut(box(xc - 9.0, xc + 9.0, SH['y'] - 5.0, SH['y'] + 5.0, UA_TOP - ARM_WALL - 1, UA_TOP + 1))   # cable pass
-    add(f"upper_arm_{nm}", fil(ua, 0.8, "|Y"), C_BODY, group=G['ab'], kind="print", mat="PETG", export="upper_arm" if s > 0 else None)
+    ua = fil(ua, 0.8, "|Y")
+    # triangular through-holes: the two legs (normal to Y) and the two walls beside the elbow servo (normal to X)
+    for sy in (-1, 1):
+        ya, yb = sorted((SH['y'] + sy * (HORN_F - 0.1), SH['y'] + sy * (ARM_WY + 0.1)))
+        pk = iso_pockets(xc - ARM_WX + 1.6, xc + ARM_WX - 1.6, UA_BOT + 1.6, UA_TOP - 1.0, 8.0, 2.0, [(xc, SH['z'], 14.0)], "XZ", ya, yb)
+        if pk is not None: ua = ua.cut(pk)
+    for sx, l in ((s, st['holes_f'][1]), (-s, st['holes_b'][1])):
+        xa, xb = sorted((xc + sx * (ST_T + 0.2), xc + sx * (ARM_WX + 0.1)))
+        kc = [(SH['y'] + dy, E_Z + l, 2.6) for dy in (-st['hw'], st['hw'])] + [(SH['y'], UA_TOP, 5.5)]
+        pk = iso_pockets(SH['y'] - HORN_F + 1.1, SH['y'] + HORN_F - 1.1, UA_BOT + 1.6, UA_TOP - 1.6, 8.0, 2.0, kc, "YZ", xa, xb)
+        if pk is not None: ua = ua.cut(pk)
+    add(f"upper_arm_{nm}", ua, C_BODY, group=G['ab'], kind="print", mat="PETG", export="upper_arm" if s > 0 else None)
     b_, hf_, hb_ = st_parts((xc, SH['y'], E_Z), (s, 0, 0), (0, 0, 1))         # elbow: axis X, body up inside the upper arm
     add(f"servo_elbow_sts3215_{nm}", b_, C_SERVO2, group=G['ab'], mass=55.0)
     add(f"horn_elbow_{nm}", hf_, C_METAL, group=G['el'], mass=3.0, check=False)
@@ -580,6 +592,16 @@ for s, nm in ((1, "L"), (-1, "R")):
     for sx, l in ((s, st['holes_f'][1]), (-s, st['holes_b'][1])):
         for dy in (-st['hw'], st['hw']): fa = fa.cut(cylX(1.1, xc + sx * ST_T, xc + sx * (ARM_WX + 1), SH['y'] + dy, W_Z + l))
     fa = fa.cut(box(xc - 9.0, xc + 9.0, SH['y'] - 5.0, SH['y'] + 5.0, FA_TOP - ARM_WALL - 1, FA_TOP + 1))
+    # triangular through-holes: the walls beside the wrist servo (normal to X) and the front/back walls (normal to Y)
+    for sx, l in ((s, st['holes_f'][1]), (-s, st['holes_b'][1])):
+        xa, xb = sorted((xc + sx * (ST_T + 0.2), xc + sx * (ARM_WX + 0.1)))
+        kc = [(SH['y'] + dy, W_Z + l, 2.6) for dy in (-st['hw'], st['hw'])]
+        pk = iso_pockets(SH['y'] - FA_WY + 1.6, SH['y'] + FA_WY - 1.6, FA_BOT + 1.6, FA_TOP - 1.6, 8.0, 2.0, kc, "YZ", xa, xb)
+        if pk is not None: fa = fa.cut(pk)
+    for sy in (-1, 1):
+        ya, yb = sorted((SH['y'] + sy * (FA_WY - ARM_WALL - 0.1), SH['y'] + sy * (FA_WY + 0.1)))
+        pk = iso_pockets(xc - ARM_WX + 1.6, xc + ARM_WX - 1.6, FA_BOT + 1.6, FA_TOP - 1.6, 8.0, 2.0, [], "XZ", ya, yb)
+        if pk is not None: fa = fa.cut(pk)
     add(f"forearm_{nm}", fa, C_BODY, group=G['el'], kind="print", mat="PETG", export="forearm" if s > 0 else None)
     b_, hf_, hb_ = st_parts((xc, SH['y'], W_Z), (s, 0, 0), (0, 0, 1))         # wrist pitch: axis X, body up inside the forearm
     add(f"servo_wrist_sts3215_{nm}", b_, C_SERVO2, group=G['el'], mass=55.0)
@@ -602,49 +624,63 @@ for s, nm in ((1, "L"), (-1, "R")):
     add(f"roll_horn_{nm}", cylZ(6.0, WB_BOT - RH_T, WB_BOT - 0.02, xc, SH['y']), C_WHITE, group=G['wr'], mass=0.3, check=False)
     # roll servo (ro), upside down: output in the horn, body turns with the hand, flange tabs on two posts of the blade
     rs = box(U(RU0), U(RU1), SH['y'] - es['W'] / 2, SH['y'] + es['W'] / 2, Z_RB, Z_RB + es['H'])
-    rs = rs.union(box(U(RU1 - es['hump_l']), U(RU1), SH['y'] - es['W'] / 2, SH['y'] + es['W'] / 2, Z_RB + es['H'] - 0.01, Z_RO))
+    rs = rs.union(box(U(RU0), U(RU0 + es['hump_l']), SH['y'] - es['W'] / 2, SH['y'] + es['W'] / 2, Z_RB + es['H'] - 0.01, Z_RO))
     rs = rs.union(cylZ(2.0, Z_RO - 0.01, Z_RO + es['spl'] - 0.6, xc, SH['y']))
     rs = rs.union(box(U(RU0 - ES_EXT), U(RU1 + ES_EXT), SH['y'] - es['W'] / 2, SH['y'] + es['W'] / 2, Z_RF, Z_RF + es['fl_t']))
     for hu in R_HOLES: rs = rs.cut(cylZ(0.9, Z_RF - 1, Z_RF + 3, U(hu), SH['y']))
     add(f"servo_roll_{nm}", rs, C_SERVO2, group=G['ro'], mass=13.0)
-    # grip servo (ro): STS3032 lying beside it, output along +u, flange screwed to the cheek
+    # grip servo (ro): STS3032 lying beside it, output towards -u over the hidden gears, flange screwed to the cheek
     X = U; zs, ys = GS_Z, GS_Y
-    sv = box(U(GU0), U(GU0 + gs['H']), GY0, GY1, GZ0, GZ1)
-    sv = sv.union(box(U(GU0 + gs['H'] - 0.01), U(GU_OUT), GY0, GY1, GZ0, GZ0 + gs['hump_l']))
-    sv = sv.union(cylX(2.4, U(GU_OUT - 0.01), U(GU_OUT + 2.0), ys, zs))
-    gzc = (GZ0 + GZ1) / 2; ghz = (gzc - gs['hp'] / 2, gzc + gs['hp'] / 2); uf = GU0 + gs['fl_h']
-    fl = box(U(uf), U(uf + gs['fl_t']), GY0, GY1, GZ0 - G_EXT, GZ1 + G_EXT)
-    for hz in ghz: fl = fl.cut(cylX(0.9, U(uf - 1), U(CH_U[0] + 1), ys, hz))
+    sv = box(U(GU_OUT + gs['hump_h']), U(GU_B), GY0, GY1, GZ0, GZ1)
+    sv = sv.union(box(U(GU_OUT), U(GU_OUT + gs['hump_h'] + 0.01), GY0, GY1, GZ0, GZ0 + gs['hump_l']))
+    sv = sv.union(cylX(2.4, U(GU_OUT - 2.0), U(GU_OUT + 0.01), ys, zs))
+    gzc = (GZ0 + GZ1) / 2; ghz = (gzc - gs['hp'] / 2, gzc + gs['hp'] / 2); uf = GU_B - gs['fl_h']
+    fl = box(U(uf - gs['fl_t']), U(uf), GY0, GY1, GZ0 - G_EXT, GZ1 + G_EXT)
+    for hz in ghz: fl = fl.cut(cylX(0.9, U(CH_U[0] - 1), U(uf + 1), ys, hz))
     add(f"servo_grip_sts3032_{nm}", sv.union(fl), C_SERVO2, group=G['ro'], mass=20.0)
-    # blade (ro): one printed piece: the plate, 2 posts for the roll servo, the cheek, 1 support for the A pair, 2 for the B finger
+    # blade (ro): one printed piece: the plate, 2 posts for the roll servo, the cheek, the end plate over the gears,
+    # 1 central support for the A pair, 2 supports for the B finger
     bl = fil(box(U(BU[0]), U(BU[1]), BY[0], BY[1], BL_BOT, BL_TOP), 6.0, "|Z")
+    RUC = (RU0 + RU1) / 2
     for hu in R_HOLES:
-        u0, u1 = (RU0 - ES_EXT, RU0 - 0.2) if hu < 0 else (RU1 + 0.2, RU1 + ES_EXT)
+        u0, u1 = (RU0 - ES_EXT, RU0 - 0.2) if hu < RUC else (RU1 + 0.2, RU1 + ES_EXT)
         bl = bl.union(box(U(u0), U(u1), SH['y'] - 4.0, SH['y'] + 4.0, BL_TOP - 0.1, Z_RF - 0.02))
         bl = bl.cut(cylZ(0.8, Z_RF - 8, Z_RF + 1, U(hu), SH['y']))
-    ck = box(U(CH_U[0]), U(CH_U[1]), GY0 - 2.6, GY1 + 2.6, BL_BOT, GZ1 + G_EXT - 0.3)
+    ck = box(U(CH_U[0]), U(CH_U[1]), GY0 - 0.2, GY1 + 2.6, BL_TOP - 0.1, GZ1 + G_EXT - 0.3)
     ck = ck.cut(box(U(CH_U[0] - 1), U(CH_U[1] + 1), GY0 - 0.25, GY1 + 0.25, GZ0 - 0.25, GZ1 + 0.25))   # the servo body passes
     for hz in ghz: ck = ck.cut(cylX(0.8, U(CH_U[0] - 1), U(CH_U[1] + 1), ys, hz))
-    for yy in (GA_Y, GB_Y): ck = ck.union(box(U(CH_U[0]), U(CH_U[1]), yy - 5.0, yy + 5.0, GP_Z, BL_BOT + 0.1)).union(cylX(5.0, U(CH_U[0]), U(CH_U[1]), yy, GP_Z))
     bl = bl.union(fil(ck, 1.0, "|X"))
+    # gear carter under the blade: closed on every side, the sectors stay hidden; the pinion sits tight against its servo
+    ep_lo = GP_Z - 10.5
+    hs = fil(box(U(EP_U[0]), U(GG_U[1] + 1.5), BY[0], BY[1], ep_lo, BL_BOT + 0.1), 5.0, "|X")   # closed on the finger side too
+    hs = hs.cut(box(U(EP_U[1]), U(GG_U[1] + 0.3), BY[0] + 1.2, BY[1] - 1.2, ep_lo + 1.2, BL_BOT + 0.5))
     def lug(u0, u1, yy): return box(U(u0), U(u1), yy - 5.0, yy + 5.0, GP_Z, BL_BOT + 0.1).union(cylX(5.0, U(u0), U(u1), yy, GP_Z))
     bl = bl.union(lug(-LUG_A, LUG_A, GA_Y))
     for u0, u1 in LUG_B: bl = bl.union(lug(u0, u1, GB_Y))
-    for yy in (GA_Y, GB_Y): bl = bl.cut(cylX(1.6, U(BU[0] - 30), U(CH_U[1] + 1), yy, GP_Z))
-    keep = [(U(hu), SH['y'], 6.0) for hu in R_HOLES] + [(xc, GA_Y, 7.5), (xc, GB_Y, 11.0), (U(CH_U[0]), GS_Y, 9.0), (xc, SH['y'], 2.0)]
-    xa, xb = sorted((U(BU[0] + 2.5), U(CH_U[0] - 2.0)))
+    bl = bl.cut(box(U(GG_U[0] - 0.4), U(GG_U[1] + 0.3), BY[0] + 1.2, BY[1] - 1.2, BL_BOT - 1, BL_TOP + 1))   # the sectors swing through here
+    bl = bl.union(hs)
+    for yy in (GA_Y, GB_Y): bl = bl.cut(cylX(1.6, U(BU[0] - 1), U(BU[1] + 1), yy, GP_Z))
+    keep = [(U(hu), SH['y'], 6.0) for hu in R_HOLES] + [(xc, GA_Y, 7.5), (xc, GB_Y, 11.0), (U((CH_U[0] + CH_U[1]) / 2), GS_Y, 9.0), (xc, SH['y'], 2.0)]
+    xa, xb = sorted((U(GG_U[1] + 2.5), U(BU[1] - 2.5)))
     pk = iso_pockets(xa, xb, BY[0] + 2.5, BY[1] - 2.5, 10.0, 2.4, keep, "XY", BL_BOT - 0.1, BL_TOP + 0.1)   # triangular through-holes
     if pk is not None: bl = bl.cut(pk)
     for side, gy in (("a", GA_Y), ("b", GB_Y)):                                    # pockets under the blade: the finger hubs turn here
         for uc in F_U[side]: bl = bl.cut(box(U(uc - F_W / 2 - 0.5), U(uc + F_W / 2 + 0.5), gy - 6.5, gy + 6.5, GP_Z, GP_Z + F_T / 2 + 1.1))
     add(f"hand_{nm}", bl, C_BODY, group=G['ro'], kind="print", mat="PETG", export="hand" if s > 0 else None)
-    add(f"grip_gear_s_{nm}", cylX(G_RS + 1.0, U(GG_U[0]), U(GG_U[1]), ys, zs).cut(cylX(2.45, U(GG_U[0] - 1), U(GU_OUT + 2.1), ys, zs)).cut(cylX(1.1, U(GG_U[0] - 1), U(GG_U[1] + 1), ys, zs)),
+    # gears (module 1): 12-tooth pinion on the servo; shaft A carries one piece with two toothed arcs (up: pinion, in: shaft B),
+    # shaft B one toothed arc: 24-tooth pitch circles, only the arcs the 40 deg stroke uses (+ 6 deg each end)
+    def sector(gy, arcs):
+        g_ = cylX(4.0, U(GG_U[0]), U(GG_U[1]), gy, GP_Z)
+        for a0, a1 in arcs:
+            pts = [(gy, GP_Z)] + [(gy + (G_RF + 1.0) * math.cos(math.radians(a)), GP_Z + (G_RF + 1.0) * math.sin(math.radians(a))) for a in [a0 + (a1 - a0) * k / 16 for k in range(17)]]
+            g_ = g_.union(plate_x(pts, U(GG_U[0]), U(GG_U[1])))
+        return g_.cut(cylX(1.55, U(GG_U[0] - 1), U(GG_U[1] + 1), gy, GP_Z))
+    add(f"grip_gear_s_{nm}", cylX(G_RS + 1.0, U(GG_U[0]), U(GG_U[1]), ys, zs).cut(cylX(2.45, U(GU_OUT - 2.1), U(GG_U[1] + 1), ys, zs)).cut(cylX(1.1, U(GG_U[0] - 1), U(GG_U[1] + 1), ys, zs)),
         C_WHITE, group=G['ro'], kind="print", mat="PETG", export="grip_gear_s" if s > 0 else None)
-    for gk, gy in (("ga", GA_Y), ("gb", GB_Y)):
-        add(f"grip_gear_{gk[1]}_{nm}", cylX(G_RF + 1.0, U(GG_U[0]), U(GG_U[1]), gy, GP_Z).cut(cylX(1.55, U(GG_U[0] - 1), U(GG_U[1] + 1), gy, GP_Z)),
-            C_WHITE, group=G[gk], kind="print", mat="PETG", export="grip_gear_f" if (s > 0 and gk == "ga") else None)
-        u_end = (F_U['a'][1] - F_W / 2 - 1.0) if gk == "ga" else (LUG_B[1][0] - 1.0)
-        add(f"shaft_grip_{gk[1]}_{nm}", cylX(1.5, U(u_end), U(GG_U[1] + 0.5), gy, GP_Z), C_METAL, group=G[gk], mass=1.5, check=False)
+    add(f"grip_gear_a_{nm}", sector(GA_Y, ((84.0, 96.0 + G_MAX), (174.0, 186.0 + G_MAX))), C_WHITE, group=G['ga'], kind="print", mat="PETG", export="grip_gear_a" if s > 0 else None)
+    add(f"grip_gear_b_{nm}", sector(GB_Y, ((-6.0 - G_MAX, 6.0),)), C_WHITE, group=G['gb'], kind="print", mat="PETG", export="grip_gear_b" if s > 0 else None)
+    for gk, gy, u_end in (("a", GA_Y, F_U['a'][0] + F_W / 2 + 0.6), ("b", GB_Y, LUG_B[0][1] + 0.6)):
+        add(f"shaft_grip_{gk}_{nm}", cylX(1.5, U(EP_U[0] + 0.3), U(u_end), gy, GP_Z), C_METAL, group=G['g' + gk], mass=1.5, check=False)
     # fingers: built pointing down in the shaft frame, then spread by G_OPEN0 (A towards +Y, B towards -Y)
     def rot(w, ang, py, pz): return w.rotate((0, 0, 0), (1, 0, 0), ang).translate((0, py, pz))
     for side, gy, sgn in (("a", GA_Y, 1), ("b", GB_Y, -1)):
@@ -688,8 +724,8 @@ for s, nm in ((1, "L"), (-1, "R")):
     cable(f"cable_arm_upper_{nm}", [(s * (X_AB - 6.0), SH['y'] - 15.6, SH['z'] - 18), (s * (X_AB - 6.0), SH['y'] - 15.6, E_Z + 20), (s * (X_AB - 17.4), SH['y'] - 9.0, E_Z + 14)], 1.2, "blu", group=f"ab{nm}", conductors="catena ST + SC (4 fili)", awg=24)
     cable(f"cable_arm_fore_{nm}", [(s * (X_AB - 17.4), SH['y'] - 16.5, E_Z - 6), (s * (X_AB - 12.0), SH['y'] - 16.5, E_Z - 22), (s * (X_AB - 12.0), SH['y'] - 16.5, FA_BOT + 2), (s * (X_AB - 17.4), SH['y'] - 9.0, W_Z + 14)], 1.1, "blu", group=f"el{nm}", conductors="catena ST + SC (4 fili)", awg=24)
     cable(f"cable_arm_wrist_{nm}", [(s * (X_AB - 17.4), SH['y'] - 9.0, W_Z + 12), (s * (X_AB - 17.4), SH['y'] - 14.0, W_Z), (s * (X_AB - 10.0), SH['y'] - 14.0, WB_TOP), (s * (X_AB - 10.0), SH['y'] - 14.0, WB_BOT - 1.0)], 0.6, "blu", group=f"wr{nm}", conductors="bus ST + SC polso -> rotazione", awg=28)
-    cable(f"cable_hand_loop_{nm}", [(s * (X_AB - 10.0), SH['y'] - 14.0, WB_BOT - 1.0), (s * (X_AB - 10.0), SH['y'] - 14.0, Z_RB + 6.0), (s * (X_AB + RU0 + 2.0), SH['y'] - 7.0, Z_RB + 3.0)], 0.6, "blu", group=f"wr{nm}", conductors="anello bus (rotazione ±90°)", awg=28)
-    cable(f"cable_hand_{nm}", [(s * (X_AB + RU0 + 2.0), SH['y'] - 6.6, Z_RB + 2.0), (s * (X_AB + RU0 + 2.0), SH['y'] - 6.6, BL_TOP + 1.5), (s * (X_AB + GU0 - 1.5), GS_Y, BL_TOP + 1.5), (s * (X_AB + GU0 - 1.5), GS_Y, GZ0 + 4.0)], 0.6, "blu", group=f"ro{nm}", conductors="bus ST -> servo pinza", awg=28)
+    cable(f"cable_hand_loop_{nm}", [(s * (X_AB - 10.0), SH['y'] - 14.0, WB_BOT - 1.0), (s * (X_AB - 10.0), SH['y'] - 14.0, Z_RB + 6.0), (s * (X_AB + RU1 - 2.0), SH['y'] - 7.0, Z_RB + 3.0)], 0.6, "blu", group=f"wr{nm}", conductors="anello bus (rotazione ±90°)", awg=28)
+    cable(f"cable_hand_{nm}", [(s * (X_AB + RU1 - 2.0), SH['y'] - 6.6, Z_RB + 2.0), (s * (X_AB + RU1 - 2.0), SH['y'] - 6.6, BL_TOP + 1.5), (s * (X_AB + GU_B + 1.5), GS_Y, BL_TOP + 1.5), (s * (X_AB + GU_B + 1.5), GS_Y, GZ0 + 4.0)], 0.6, "blu", group=f"ro{nm}", conductors="bus ST -> servo pinza", awg=28)
 cable("cable_neck_base", [(-12, YBK + 5.5, 98), (-6, -14, 101), (-1, 6.5, 73.5 + DZ)], 1.6, "wht", conductors="5V 6V GND GND TX RX DATA-ST", awg=28)
 cable("cable_neck_tube", [(0, 0, Z_PAN_OUT + 7.5), (0, 0, TUBE_TOP - 0.5)], 1.7, "wht", group="pan", conductors="7 fili Ø0.9 mm nel tubo Ø8", awg=28)
 cable("cable_head", [(0, -3, Z_TILT + 6), (0, -12, ZV - 4), (0, -6, ZV + 22), (0, 4, ZV + 23.8)], 1.4, "wht", group="tilt", conductors="alimentazione + UART + tilt", awg=28)

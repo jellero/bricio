@@ -14,7 +14,7 @@
   ],
   "presa": [
    "finger_tip_b0_L",
-   -5.2
+   -5.1
   ],
   "presa_ruotata": [
    "finger_tip_a1_L",
@@ -2541,21 +2541,21 @@
   {
    "n": "upper_arm_hb_L",
    "g": "abL",
-   "m": 6.0,
+   "m": 5.79,
    "c": [
-    68.5,
-    -1.81,
-    83.41
+    68.6,
+    -1.71,
+    83.76
    ]
   },
   {
    "n": "upper_arm_hf_L",
    "g": "abL",
-   "m": 6.0,
+   "m": 5.77,
    "c": [
-    68.5,
-    30.01,
-    83.41
+    68.53,
+    29.97,
+    83.8
    ]
   },
   {
@@ -2591,21 +2591,21 @@
   {
    "n": "forearm_hb_L",
    "g": "elL",
-   "m": 6.34,
+   "m": 5.61,
    "c": [
-    68.5,
-    5.15,
-    24.2
+    68.65,
+    5.34,
+    25.34
    ]
   },
   {
    "n": "forearm_hf_L",
    "g": "elL",
-   "m": 6.34,
+   "m": 5.58,
    "c": [
-    68.5,
-    23.05,
-    24.2
+    68.58,
+    22.82,
+    25.38
    ]
   },
   {
@@ -2663,7 +2663,7 @@
    "g": "roL",
    "m": 13.0,
    "c": [
-    63.3,
+    73.7,
     14.1,
     -47.29
    ]
@@ -2673,19 +2673,19 @@
    "g": "roL",
    "m": 20.0,
    "c": [
-    76.3,
-    26.5,
+    67.3,
+    26.7,
     -50.69
    ]
   },
   {
    "n": "hand_L",
    "g": "roL",
-   "m": 8.12,
+   "m": 9.93,
    "c": [
-    67.67,
-    15.64,
-    -65.06
+    65.18,
+    15.49,
+    -68.2
    ]
   },
   {
@@ -2693,19 +2693,29 @@
    "g": "roL",
    "m": 0.5,
    "c": [
-    92.2,
-    26.5,
+    51.4,
+    26.7,
     -56.31
    ]
   },
   {
    "n": "grip_gear_a_L",
    "g": "gaL",
-   "m": 1.86,
+   "m": 0.65,
    "c": [
-    92.15,
-    26.5,
-    -74.31
+    51.45,
+    22.3,
+    -72.26
+   ]
+  },
+  {
+   "n": "grip_gear_b_L",
+   "g": "gbL",
+   "m": 0.4,
+   "c": [
+    51.45,
+    7.92,
+    -76.21
    ]
   },
   {
@@ -2713,18 +2723,8 @@
    "g": "gaL",
    "m": 1.5,
    "c": [
-    74.3,
-    26.5,
-    -74.31
-   ]
-  },
-  {
-   "n": "grip_gear_b_L",
-   "g": "gbL",
-   "m": 1.86,
-   "c": [
-    92.15,
-    2.5,
+    64.55,
+    26.7,
     -74.31
    ]
   },
@@ -2733,8 +2733,8 @@
    "g": "gbL",
    "m": 1.5,
    "c": [
-    76.68,
-    2.5,
+    62.18,
+    2.7,
     -74.31
    ]
   },
@@ -2744,7 +2744,7 @@
    "m": 2.38,
    "c": [
     77.55,
-    31.41,
+    31.61,
     -83.29
    ]
   },
@@ -2754,7 +2754,7 @@
    "m": 1.3,
    "c": [
     77.55,
-    43.65,
+    43.85,
     -106.27
    ]
   },
@@ -2764,7 +2764,7 @@
    "m": 0.18,
    "c": [
     77.55,
-    28.27,
+    28.47,
     -88.87
    ]
   },
@@ -2774,7 +2774,7 @@
    "m": 0.17,
    "c": [
     77.55,
-    40.72,
+    40.92,
     -110.44
    ]
   },
@@ -2784,7 +2784,7 @@
    "m": 2.38,
    "c": [
     59.45,
-    31.41,
+    31.61,
     -83.29
    ]
   },
@@ -2794,7 +2794,7 @@
    "m": 1.3,
    "c": [
     59.45,
-    43.65,
+    43.85,
     -106.27
    ]
   },
@@ -2804,7 +2804,7 @@
    "m": 0.18,
    "c": [
     59.45,
-    28.27,
+    28.47,
     -88.87
    ]
   },
@@ -2814,7 +2814,7 @@
    "m": 0.17,
    "c": [
     59.45,
-    40.72,
+    40.92,
     -110.44
    ]
   },
@@ -2824,7 +2824,7 @@
    "m": 2.38,
    "c": [
     68.5,
-    -2.41,
+    -2.21,
     -83.29
    ]
   },
@@ -2834,7 +2834,7 @@
    "m": 1.3,
    "c": [
     68.5,
-    -14.65,
+    -14.45,
     -106.27
    ]
   },
@@ -2844,7 +2844,7 @@
    "m": 0.18,
    "c": [
     68.5,
-    0.73,
+    0.93,
     -88.87
    ]
   },
@@ -2854,7 +2854,7 @@
    "m": 0.17,
    "c": [
     68.5,
-    -11.72,
+    -11.52,
     -110.44
    ]
   },
@@ -2921,21 +2921,21 @@
   {
    "n": "upper_arm_hb_R",
    "g": "abR",
-   "m": 6.0,
+   "m": 5.79,
    "c": [
-    -68.5,
-    -1.81,
-    83.41
+    -68.53,
+    -1.71,
+    83.76
    ]
   },
   {
    "n": "upper_arm_hf_R",
    "g": "abR",
-   "m": 6.0,
+   "m": 5.77,
    "c": [
-    -68.5,
-    30.01,
-    83.41
+    -68.47,
+    29.97,
+    83.8
    ]
   },
   {
@@ -2971,21 +2971,21 @@
   {
    "n": "forearm_hb_R",
    "g": "elR",
-   "m": 6.34,
+   "m": 5.61,
    "c": [
-    -68.5,
-    5.15,
-    24.2
+    -68.49,
+    5.34,
+    25.34
    ]
   },
   {
    "n": "forearm_hf_R",
    "g": "elR",
-   "m": 6.34,
+   "m": 5.58,
    "c": [
-    -68.5,
-    23.05,
-    24.2
+    -68.42,
+    22.82,
+    25.38
    ]
   },
   {
@@ -3043,7 +3043,7 @@
    "g": "roR",
    "m": 13.0,
    "c": [
-    -63.3,
+    -73.7,
     14.1,
     -47.29
    ]
@@ -3053,19 +3053,19 @@
    "g": "roR",
    "m": 20.0,
    "c": [
-    -76.3,
-    26.5,
+    -67.3,
+    26.7,
     -50.69
    ]
   },
   {
    "n": "hand_R",
    "g": "roR",
-   "m": 8.12,
+   "m": 9.86,
    "c": [
-    -67.71,
-    15.61,
-    -65.05
+    -65.07,
+    15.54,
+    -68.2
    ]
   },
   {
@@ -3073,19 +3073,29 @@
    "g": "roR",
    "m": 0.5,
    "c": [
-    -92.2,
-    26.5,
+    -51.4,
+    26.7,
     -56.31
    ]
   },
   {
    "n": "grip_gear_a_R",
    "g": "gaR",
-   "m": 1.86,
+   "m": 0.65,
    "c": [
-    -92.15,
-    26.5,
-    -74.31
+    -51.45,
+    22.3,
+    -72.26
+   ]
+  },
+  {
+   "n": "grip_gear_b_R",
+   "g": "gbR",
+   "m": 0.4,
+   "c": [
+    -51.45,
+    7.92,
+    -76.21
    ]
   },
   {
@@ -3093,18 +3103,8 @@
    "g": "gaR",
    "m": 1.5,
    "c": [
-    -74.3,
-    26.5,
-    -74.31
-   ]
-  },
-  {
-   "n": "grip_gear_b_R",
-   "g": "gbR",
-   "m": 1.86,
-   "c": [
-    -92.15,
-    2.5,
+    -64.55,
+    26.7,
     -74.31
    ]
   },
@@ -3113,8 +3113,8 @@
    "g": "gbR",
    "m": 1.5,
    "c": [
-    -76.67,
-    2.5,
+    -62.18,
+    2.7,
     -74.31
    ]
   },
@@ -3124,7 +3124,7 @@
    "m": 2.38,
    "c": [
     -77.55,
-    31.41,
+    31.61,
     -83.29
    ]
   },
@@ -3134,7 +3134,7 @@
    "m": 1.3,
    "c": [
     -77.55,
-    43.65,
+    43.85,
     -106.27
    ]
   },
@@ -3144,7 +3144,7 @@
    "m": 0.18,
    "c": [
     -77.55,
-    28.27,
+    28.47,
     -88.87
    ]
   },
@@ -3154,7 +3154,7 @@
    "m": 0.17,
    "c": [
     -77.55,
-    40.72,
+    40.92,
     -110.44
    ]
   },
@@ -3164,7 +3164,7 @@
    "m": 2.38,
    "c": [
     -59.45,
-    31.41,
+    31.61,
     -83.29
    ]
   },
@@ -3174,7 +3174,7 @@
    "m": 1.3,
    "c": [
     -59.45,
-    43.65,
+    43.85,
     -106.27
    ]
   },
@@ -3184,7 +3184,7 @@
    "m": 0.18,
    "c": [
     -59.45,
-    28.27,
+    28.47,
     -88.87
    ]
   },
@@ -3194,7 +3194,7 @@
    "m": 0.17,
    "c": [
     -59.45,
-    40.72,
+    40.92,
     -110.44
    ]
   },
@@ -3204,7 +3204,7 @@
    "m": 2.38,
    "c": [
     -68.5,
-    -2.41,
+    -2.21,
     -83.29
    ]
   },
@@ -3214,7 +3214,7 @@
    "m": 1.3,
    "c": [
     -68.5,
-    -14.65,
+    -14.45,
     -106.27
    ]
   },
@@ -3224,7 +3224,7 @@
    "m": 0.18,
    "c": [
     -68.5,
-    0.73,
+    0.93,
     -88.87
    ]
   },
@@ -3234,7 +3234,7 @@
    "m": 0.17,
    "c": [
     -68.5,
-    -11.72,
+    -11.52,
     -110.44
    ]
   },
@@ -3361,11 +3361,11 @@
   {
    "n": "cable_hand_loop_L",
    "g": "wrL",
-   "m": 0.06,
+   "m": 0.1,
    "c": [
-    57.66,
-    1.21,
-    -47.1
+    65.7,
+    2.09,
+    -50.0
    ]
   },
   {
@@ -3373,9 +3373,9 @@
    "g": "roL",
    "m": 0.08,
    "c": [
-    57.66,
-    16.91,
-    -63.75
+    82.61,
+    17.0,
+    -63.67
    ]
   },
   {
@@ -3431,11 +3431,11 @@
   {
    "n": "cable_hand_loop_R",
    "g": "wrR",
-   "m": 0.06,
+   "m": 0.1,
    "c": [
-    -57.66,
-    1.21,
-    -47.1
+    -65.7,
+    2.09,
+    -50.0
    ]
   },
   {
@@ -3443,9 +3443,9 @@
    "g": "roR",
    "m": 0.08,
    "c": [
-    -57.66,
-    16.91,
-    -63.75
+    -82.61,
+    17.0,
+    -63.67
    ]
   },
   {
@@ -3490,11 +3490,11 @@
   }
  ],
  "mass": {
-  "total": 1572.3,
+  "total": 1566.7,
   "breakdown": [
    [
     "arms",
-    704.5
+    698.8
    ],
    [
     "cell",
@@ -3562,7 +3562,7 @@
    ],
    [
     "cable",
-    9.7
+    9.8
    ],
    [
     "shoulder",
@@ -3668,30 +3668,30 @@
    "riposo": {
     "cog": [
      0.2,
-     13.9,
-     96.0
+     13.8,
+     97.5
     ],
-    "forward": 25.6,
-    "backward": 37.6,
-    "side": 32.1
+    "forward": 25.4,
+    "backward": 37.1,
+    "side": 31.7
    },
    "presa": {
     "cog": [
      0.2,
-     24.9,
+     24.7,
      78.4
     ],
-    "forward": 24.1,
-    "backward": 47.3,
+    "forward": 24.3,
+    "backward": 47.2,
     "side": 37.5
    },
    "presa_2x50g": {
     "cog": [
      0.2,
-     33.8,
-     74.5
+     33.6,
+     74.4
     ],
-    "forward": 19.4,
+    "forward": 19.5,
     "backward": 51.5,
     "side": 39.0
    },
@@ -3708,32 +3708,32 @@
    "mostra_2x50g": {
     "cog": [
      0.2,
-     29.5,
-     88.6
+     29.4,
+     88.5
     ],
-    "forward": 19.0,
+    "forward": 19.1,
     "backward": 45.3,
     "side": 34.2
    },
    "braccia_su": {
     "cog": [
      0.2,
-     20.2,
-     97.6
+     19.9,
+     97.4
     ],
-    "forward": 22.2,
+    "forward": 22.4,
     "backward": 39.4,
     "side": 31.7
    },
    "braccia_aperte": {
     "cog": [
-     0.2,
+     0.3,
      3.0,
-     81.5
+     81.2
     ],
-    "forward": 34.9,
-    "backward": 37.7,
-    "side": 36.5
+    "forward": 35.1,
+    "backward": 37.8,
+    "side": 36.6
    }
   }
  },
@@ -3743,37 +3743,37 @@
   "L2": 56.0,
   "LG": 98.9,
   "reach": 210.9,
-  "arm_mass_g": 298.7,
+  "arm_mass_g": 295.9,
   "torques": {
    "sh": {
-    "empty": 1.964,
-    "g50": 3.019,
+    "empty": 1.938,
+    "g50": 2.992,
     "servo": 16.5,
     "margin50": 5.5,
-    "max_obj_2x": 298.0,
-    "max_obj_cont": 215.0
+    "max_obj_2x": 299.0,
+    "max_obj_cont": 216.0
    },
    "ab": {
-    "empty": 2.063,
-    "g50": 3.118,
+    "empty": 2.037,
+    "g50": 3.091,
     "servo": 16.5,
     "margin50": 5.3,
-    "max_obj_2x": 293.0,
-    "max_obj_cont": 210.0
+    "max_obj_2x": 295.0,
+    "max_obj_cont": 212.0
    },
    "el": {
-    "empty": 0.988,
-    "g50": 1.762,
+    "empty": 0.975,
+    "g50": 1.75,
     "servo": 16.5,
     "margin50": 9.4,
-    "max_obj_2x": 469.0,
-    "max_obj_cont": 356.0
+    "max_obj_2x": 470.0,
+    "max_obj_cont": 357.0
    },
    "wr": {
-    "empty": 0.316,
-    "g50": 0.811,
+    "empty": 0.312,
+    "g50": 0.807,
     "servo": 16.5,
-    "margin50": 20.4,
+    "margin50": 20.5,
     "max_obj_2x": 802.0,
     "max_obj_cont": 625.0
    }
@@ -3808,9 +3808,9 @@
    ]
   },
   "rest": [
-   96,
-   94,
-   -18
+   104,
+   84,
+   -16
   ],
   "limits": {
    "sh": [
@@ -3835,7 +3835,7 @@
    ],
    "g": [
     0,
-    50.0
+    40.0
    ]
   }
  },
@@ -3845,7 +3845,7 @@
   "track_links": 69,
   "wheelbase": 120.0,
   "track_gauge": 85.0,
-  "pivot_turn_torque_per_motor_kgcm": 0.498,
+  "pivot_turn_torque_per_motor_kgcm": 0.496,
   "n20_rated_torque_kgcm": 0.6,
   "motor": "N20 1:150 HP 6 V con encoder (stallo \u22482.4 kg\u00b7cm)",
   "track_width": 36.0,
@@ -3985,14 +3985,14 @@
   },
   {
    "name": "cable_hand_loop_L",
-   "length_mm": 29,
+   "length_mm": 46,
    "conductors": "anello bus (rotazione \u00b190\u00b0)",
    "awg": 28,
    "group": "wrL"
   },
   {
    "name": "cable_hand_L",
-   "length_mm": 37,
+   "length_mm": 35,
    "conductors": "bus ST -> servo pinza",
    "awg": 28,
    "group": "roL"
@@ -4034,14 +4034,14 @@
   },
   {
    "name": "cable_hand_loop_R",
-   "length_mm": 29,
+   "length_mm": 46,
    "conductors": "anello bus (rotazione \u00b190\u00b0)",
    "awg": 28,
    "group": "wrR"
   },
   {
    "name": "cable_hand_R",
-   "length_mm": 37,
+   "length_mm": 35,
    "conductors": "bus ST -> servo pinza",
    "awg": 28,
    "group": "roR"
@@ -4237,9 +4237,9 @@
    "horn_elbow_idler"
   ],
   [
-   "Tondino acciaio \u00d83 mm, tagliato a 41 mm e 36 mm",
+   "Tondino acciaio \u00d83 mm, tagliato a 36 mm e 31 mm",
    4,
-   "alberi delle dita: 2 per pinza (A 41 mm, B 36 mm)",
+   "alberi delle dita: 2 per pinza (A 36 mm, B 31 mm)",
    0.3,
    "",
    "",
@@ -4615,7 +4615,7 @@
    "stl": "forearm_hb_dx",
    "qty": 1,
    "mat": "PETG",
-   "g": 6.3,
+   "g": 5.6,
    "part": "forearm_hb_R",
    "note": "PETG, piano di taglio sul piatto, 4 pareti 40%"
   },
@@ -4623,7 +4623,7 @@
    "stl": "forearm_hb_sx",
    "qty": 1,
    "mat": "PETG",
-   "g": 6.3,
+   "g": 5.6,
    "part": "forearm_hb_L",
    "note": "PETG, piano di taglio sul piatto, 4 pareti 40%"
   },
@@ -4631,7 +4631,7 @@
    "stl": "forearm_hf_dx",
    "qty": 1,
    "mat": "PETG",
-   "g": 6.3,
+   "g": 5.6,
    "part": "forearm_hf_R",
    "note": "PETG, piano di taglio sul piatto, 4 pareti 40%"
   },
@@ -4639,7 +4639,7 @@
    "stl": "forearm_hf_sx",
    "qty": 1,
    "mat": "PETG",
-   "g": 6.3,
+   "g": 5.6,
    "part": "forearm_hf_L",
    "note": "PETG, piano di taglio sul piatto, 4 pareti 40%"
   },
@@ -4647,17 +4647,17 @@
    "stl": "grip_gear_a",
    "qty": 2,
    "mat": "PETG",
-   "g": 1.9,
+   "g": 0.6,
    "part": "grip_gear_a_L",
-   "note": ""
+   "note": "PETG 100%, modulo 1, due settori da 24 denti sullo stesso mozzo"
   },
   {
    "stl": "grip_gear_b",
    "qty": 2,
    "mat": "PETG",
-   "g": 1.9,
+   "g": 0.4,
    "part": "grip_gear_b_L",
-   "note": ""
+   "note": "PETG 100%, modulo 1, settore da 24 denti"
   },
   {
    "stl": "grip_gear_s",
@@ -4671,7 +4671,7 @@
    "stl": "hand_dx",
    "qty": 1,
    "mat": "PETG",
-   "g": 8.1,
+   "g": 9.9,
    "part": "hand_R",
    "note": "PETG, bordo inferiore sul piatto, 5 perimetri 40%"
   },
@@ -4679,7 +4679,7 @@
    "stl": "hand_sx",
    "qty": 1,
    "mat": "PETG",
-   "g": 8.1,
+   "g": 9.9,
    "part": "hand_L",
    "note": "PETG, bordo inferiore sul piatto, 5 perimetri 40%"
   },
@@ -4823,7 +4823,7 @@
    "stl": "upper_arm_hb_dx",
    "qty": 1,
    "mat": "PETG",
-   "g": 6.0,
+   "g": 5.8,
    "part": "upper_arm_hb_R",
    "note": "PETG, piano di taglio sul piatto, 4 pareti 40%"
   },
@@ -4831,7 +4831,7 @@
    "stl": "upper_arm_hb_sx",
    "qty": 1,
    "mat": "PETG",
-   "g": 6.0,
+   "g": 5.8,
    "part": "upper_arm_hb_L",
    "note": "PETG, piano di taglio sul piatto, 4 pareti 40%"
   },
@@ -4839,7 +4839,7 @@
    "stl": "upper_arm_hf_dx",
    "qty": 1,
    "mat": "PETG",
-   "g": 6.0,
+   "g": 5.8,
    "part": "upper_arm_hf_R",
    "note": "PETG, piano di taglio sul piatto, 4 pareti 40%"
   },
@@ -4847,7 +4847,7 @@
    "stl": "upper_arm_hf_sx",
    "qty": 1,
    "mat": "PETG",
-   "g": 6.0,
+   "g": 5.8,
    "part": "upper_arm_hf_L",
    "note": "PETG, piano di taglio sul piatto, 4 pareti 40%"
   },
@@ -5033,8 +5033,8 @@
     "servo_roll",
     "roll_horn"
    ],
-   "text": "Pinza a tre dita su una lama, con i due servo affiancati. Avvita la squadretta del servo di rotazione (SCS0009) sotto il ponte del polso con 2 viti M2: il servo sta capovolto e il suo corpo gira insieme alla mano. Le alette del servo di rotazione si avvitano sulle due colonnine della lama (2 viti M2). Lo STS3032 sta coricato accanto: infila il corpo nella finestra della guancia e avvita le due alette sulla guancia (2 viti M2). Sull'uscita va il pignone da 12 denti (vite centrale del servo). Infila i due alberi (tondino M3): l'albero A passa nel supporto centrale e nella guancia, con un dito per lato e la ruota da 24 denti in fondo; l'albero B passa nei due supporti a forcella e nella guancia, con il dito singolo in mezzo e l'altra ruota da 24. Fissa dita e ruote agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. Le due ruote ingranano tra loro: i due lati chiudono insieme. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Il cavo del bus scende dietro il ponte del polso con un'asola che permette \u00b190\u00b0 di rotazione.",
-   "hw": "per lato: 6 viti M2\u00d76, tondino M3 da 41 mm (albero A) e 36 mm (albero B), 6 viti M1.6\u00d710 + dadi, cianoacrilato"
+   "text": "Pinza a tre dita su una lama, con i due servo affiancati. Avvita la squadretta del servo di rotazione (SCS0009) sotto il ponte del polso con 2 viti M2: il servo sta capovolto e il suo corpo gira insieme alla mano. Le alette del servo di rotazione si avvitano sulle due colonnine della lama (2 viti M2). Lo STS3032 sta coricato accanto: infila il corpo nella finestra della guancia e avvita le due alette sulla guancia (2 viti M2). Sull'uscita va il pignone da 12 denti (vite centrale del servo), appena sopra la lama. Infila i due alberi (tondino M3) dalla parete esterna del carter: l'albero A porta il settore doppio e un dito, passa nel supporto centrale e porta l'altro dito; l'albero B porta il settore singolo e passa nei due supporti a forcella con il dito in mezzo. Fissa dita e settori agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. Il settore A ingrana con il pignone sopra e con il settore B di lato: i due lati chiudono insieme e gli ingranaggi restano nascosti sotto le dita. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Il cavo del bus scende dietro il ponte del polso con un'asola che permette \u00b190\u00b0 di rotazione.",
+   "hw": "per lato: 6 viti M2\u00d76, tondino M3 da 36 mm (albero A) e 31 mm (albero B), 6 viti M1.6\u00d710 + dadi, cianoacrilato"
   },
   {
    "title": "Avambracci e braccia",
@@ -5167,7 +5167,7 @@
    "parent": "roL",
    "pivot": [
     0,
-    26.5,
+    26.7,
     -74.30615146914104
    ],
    "axis": [
@@ -5180,7 +5180,7 @@
    "parent": "roL",
    "pivot": [
     0,
-    2.5,
+    2.6999999999999993,
     -74.30615146914104
    ],
    "axis": [
@@ -5193,7 +5193,7 @@
    "parent": "gaL",
    "pivot": [
     0,
-    39.066987298107776,
+    39.26698729810778,
     -97.07281196753645
    ],
    "axis": [
@@ -5206,7 +5206,7 @@
    "parent": "gbL",
    "pivot": [
     0,
-    -10.06698729810778,
+    -9.86698729810778,
     -97.07281196753645
    ],
    "axis": [
@@ -5284,7 +5284,7 @@
    "parent": "roR",
    "pivot": [
     0,
-    26.5,
+    26.7,
     -74.30615146914104
    ],
    "axis": [
@@ -5297,7 +5297,7 @@
    "parent": "roR",
    "pivot": [
     0,
-    2.5,
+    2.6999999999999993,
     -74.30615146914104
    ],
    "axis": [
@@ -5310,7 +5310,7 @@
    "parent": "gaR",
    "pivot": [
     0,
-    39.066987298107776,
+    39.26698729810778,
     -97.07281196753645
    ],
    "axis": [
@@ -5323,7 +5323,7 @@
    "parent": "gbR",
    "pivot": [
     0,
-    -10.06698729810778,
+    -9.86698729810778,
     -97.07281196753645
    ],
    "axis": [
@@ -5337,19 +5337,19 @@
   "riposo": {
    "pan": 0,
    "tilt": 0,
-   "shL": 96,
+   "shL": 104,
    "abL": 0.0,
-   "elL": 94,
-   "wrL": -18,
+   "elL": 84,
+   "wrL": -16,
    "roL": 0.0,
    "gaL": 8,
    "gbL": -8,
    "daL": 4.8,
    "dbL": -4.8,
-   "shR": 96,
+   "shR": 104,
    "abR": 0.0,
-   "elR": 94,
-   "wrR": -18,
+   "elR": 84,
+   "wrR": -16,
    "roR": -0.0,
    "gaR": 8,
    "gbR": -8,
@@ -5447,10 +5447,10 @@
   "saluta": {
    "pan": 25,
    "tilt": 12,
-   "shL": 96,
+   "shL": 104,
    "abL": 0.0,
-   "elL": 94,
-   "wrL": -18,
+   "elL": 84,
+   "wrL": -16,
    "roL": 0,
    "gaL": 8,
    "gbL": -8,
@@ -5469,10 +5469,10 @@
   "saluta2": {
    "pan": 25,
    "tilt": 12,
-   "shL": 96,
+   "shL": 104,
    "abL": 0.0,
-   "elL": 94,
-   "wrL": -18,
+   "elL": 84,
+   "wrL": -16,
    "roL": 0,
    "gaL": 8,
    "gbL": -8,
@@ -5557,19 +5557,19 @@
   "testa_su": {
    "pan": 90,
    "tilt": 20,
-   "shL": 96,
+   "shL": 104,
    "abL": 0.0,
-   "elL": 94,
-   "wrL": -18,
+   "elL": 84,
+   "wrL": -16,
    "roL": 0.0,
    "gaL": 8,
    "gbL": -8,
    "daL": 4.8,
    "dbL": -4.8,
-   "shR": 96,
+   "shR": 104,
    "abR": 0.0,
-   "elR": 94,
-   "wrR": -18,
+   "elR": 84,
+   "wrR": -16,
    "roR": -0.0,
    "gaR": 8,
    "gbR": -8,
@@ -5579,19 +5579,19 @@
   "testa_giu": {
    "pan": -90,
    "tilt": -20,
-   "shL": 96,
+   "shL": 104,
    "abL": 0.0,
-   "elL": 94,
-   "wrL": -18,
+   "elL": 84,
+   "wrL": -16,
    "roL": 0.0,
    "gaL": 8,
    "gbL": -8,
    "daL": 4.8,
    "dbL": -4.8,
-   "shR": 96,
+   "shR": 104,
    "abR": 0.0,
-   "elR": 94,
-   "wrR": -18,
+   "elR": 84,
+   "wrR": -16,
    "roR": -0.0,
    "gaR": 8,
    "gbR": -8,
@@ -6688,13 +6688,13 @@
    "print",
    "PETG"
   ],
-  "shaft_grip_a_L": [
-   "buy",
-   ""
-  ],
   "grip_gear_b_L": [
    "print",
    "PETG"
+  ],
+  "shaft_grip_a_L": [
+   "buy",
+   ""
   ],
   "shaft_grip_b_L": [
    "buy",
@@ -6840,13 +6840,13 @@
    "print",
    "PETG"
   ],
-  "shaft_grip_a_R": [
-   "buy",
-   ""
-  ],
   "grip_gear_b_R": [
    "print",
    "PETG"
+  ],
+  "shaft_grip_a_R": [
+   "buy",
+   ""
   ],
   "shaft_grip_b_R": [
    "buy",
