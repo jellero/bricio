@@ -675,7 +675,7 @@ for s, nm in ((1, "L"), (-1, "R")):
         pk = iso_pockets(u0, u1, SH['z'] + (14.5 if sy > 0 else 17.5), SH['z'] + 35.5, 9.0, 2.2, kc, "XZ", ya, yb)
         if pk is not None: br = br.cut(pk)
     br = fil(br, 1.0, "|X")
-    add(f"shoulder_bracket_{nm}", br, C_FRAME, group=G['sh'], kind="print", mat="PETG", export="shoulder_bracket" if s > 0 else None)
+    add(f"shoulder_bracket_{nm}", br, C_BODY, group=G['sh'], kind="print", mat="PETG", export="shoulder_bracket" if s > 0 else None)
     b_, hf_, hb_ = st_parts((xc, SH['y'], SH['z']), (0, 1, 0), (0, 0, 1))      # abduction: axis along Y, body up inside the bracket
     add(f"servo_abd_sts3215_{nm}", b_, C_SERVO2, group=G['sh'], mass=55.0)
     add(f"horn_abd_{nm}", hf_, C_METAL, group=G['ab'], mass=3.0, check=False)
