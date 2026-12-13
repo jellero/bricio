@@ -8,10 +8,10 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 
 | | |
 |---|---|
-| Dimensioni | circa 22 cm di altezza, 1567 g con cavi |
+| Dimensioni | circa 22 cm di altezza, 1558 g con cavi |
 | Trazione | 2 cingoli larghi 36 mm (69 maglie, appoggio 120 mm), 2 motoriduttori N20 1:150 con encoder, circa 25 cm/s, gradini fino a 34 mm |
 | Braccia | 2 × 6 assi: spalla, apertura, gomito e polso su **STS3215** (16,5 kg·cm a 6 V), rotazione del polso su SCS0009, pinza su STS3032. Portata 211 mm. Staffa spalla stampata in PETG da 8,4 mm con fori triangolari |
-| Pinza | mano a lama a tre dita articolate: un supporto centrale per le due dita, due supporti a forcella per il dito singolo. Servo di rotazione capovolto sotto la forcella del polso, affiancato allo STS3032 delle dita; pignone 12 denti e settori dentati da 24 (1:2), chiusi in un carter sotto la lama dietro le dita, due falangi per dito con cuscinetti di TPU. Circa 12 N di stretta, apertura 58 mm in punta |
+| Pinza | mano a lama a tre dita articolate: un supporto centrale per le due dita, due supporti a forcella per il dito singolo. Servo di rotazione capovolto sotto la forcella del polso, affiancato allo STS3032 delle dita; pignone 12 denti e settori dentati da 24 (1:2), tutti al centro della mano tra le dita: il settore dell.albero A tra i suoi due supporti, i denti dell.albero B sul mozzo del dito singolo, due falangi per dito con cuscinetti di TPU. Circa 12 N di stretta, apertura 58 mm in punta |
 | Senso del corpo | tutti i servo sono seriali con ritorno di posizione, carico e temperatura; bus ST (STS3215 + STS3032) e bus SC (SCS0009) |
 | Scheletro e gusci | scheletro stampato in PETG con fori triangolari a reticolo. Busto in 4 pezzi: piastra base da 5 mm con la tazza dell'altoparlante, due pareti delle spalle da 4,6 mm con fazzoletti, ponte del collo con piastrina del servo e sede dei cuscinetti; pareti avvitate in inserti di ottone. Testa: telaio per servo, display, XIAO e camera. I gusci di pancia e testa sono coperture e si tolgono con 2 viti |
 | Testa | display 2,4" ILI9341 dietro una visiera stampata in PETG trasparente fumé, XIAO ESP32S3 Sense (camera + microfono) |
@@ -61,8 +61,8 @@ cd out7 && python -m http.server 8765
 ## Verifiche (ultima esecuzione)
 
 - **Collisioni:** 0 tra 340 pezzi in tutte le 11 pose (riposo, presa, presa ruotata, mostra, saluta ×2, braccia su, braccia aperte, abbraccio, testa su, testa giù), viti, squadrette, molle e scheletro della testa compresi.
-- **Coppie (braccio teso in orizzontale):** con 50 g in mano la spalla ha margine 5,5×, l'apertura 5,3×, il gomito 9,4×, il polso 20×. Oggetto massimo con margine 2× sullo stallo: circa 295 g per mano (limite: apertura spalla); in continuo, a temperatura di lavoro, circa 212 g.
-- **Stabilità:** a riposo ribalta a 25,4° avanti, 37,1° indietro, 31,7° di lato. Mostrando 50 g per mano alla camera: 19,1° avanti.
+- **Coppie (braccio teso in orizzontale):** con 50 g in mano la spalla ha margine 5,7×, l'apertura 5,5×, il gomito 9,7×, il polso 21×. Oggetto massimo con margine 2× sullo stallo: circa 298 g per mano (limite: apertura spalla); in continuo, a temperatura di lavoro, circa 215 g.
+- **Stabilità:** a riposo ribalta a 25,2° avanti, 37,0° indietro, 31,6° di lato. Mostrando 50 g per mano alla camera: 19,6° avanti.
 - **Rotazione sul posto:** con la base più lunga ogni motore deve dare circa 0,5 kg·cm sui 0,6 nominali; su moquette o gomma conviene girare con un piccolo raggio invece che sul posto.
 
 ## Da sapere prima di costruirlo

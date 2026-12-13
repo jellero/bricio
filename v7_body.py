@@ -442,16 +442,15 @@ R_HOLES = ((RU0 + RU1) / 2 - ES_HOLE, (RU0 + RU1) / 2 + ES_HOLE)
 # 24-tooth gear on shaft A (2 fingers on one central support); shaft A meshes 1:1 with shaft B (1 finger between two supports).
 # Each finger: proximal + distal phalanx (distal curls with the proximal, ratio G_CPL); TPU pads on the inner faces.
 gs = P['gs']
-GY0 = SH['y'] + es['W'] / 2 + 0.5; GY1 = GY0 + gs['W']   # grip servo beside the roll servo (+Y)
+GY0 = SH['y'] + es['W'] / 2 + 1.5; GY1 = GY0 + gs['W']   # grip servo beside the roll servo (+Y)
 GS_Y = (GY0 + GY1) / 2                        # grip servo output axis Y
 G_EXT = (gs['fl_span'] - gs['L']) / 2
 GZ1 = WB_BOT - 1.5 - G_EXT; GZ0 = GZ1 - gs['L']   # grip servo along Z: its upper flange tab clears the wrist bridge
 GS_Z = GZ0 + gs['out_off']                    # grip servo output axis Z (output near the lower end)
-GU_OUT = -15.1                                # grip servo output face along u (output towards -u, over the gears)
+GU_OUT = 1.95                                 # grip servo output face along u (output towards -u): the pinion sits at the hand centre
 GU_B = GU_OUT + gs['H'] + gs['hump_h']        # grip servo base face
 CH_U = (GU_B - gs['fl_h'] - gs['fl_t'] - 3.0, GU_B - gs['fl_h'] - gs['fl_t'])   # cheek: the grip servo flange screws here
-GG_U = (GU_OUT - 3.7, GU_OUT - 0.2)           # gear plane: under the blade, beyond the A1 finger, hidden by the end plate
-EP_U = (GG_U[0] - 3.3, GG_U[0] - 0.3)         # end plate: shaft ends + gear cover
+GG_U = (GU_OUT - 3.7, GU_OUT - 0.2)           # gear plane: the hand centre, between the fingers
 G_RS, G_RF = 6.0, 12.0                        # gear pitch radii: pinion, finger shafts (module 1: 12 teeth and 24-tooth sectors)
 GA_Y = GS_Y                                   # shaft A (2 fingers), right under the pinion
 GB_Y = GA_Y - 2 * G_RF                        # shaft B (1 finger)
@@ -460,11 +459,11 @@ GP_Z = GS_Z - G_RS - G_RF                     # finger shafts Z
 BL_T = 3.0
 BL_TOP = GZ0 - G_EXT - 0.45; BL_BOT = BL_TOP - BL_T   # blade
 F_LP, F_LD, F_T, F_W = 26.0, 22.0, 10.0, 8.5   # phalanx lengths, thickness (Y, at the base), width (u)
-LUG_A = 4.5                                   # central support of the two A fingers (half width)
+LUG_A = 4.5                                   # the two A fingers sit outside +-LUG_A; two thin supports hold shaft A beside the sector
 F_U = {"a": (LUG_A + 0.3 + F_W / 2, -(LUG_A + 0.3 + F_W / 2)), "b": (0.0,)}   # finger centres along u
 LUG_B = ((F_W / 2 + 0.3, F_W / 2 + 4.3), (-(F_W / 2 + 4.3), -(F_W / 2 + 0.3)))  # two supports around the B finger
-BU = (EP_U[0], RU1 + ES_EXT + 0.5)           # blade along u
-BY = (GB_Y - 6.5, max(GY1, GA_Y + 6.0) + 1.0) # blade along Y
+BU = (-(LUG_A + 0.3 + F_W + 1.5), max(RU1 + ES_EXT, CH_U[1]) + 0.5)   # blade along u
+BY = (GB_Y - 6.5, max(GY1, GA_Y + 6.0) + 4.5) # blade along Y
 G_OPEN0, G_CPL, G_MAX = 30.0, 0.6, 40.0       # open spread (deg), distal coupling, closing range (deg: contact at 33)
 PAD_T = 1.5
 def finger_face(g, t):                        # inner pad face Y (relative to the grip centre) of side A at distance t along the distal
@@ -650,18 +649,13 @@ for s, nm in ((1, "L"), (-1, "R")):
     ck = ck.cut(box(U(CH_U[0] - 1), U(CH_U[1] + 1), GY0 - 0.25, GY1 + 0.25, GZ0 - 0.25, GZ1 + 0.25))   # the servo body passes
     for hz in ghz: ck = ck.cut(cylX(0.8, U(CH_U[0] - 1), U(CH_U[1] + 1), ys, hz))
     bl = bl.union(fil(ck, 1.0, "|X"))
-    # gear carter under the blade: closed on every side, the sectors stay hidden; the pinion sits tight against its servo
-    ep_lo = GP_Z - 10.5
-    hs = fil(box(U(EP_U[0]), U(GG_U[1] + 1.5), BY[0], BY[1], ep_lo, BL_BOT + 0.1), 5.0, "|X")   # closed on the finger side too
-    hs = hs.cut(box(U(EP_U[1]), U(GG_U[1] + 0.3), BY[0] + 1.2, BY[1] - 1.2, ep_lo + 1.2, BL_BOT + 0.5))
     def lug(u0, u1, yy): return box(U(u0), U(u1), yy - 5.0, yy + 5.0, GP_Z, BL_BOT + 0.1).union(cylX(5.0, U(u0), U(u1), yy, GP_Z))
-    bl = bl.union(lug(-LUG_A, LUG_A, GA_Y))
+    for u0, u1 in ((GG_U[1] + 0.3, LUG_A), (-LUG_A, GG_U[0] - 0.3)): bl = bl.union(lug(u0, u1, GA_Y))   # the A sector turns between them
     for u0, u1 in LUG_B: bl = bl.union(lug(u0, u1, GB_Y))
-    bl = bl.cut(box(U(GG_U[0] - 0.4), U(GG_U[1] + 0.3), BY[0] + 1.2, BY[1] - 1.2, BL_BOT - 1, BL_TOP + 1))   # the sectors swing through here
-    bl = bl.union(hs)
+    bl = bl.cut(box(U(GG_U[0] - 0.3), U(GG_U[1] + 0.3), GB_Y + 3.0, GA_Y + 9.2, BL_BOT - 1, BL_TOP + 1))   # slot: the sectors turn through the blade
     for yy in (GA_Y, GB_Y): bl = bl.cut(cylX(1.6, U(BU[0] - 1), U(BU[1] + 1), yy, GP_Z))
-    keep = [(U(hu), SH['y'], 6.0) for hu in R_HOLES] + [(xc, GA_Y, 7.5), (xc, GB_Y, 11.0), (U((CH_U[0] + CH_U[1]) / 2), GS_Y, 9.0), (xc, SH['y'], 2.0)]
-    xa, xb = sorted((U(GG_U[1] + 2.5), U(BU[1] - 2.5)))
+    keep = [(U(hu), SH['y'], 6.0) for hu in R_HOLES] + [(xc, GA_Y, 11.0), (xc, GB_Y, 11.0), (U((CH_U[0] + CH_U[1]) / 2), GS_Y, 9.0), (xc, SH['y'], 2.0)]
+    xa, xb = sorted((U(BU[0] + 2.5), U(BU[1] - 2.5)))
     pk = iso_pockets(xa, xb, BY[0] + 2.5, BY[1] - 2.5, 10.0, 2.4, keep, "XY", BL_BOT - 0.1, BL_TOP + 0.1)   # triangular through-holes
     if pk is not None: bl = bl.cut(pk)
     for side, gy in (("a", GA_Y), ("b", GB_Y)):                                    # pockets under the blade: the finger hubs turn here
@@ -677,10 +671,10 @@ for s, nm in ((1, "L"), (-1, "R")):
         return g_.cut(cylX(1.55, U(GG_U[0] - 1), U(GG_U[1] + 1), gy, GP_Z))
     add(f"grip_gear_s_{nm}", cylX(G_RS + 1.0, U(GG_U[0]), U(GG_U[1]), ys, zs).cut(cylX(2.45, U(GU_OUT - 2.1), U(GG_U[1] + 1), ys, zs)).cut(cylX(1.1, U(GG_U[0] - 1), U(GG_U[1] + 1), ys, zs)),
         C_WHITE, group=G['ro'], kind="print", mat="PETG", export="grip_gear_s" if s > 0 else None)
-    add(f"grip_gear_a_{nm}", sector(GA_Y, ((84.0, 96.0 + G_MAX), (174.0, 186.0 + G_MAX))), C_WHITE, group=G['ga'], kind="print", mat="PETG", export="grip_gear_a" if s > 0 else None)
-    add(f"grip_gear_b_{nm}", sector(GB_Y, ((-6.0 - G_MAX, 6.0),)), C_WHITE, group=G['gb'], kind="print", mat="PETG", export="grip_gear_b" if s > 0 else None)
-    for gk, gy, u_end in (("a", GA_Y, F_U['a'][0] + F_W / 2 + 0.6), ("b", GB_Y, LUG_B[0][1] + 0.6)):
-        add(f"shaft_grip_{gk}_{nm}", cylX(1.5, U(EP_U[0] + 0.3), U(u_end), gy, GP_Z), C_METAL, group=G['g' + gk], mass=1.5, check=False)
+    add(f"grip_gear_a_{nm}", sector(GA_Y, ((88.0, 96.0 + G_MAX), (174.0, 186.0 + G_MAX))), C_WHITE, group=G['ga'], kind="print", mat="PETG", export="grip_gear_a" if s > 0 else None)
+    SECT_B = sector(GB_Y, ((-6.0 - G_MAX, 6.0),))                                # teeth on the B finger hub (one piece)
+    for gk, gy, u_end in (("a", GA_Y, F_U['a'][0] + F_W / 2 + 0.3), ("b", GB_Y, LUG_B[0][1] + 0.3)):
+        add(f"shaft_grip_{gk}_{nm}", cylX(1.5, U(-u_end), U(u_end), gy, GP_Z), C_METAL, group=G['g' + gk], mass=1.0, check=False)
     # fingers: built pointing down in the shaft frame, then spread by G_OPEN0 (A towards +Y, B towards -Y)
     def rot(w, ang, py, pz): return w.rotate((0, 0, 0), (1, 0, 0), ang).translate((0, py, pz))
     for side, gy, sgn in (("a", GA_Y, 1), ("b", GB_Y, -1)):
@@ -702,7 +696,9 @@ for s, nm in ((1, "L"), (-1, "R")):
             dp = box(X(u0_ + 0.5), X(u1_ - 0.5), yi, yi - sgn * PAD_T, kz - F_LD + 3.2, kz - 6.0)
             ang = sgn * G_OPEN0
             tag = f"{side}{k_}"
-            add(f"finger_{tag}_{nm}", rot(pr, ang, gy, GP_Z), C_TRACK, group=G['g' + side], kind="print", mat="PETG", export="finger" if (s > 0 and tag == "a0") else None)
+            fw = rot(pr, ang, gy, GP_Z)
+            if side == "b": fw = fw.union(SECT_B).cut(cylX(1.55, X(u0_ - 1), X(u1_ + 1), gy, GP_Z))
+            add(f"finger_{tag}_{nm}", fw, C_TRACK, group=G['g' + side], kind="print", mat="PETG", export="finger" if (s > 0 and tag == "a0") else ("finger_b" if (s > 0 and side == "b") else None))
             add(f"finger_tip_{tag}_{nm}", rot(di, ang, gy, GP_Z), C_TRACK, group=G['d' + side], kind="print", mat="PETG", export="finger_tip" if (s > 0 and tag == "a0") else None)
             add(f"finger_pad_{tag}p_{nm}", rot(pp, ang, gy, GP_Z), C_CORAL, group=G['g' + side], kind="print", mat="TPU", export="finger_pad" if (s > 0 and tag == "a0") else None)
             add(f"finger_pad_{tag}d_{nm}", rot(dp, ang, gy, GP_Z), C_CORAL, group=G['d' + side], kind="print", mat="TPU")

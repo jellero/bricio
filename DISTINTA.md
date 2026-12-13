@@ -22,7 +22,7 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | Cuscinetto 683ZZ | 1 | perno tilt | 3 × 7 × 3 mm | ISO | standard | 0.3 |
 | Squadretta in alluminio per STS3032 | 2 | pan e tilt | disco Ø18–20 | denti come lo scanalato dell'STS3032 | da verificare sul servo | 3.0 |
 | Squadretta folle posteriore per STS3215 | 8 | lato opposto all'uscita di ogni STS3215 | disco Ø20, 4 fori a 7 mm dal centro | si avvita sul perno posteriore del servo | inclusa in alcune confezioni: controlla prima di ordinarla | 12.0 |
-| Tondino acciaio Ø3 mm, tagliato a 36 mm e 31 mm | 4 | alberi delle dita: 2 per pinza (A 36 mm, B 31 mm) |  |  | standard | 1.2 |
+| Tondino acciaio Ø3 mm, tagliato a 27 mm e 18 mm | 4 | alberi delle dita: 2 per pinza (A 27 mm, B 18 mm) |  |  | standard | 1.2 |
 | Vite M1.6 × 10 + dado autobloccante | 12 | perni delle falangi in punta: 6 per pinza |  |  | standard | 0.6 |
 | Inserti a caldo in ottone M2.5 × 4 | 6 | pareti delle spalle: 3 per parete, dove si avvitano alla piastra base | Ø esterno 3.5 |  | standard | 0.6 |
 | Epossidica bicomponente 5 minuti | 1 | blocca i 6800ZZ nella loro sede stampata |  |  | standard | 4.0 |
@@ -48,7 +48,7 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 
 ## Da stampare e da fresare
 
-52 file in `out7/`, 226 pezzi, circa 589 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
+51 file in `out7/`, 224 pezzi, circa 582 g di filamento. Al CNC: le 2 staffe delle spalle in alluminio 2 mm (sagoma piana in `shoulder_bracket_piano.dxf`, da specchiare per il lato destro) e la visiera in acrilico fumé 2 mm. `_sx` / `_dx` = lato sinistro / destro.
 
 | File | Q.tà | Materiale | g | Come stamparlo |
 |---|---:|---|---:|---|
@@ -61,7 +61,7 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `ear.stl` | 2 | PLA | 2.2 | PLA corallo |
 | `finger_a0.stl` | 2 | PETG | 2.4 |  |
 | `finger_a1.stl` | 2 | PETG | 2.4 |  |
-| `finger_b0.stl` | 2 | PETG | 2.4 |  |
+| `finger_b0.stl` | 2 | PETG | 2.6 |  |
 | `finger_pad_a0d.stl` | 2 | TPU | 0.2 |  |
 | `finger_pad_a0p.stl` | 2 | TPU | 0.2 |  |
 | `finger_pad_a1d.stl` | 2 | TPU | 0.2 |  |
@@ -76,10 +76,9 @@ Generato da `out7/report.json` (output di `bricio7_cad.py`). Prezzi indicativi d
 | `forearm_hf_dx.stl` | 1 | PETG | 5.6 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `forearm_hf_sx.stl` | 1 | PETG | 5.6 | PETG, piano di taglio sul piatto, 4 pareti 40% |
 | `grip_gear_a.stl` | 2 | PETG | 0.6 | PETG 100%, modulo 1, due settori da 24 denti sullo stesso mozzo |
-| `grip_gear_b.stl` | 2 | PETG | 0.4 | PETG 100%, modulo 1, settore da 24 denti |
 | `grip_gear_s.stl` | 2 | PETG | 0.5 | PETG 100%, modulo 1, 12 denti |
-| `hand_dx.stl` | 1 | PETG | 9.9 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
-| `hand_sx.stl` | 1 | PETG | 9.9 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
+| `hand_dx.stl` | 1 | PETG | 6.7 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
+| `hand_sx.stl` | 1 | PETG | 6.8 | PETG, bordo inferiore sul piatto, 5 perimetri 40% |
 | `head_frame.stl` | 1 | PETG | 14.1 | PETG 100%, piastra frontale sul piatto |
 | `head_shell_back.stl` | 1 | PLA | 15.4 | PLA azzurro pastello |
 | `head_shell_main.stl` | 1 | PLA | 41.0 | PLA azzurro pastello, apertura dietro sul piatto, supporti |
@@ -169,9 +168,9 @@ Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla gua
 
 ### 11. Pinze e polsi
 
-Pinza a tre dita su una lama, con i due servo affiancati. Avvita la squadretta del servo di rotazione (SCS0009) sotto il ponte del polso con 2 viti M2: il servo sta capovolto e il suo corpo gira insieme alla mano. Le alette del servo di rotazione si avvitano sulle due colonnine della lama (2 viti M2). Lo STS3032 sta coricato accanto: infila il corpo nella finestra della guancia e avvita le due alette sulla guancia (2 viti M2). Sull'uscita va il pignone da 12 denti (vite centrale del servo), appena sopra la lama. Infila i due alberi (tondino M3) dalla parete esterna del carter: l'albero A porta il settore doppio e un dito, passa nel supporto centrale e porta l'altro dito; l'albero B porta il settore singolo e passa nei due supporti a forcella con il dito in mezzo. Fissa dita e settori agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. Il settore A ingrana con il pignone sopra e con il settore B di lato: i due lati chiudono insieme e gli ingranaggi restano nascosti sotto le dita. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Il cavo del bus scende dietro il ponte del polso con un'asola che permette ±90° di rotazione.
+Pinza a tre dita su una lama, con i due servo affiancati. Avvita la squadretta del servo di rotazione (SCS0009) sotto il ponte del polso con 2 viti M2: il servo sta capovolto e il suo corpo gira insieme alla mano. Le alette del servo di rotazione si avvitano sulle due colonnine della lama (2 viti M2). Lo STS3032 sta coricato accanto: infila il corpo nella finestra della guancia e avvita le due alette sulla guancia (2 viti M2). Sull'uscita va il pignone da 12 denti (vite centrale del servo): sta al centro della mano, appena sopra la lama. Infila i due alberi (tondino M3): l'albero A passa nel primo dito, nel primo supporto, nel settore dentato, nel secondo supporto e nel secondo dito; l'albero B passa nel primo supporto a forcella, nel dito singolo (i denti sono sul suo mozzo) e nel secondo supporto. Fissa dita e settore agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. Il settore A ingrana con il pignone sopra e con il mozzo del dito B di lato: i due lati chiudono insieme e tutti gli ingranaggi stanno al centro, tra le dita. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Il cavo del bus scende dietro il ponte del polso con un'asola che permette ±90° di rotazione.
 
-*Viteria:* per lato: 6 viti M2×6, tondino M3 da 36 mm (albero A) e 31 mm (albero B), 6 viti M1.6×10 + dadi, cianoacrilato
+*Viteria:* per lato: 6 viti M2×6, tondino M3 da 27 mm (albero A) e 18 mm (albero B), 6 viti M1.6×10 + dadi, cianoacrilato
 
 ### 12. Avambracci e braccia
 

@@ -578,16 +578,15 @@ R_HOLES = ((RU0 + RU1) / 2 - ES_HOLE, (RU0 + RU1) / 2 + ES_HOLE)
 # 24-tooth gear on shaft A (2 fingers on one central support); shaft A meshes 1:1 with shaft B (1 finger between two supports).
 # Each finger: proximal + distal phalanx (distal curls with the proximal, ratio G_CPL); TPU pads on the inner faces.
 gs = P['gs']
-GY0 = SH['y'] + es['W'] / 2 + 0.5; GY1 = GY0 + gs['W']   # grip servo beside the roll servo (+Y)
+GY0 = SH['y'] + es['W'] / 2 + 1.5; GY1 = GY0 + gs['W']   # grip servo beside the roll servo (+Y)
 GS_Y = (GY0 + GY1) / 2                        # grip servo output axis Y
 G_EXT = (gs['fl_span'] - gs['L']) / 2
 GZ1 = WB_BOT - 1.5 - G_EXT; GZ0 = GZ1 - gs['L']   # grip servo along Z: its upper flange tab clears the wrist bridge
 GS_Z = GZ0 + gs['out_off']                    # grip servo output axis Z (output near the lower end)
-GU_OUT = -15.1                                # grip servo output face along u (output towards -u, over the gears)
+GU_OUT = 1.95                                 # grip servo output face along u (output towards -u): the pinion sits at the hand centre
 GU_B = GU_OUT + gs['H'] + gs['hump_h']        # grip servo base face
 CH_U = (GU_B - gs['fl_h'] - gs['fl_t'] - 3.0, GU_B - gs['fl_h'] - gs['fl_t'])   # cheek: the grip servo flange screws here
-GG_U = (GU_OUT - 3.7, GU_OUT - 0.2)           # gear plane: under the blade, beyond the A1 finger, hidden by the end plate
-EP_U = (GG_U[0] - 3.3, GG_U[0] - 0.3)         # end plate: shaft ends + gear cover
+GG_U = (GU_OUT - 3.7, GU_OUT - 0.2)           # gear plane: the hand centre, between the fingers
 G_RS, G_RF = 6.0, 12.0                        # gear pitch radii: pinion, finger shafts (module 1: 12 teeth and 24-tooth sectors)
 GA_Y = GS_Y                                   # shaft A (2 fingers), right under the pinion
 GB_Y = GA_Y - 2 * G_RF                        # shaft B (1 finger)
@@ -596,11 +595,11 @@ GP_Z = GS_Z - G_RS - G_RF                     # finger shafts Z
 BL_T = 3.0
 BL_TOP = GZ0 - G_EXT - 0.45; BL_BOT = BL_TOP - BL_T   # blade
 F_LP, F_LD, F_T, F_W = 26.0, 22.0, 10.0, 8.5   # phalanx lengths, thickness (Y, at the base), width (u)
-LUG_A = 4.5                                   # central support of the two A fingers (half width)
+LUG_A = 4.5                                   # the two A fingers sit outside +-LUG_A; two thin supports hold shaft A beside the sector
 F_U = {"a": (LUG_A + 0.3 + F_W / 2, -(LUG_A + 0.3 + F_W / 2)), "b": (0.0,)}   # finger centres along u
 LUG_B = ((F_W / 2 + 0.3, F_W / 2 + 4.3), (-(F_W / 2 + 4.3), -(F_W / 2 + 0.3)))  # two supports around the B finger
-BU = (EP_U[0], RU1 + ES_EXT + 0.5)           # blade along u
-BY = (GB_Y - 6.5, max(GY1, GA_Y + 6.0) + 1.0) # blade along Y
+BU = (-(LUG_A + 0.3 + F_W + 1.5), max(RU1 + ES_EXT, CH_U[1]) + 0.5)   # blade along u
+BY = (GB_Y - 6.5, max(GY1, GA_Y + 6.0) + 4.5) # blade along Y
 G_OPEN0, G_CPL, G_MAX = 30.0, 0.6, 40.0       # open spread (deg), distal coupling, closing range (deg: contact at 33)
 PAD_T = 1.5
 def finger_face(g, t):                        # inner pad face Y (relative to the grip centre) of side A at distance t along the distal
@@ -786,18 +785,13 @@ for s, nm in ((1, "L"), (-1, "R")):
     ck = ck.cut(box(U(CH_U[0] - 1), U(CH_U[1] + 1), GY0 - 0.25, GY1 + 0.25, GZ0 - 0.25, GZ1 + 0.25))   # the servo body passes
     for hz in ghz: ck = ck.cut(cylX(0.8, U(CH_U[0] - 1), U(CH_U[1] + 1), ys, hz))
     bl = bl.union(fil(ck, 1.0, "|X"))
-    # gear carter under the blade: closed on every side, the sectors stay hidden; the pinion sits tight against its servo
-    ep_lo = GP_Z - 10.5
-    hs = fil(box(U(EP_U[0]), U(GG_U[1] + 1.5), BY[0], BY[1], ep_lo, BL_BOT + 0.1), 5.0, "|X")   # closed on the finger side too
-    hs = hs.cut(box(U(EP_U[1]), U(GG_U[1] + 0.3), BY[0] + 1.2, BY[1] - 1.2, ep_lo + 1.2, BL_BOT + 0.5))
     def lug(u0, u1, yy): return box(U(u0), U(u1), yy - 5.0, yy + 5.0, GP_Z, BL_BOT + 0.1).union(cylX(5.0, U(u0), U(u1), yy, GP_Z))
-    bl = bl.union(lug(-LUG_A, LUG_A, GA_Y))
+    for u0, u1 in ((GG_U[1] + 0.3, LUG_A), (-LUG_A, GG_U[0] - 0.3)): bl = bl.union(lug(u0, u1, GA_Y))   # the A sector turns between them
     for u0, u1 in LUG_B: bl = bl.union(lug(u0, u1, GB_Y))
-    bl = bl.cut(box(U(GG_U[0] - 0.4), U(GG_U[1] + 0.3), BY[0] + 1.2, BY[1] - 1.2, BL_BOT - 1, BL_TOP + 1))   # the sectors swing through here
-    bl = bl.union(hs)
+    bl = bl.cut(box(U(GG_U[0] - 0.3), U(GG_U[1] + 0.3), GB_Y + 3.0, GA_Y + 9.2, BL_BOT - 1, BL_TOP + 1))   # slot: the sectors turn through the blade
     for yy in (GA_Y, GB_Y): bl = bl.cut(cylX(1.6, U(BU[0] - 1), U(BU[1] + 1), yy, GP_Z))
-    keep = [(U(hu), SH['y'], 6.0) for hu in R_HOLES] + [(xc, GA_Y, 7.5), (xc, GB_Y, 11.0), (U((CH_U[0] + CH_U[1]) / 2), GS_Y, 9.0), (xc, SH['y'], 2.0)]
-    xa, xb = sorted((U(GG_U[1] + 2.5), U(BU[1] - 2.5)))
+    keep = [(U(hu), SH['y'], 6.0) for hu in R_HOLES] + [(xc, GA_Y, 11.0), (xc, GB_Y, 11.0), (U((CH_U[0] + CH_U[1]) / 2), GS_Y, 9.0), (xc, SH['y'], 2.0)]
+    xa, xb = sorted((U(BU[0] + 2.5), U(BU[1] - 2.5)))
     pk = iso_pockets(xa, xb, BY[0] + 2.5, BY[1] - 2.5, 10.0, 2.4, keep, "XY", BL_BOT - 0.1, BL_TOP + 0.1)   # triangular through-holes
     if pk is not None: bl = bl.cut(pk)
     for side, gy in (("a", GA_Y), ("b", GB_Y)):                                    # pockets under the blade: the finger hubs turn here
@@ -813,10 +807,10 @@ for s, nm in ((1, "L"), (-1, "R")):
         return g_.cut(cylX(1.55, U(GG_U[0] - 1), U(GG_U[1] + 1), gy, GP_Z))
     add(f"grip_gear_s_{nm}", cylX(G_RS + 1.0, U(GG_U[0]), U(GG_U[1]), ys, zs).cut(cylX(2.45, U(GU_OUT - 2.1), U(GG_U[1] + 1), ys, zs)).cut(cylX(1.1, U(GG_U[0] - 1), U(GG_U[1] + 1), ys, zs)),
         C_WHITE, group=G['ro'], kind="print", mat="PETG", export="grip_gear_s" if s > 0 else None)
-    add(f"grip_gear_a_{nm}", sector(GA_Y, ((84.0, 96.0 + G_MAX), (174.0, 186.0 + G_MAX))), C_WHITE, group=G['ga'], kind="print", mat="PETG", export="grip_gear_a" if s > 0 else None)
-    add(f"grip_gear_b_{nm}", sector(GB_Y, ((-6.0 - G_MAX, 6.0),)), C_WHITE, group=G['gb'], kind="print", mat="PETG", export="grip_gear_b" if s > 0 else None)
-    for gk, gy, u_end in (("a", GA_Y, F_U['a'][0] + F_W / 2 + 0.6), ("b", GB_Y, LUG_B[0][1] + 0.6)):
-        add(f"shaft_grip_{gk}_{nm}", cylX(1.5, U(EP_U[0] + 0.3), U(u_end), gy, GP_Z), C_METAL, group=G['g' + gk], mass=1.5, check=False)
+    add(f"grip_gear_a_{nm}", sector(GA_Y, ((88.0, 96.0 + G_MAX), (174.0, 186.0 + G_MAX))), C_WHITE, group=G['ga'], kind="print", mat="PETG", export="grip_gear_a" if s > 0 else None)
+    SECT_B = sector(GB_Y, ((-6.0 - G_MAX, 6.0),))                                # teeth on the B finger hub (one piece)
+    for gk, gy, u_end in (("a", GA_Y, F_U['a'][0] + F_W / 2 + 0.3), ("b", GB_Y, LUG_B[0][1] + 0.3)):
+        add(f"shaft_grip_{gk}_{nm}", cylX(1.5, U(-u_end), U(u_end), gy, GP_Z), C_METAL, group=G['g' + gk], mass=1.0, check=False)
     # fingers: built pointing down in the shaft frame, then spread by G_OPEN0 (A towards +Y, B towards -Y)
     def rot(w, ang, py, pz): return w.rotate((0, 0, 0), (1, 0, 0), ang).translate((0, py, pz))
     for side, gy, sgn in (("a", GA_Y, 1), ("b", GB_Y, -1)):
@@ -838,7 +832,9 @@ for s, nm in ((1, "L"), (-1, "R")):
             dp = box(X(u0_ + 0.5), X(u1_ - 0.5), yi, yi - sgn * PAD_T, kz - F_LD + 3.2, kz - 6.0)
             ang = sgn * G_OPEN0
             tag = f"{side}{k_}"
-            add(f"finger_{tag}_{nm}", rot(pr, ang, gy, GP_Z), C_TRACK, group=G['g' + side], kind="print", mat="PETG", export="finger" if (s > 0 and tag == "a0") else None)
+            fw = rot(pr, ang, gy, GP_Z)
+            if side == "b": fw = fw.union(SECT_B).cut(cylX(1.55, X(u0_ - 1), X(u1_ + 1), gy, GP_Z))
+            add(f"finger_{tag}_{nm}", fw, C_TRACK, group=G['g' + side], kind="print", mat="PETG", export="finger" if (s > 0 and tag == "a0") else ("finger_b" if (s > 0 and side == "b") else None))
             add(f"finger_tip_{tag}_{nm}", rot(di, ang, gy, GP_Z), C_TRACK, group=G['d' + side], kind="print", mat="PETG", export="finger_tip" if (s > 0 and tag == "a0") else None)
             add(f"finger_pad_{tag}p_{nm}", rot(pp, ang, gy, GP_Z), C_CORAL, group=G['g' + side], kind="print", mat="TPU", export="finger_pad" if (s > 0 and tag == "a0") else None)
             add(f"finger_pad_{tag}d_{nm}", rot(dp, ang, gy, GP_Z), C_CORAL, group=G['d' + side], kind="print", mat="TPU")
@@ -1033,7 +1029,7 @@ POSES = {
 def bb_overlap(a, b):
     A, B = a.BoundingBox(), b.BoundingBox()
     return not (A.xmax < B.xmin or B.xmax < A.xmin or A.ymax < B.ymin or B.ymax < A.ymin or A.zmax < B.zmin or B.zmax < A.zmin)
-ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("grip_gear", "grip_gear"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("visor", "head_shell"), ("neck_collar", "belly"), ("belly_badge", "belly")]
+ALLOWED = [("belly_back", "belly_main"), ("head_shell_back", "head_shell_main"), ("finger_a", "finger_b"), ("grip_gear", "grip_gear"), ("finger_b", "grip_gear_a"), ("motor_clamp", "motor_"), ("bearing_mr105", "core"), ("ear_", "head_shell"), ("visor", "head_shell"), ("neck_collar", "belly"), ("belly_badge", "belly")]
 def allowed(a, b):
     for x, y in ALLOWED:
         if (a.startswith(x) and b.startswith(y)) or (b.startswith(x) and a.startswith(y)): return True
@@ -1158,7 +1154,7 @@ BOM = [
  ("Cuscinetto 683ZZ", 1, "perno tilt", 0.3, "3 × 7 × 3 mm", "ISO", "standard", "bearing_683"),
  ("Squadretta in alluminio per STS3032", 2, "pan e tilt", 1.5, "disco Ø18–20", "denti come lo scanalato dell'STS3032", "da verificare sul servo", "pan_horn"),
  ("Squadretta folle posteriore per STS3215", 8, "lato opposto all'uscita di ogni STS3215", 1.5, "disco Ø20, 4 fori a 7 mm dal centro", "si avvita sul perno posteriore del servo", "inclusa in alcune confezioni: controlla prima di ordinarla", "horn_elbow_idler"),
- ("Tondino acciaio Ø3 mm, tagliato a 36 mm e 31 mm", 4, "alberi delle dita: 2 per pinza (A 36 mm, B 31 mm)", 0.3, "", "", "standard", "shaft_grip"),
+ ("Tondino acciaio Ø3 mm, tagliato a 27 mm e 18 mm", 4, "alberi delle dita: 2 per pinza (A 27 mm, B 18 mm)", 0.3, "", "", "standard", "shaft_grip"),
  ("Vite M1.6 × 10 + dado autobloccante", 12, "perni delle falangi in punta: 6 per pinza", 0.05, "", "", "standard", "finger_tip"),
  ("Inserti a caldo in ottone M2.5 × 4", 6, "pareti delle spalle: 3 per parete, dove si avvitano alla piastra base", 0.1, "Ø esterno 3.5", "", "standard", "shoulder_plate"),
  ("Epossidica bicomponente 5 minuti", 1, "blocca i 6800ZZ nella loro sede stampata", 4.0, "", "", "standard", "neck_bridge"),
@@ -1188,7 +1184,7 @@ PNOTE = {"core": "PETG, 4 pareti, 30% gyroid, fondo sul piatto", "core_tray": "P
          "hubcap": "PLA corallo", "belly_main": "PLA azzurro pastello, apertura dietro sul piatto, supporti", "belly_back": "PLA azzurro pastello, faccia esterna sul piatto",
          "belly_badge": "PLA corallo", "neck_collar": "PLA corallo", "torso_plate": "PETG, di piatto, supporti sotto la tazza dell'altoparlante, 5 perimetri, 40% gyroid", "shoulder_plate": "PETG, di fianco con la faccia liscia sul piatto, 5 perimetri, 40% gyroid", "neck_bridge": "PETG, ponte sul piatto e sede dei cuscinetti in alto, supporti sotto la piastrina del servo, 5 perimetri", "finger_ball": "TPU 85A, 2 perimetri, 15% gyroid: sfera morbida", "pan_deck": "PETG 100%, di piatto", "speaker_bracket": "PETG, di schiena, supporti sotto la tazza", "neck_coupler": "PETG 100%", "neck_tblock": "PETG 100%",
          "head_shell_main": "PLA azzurro pastello, apertura dietro sul piatto, supporti", "head_shell_back": "PLA azzurro pastello", "visor": "PETG trasparente fumé, 1,2 mm, 100% concentrico, di piatto sul vetro liscio (quella faccia va fuori)", "ear": "PLA corallo",
-         "head_frame": "PETG 100%, piastra frontale sul piatto", "finger": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_tip": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_pad": "TPU 85A, sul piatto (stampa 12 pezzi)", "grip_gear_s": "PETG 100%, modulo 1, 12 denti", "grip_gear_a": "PETG 100%, modulo 1, due settori da 24 denti sullo stesso mozzo", "grip_gear_b": "PETG 100%, modulo 1, settore da 24 denti", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
+         "head_frame": "PETG 100%, piastra frontale sul piatto", "finger": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_tip": "PETG 100%, di fianco (stampa 6 pezzi)", "finger_pad": "TPU 85A, sul piatto (stampa 12 pezzi)", "grip_gear_s": "PETG 100%, modulo 1, 12 denti", "grip_gear_a": "PETG 100%, modulo 1, due settori da 24 denti sullo stesso mozzo", "finger_b": "PETG 100%, di fianco: dito singolo con il settore da 24 denti sul mozzo", "finger_pad_a": "TPU", "finger_pad_b": "TPU", "finger_pad_a0": "TPU", "finger_pad_a1": "TPU", "finger_pad_b0": "TPU", "finger_pad_b1": "TPU"}
 def pnote(k):
     for c in CHIRAL:
         if k.startswith(c): return ("PETG, piastra sul piatto, 5 perimetri, 40% gyroid" if c == "shoulder_bracket" else
@@ -1221,7 +1217,7 @@ STEPS = [
  ("Testa", ["head_frame", "servo_tilt", "bearing_683", "display", "xiao", "camera", "antenna_ufl", "cable_head", "cable_display", "head_shell_main", "visor", "eye_", "cheek_", "smile", "ear_", "head_shell_back"],
   "Prima lo scheletro, che porta tutto: servo tilt avvitato con 2 viti M2 sulla guancia destra, 683ZZ nella sede della guancia sinistra. Display su 4 distanziali della piastra frontale (4 viti M2), XIAO sul ripiano con il microfono verso l'alto, camera nella tasca sopra il display. Monta lo scheletro sul collo: squadretta sul blocco a T con 2 viti M2, dal lato opposto la vite M3×14 passa nel 683 e si avvita nell'inserto del blocco a T. Il guscio è una copertura: si infila dal davanti, il display arriva a filo della finestra e 2 viti M2 da sotto lo fissano ai piedini dello scheletro. Visiera di acrilico fumé con biadesivo trasparente sul piano della faccia. Orecchie e antennina incollate, coperchio posteriore con 4 viti M2", "6 viti M2×8, biadesivo trasparente"),
  ("Pinze e polsi", ["hand_", "servo_grip", "grip_gear", "shaft_grip", "finger_", "cable_hand", "wrist_block", "servo_roll", "roll_horn"],
-  "Pinza a tre dita su una lama, con i due servo affiancati. Avvita la squadretta del servo di rotazione (SCS0009) sotto il ponte del polso con 2 viti M2: il servo sta capovolto e il suo corpo gira insieme alla mano. Le alette del servo di rotazione si avvitano sulle due colonnine della lama (2 viti M2). Lo STS3032 sta coricato accanto: infila il corpo nella finestra della guancia e avvita le due alette sulla guancia (2 viti M2). Sull'uscita va il pignone da 12 denti (vite centrale del servo), appena sopra la lama. Infila i due alberi (tondino M3) dalla parete esterna del carter: l'albero A porta il settore doppio e un dito, passa nel supporto centrale e porta l'altro dito; l'albero B porta il settore singolo e passa nei due supporti a forcella con il dito in mezzo. Fissa dita e settori agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. Il settore A ingrana con il pignone sopra e con il settore B di lato: i due lati chiudono insieme e gli ingranaggi restano nascosti sotto le dita. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Il cavo del bus scende dietro il ponte del polso con un'asola che permette ±90° di rotazione.", "per lato: 6 viti M2×6, tondino M3 da 36 mm (albero A) e 31 mm (albero B), 6 viti M1.6×10 + dadi, cianoacrilato"),
+  "Pinza a tre dita su una lama, con i due servo affiancati. Avvita la squadretta del servo di rotazione (SCS0009) sotto il ponte del polso con 2 viti M2: il servo sta capovolto e il suo corpo gira insieme alla mano. Le alette del servo di rotazione si avvitano sulle due colonnine della lama (2 viti M2). Lo STS3032 sta coricato accanto: infila il corpo nella finestra della guancia e avvita le due alette sulla guancia (2 viti M2). Sull'uscita va il pignone da 12 denti (vite centrale del servo): sta al centro della mano, appena sopra la lama. Infila i due alberi (tondino M3): l'albero A passa nel primo dito, nel primo supporto, nel settore dentato, nel secondo supporto e nel secondo dito; l'albero B passa nel primo supporto a forcella, nel dito singolo (i denti sono sul suo mozzo) e nel secondo supporto. Fissa dita e settore agli alberi con una goccia di cianoacrilato, con il servo centrato (posizione 2048) e le dita aperte. Il settore A ingrana con il pignone sopra e con il mozzo del dito B di lato: i due lati chiudono insieme e tutti gli ingranaggi stanno al centro, tra le dita. Le falangi in punta si montano sulle forcelle con un perno M1.6 (vite + dado autobloccante). La biella che piega la punta insieme alla prima falange arriva nella prossima versione. Incolla i cuscinetti di TPU sulle facce interne. Il cavo del bus scende dietro il ponte del polso con un'asola che permette ±90° di rotazione.", "per lato: 6 viti M2×6, tondino M3 da 27 mm (albero A) e 18 mm (albero B), 6 viti M1.6×10 + dadi, cianoacrilato"),
  ("Avambracci e braccia", ["forearm_", "servo_wrist", "horn_wrist", "upper_arm_", "servo_elbow", "horn_elbow", "horn_abd", "cable_arm_fore", "cable_arm_wrist", "cable_arm_upper"],
   "Gli STS3215 hanno due squadrette: quella con l'uscita e quella folle dietro. Ogni forcella si avvita su tutte e due con 4 viti M2.5: giunto rigido e senza gioco. Centra ogni servo (posizione 2048) prima di avvitare le forcelle. Avambraccio: le due metà si chiudono attorno alla parte alta del servo polso con 4 viti M2 nelle sue facce. Braccio: le due metà si chiudono attorno al servo gomito nello stesso modo; le gambe in alto vanno sulle squadrette del servo di apertura. I cavi passano in catena da un servo al successivo lungo il lato interno.", "per lato: 8 viti M2×6, 24 viti M2.5×6"),
  ("Spalle e montaggio braccia", ["horn_shoulder", "shoulder_bracket", "servo_abd", "cable_arm_loop"],
