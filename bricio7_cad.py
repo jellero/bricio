@@ -616,6 +616,7 @@ def grip_angle_for(width):
     return (lo + hi) / 2
 G_OPEN_MM = 2 * finger_face(0, F_LD - 3)[0]
 G_OPEN_MAX = G_MAX
+G_HALF = G_OPEN0 / 2                          # rest: fingers half open
 G_RCONT = (F_LP + F_LD / 2) / 10              # contact radius from the finger shaft, cm (grip force)
 R_PAD, R_TIP = 0.0, F_LD / 2 + 4.0            # (fk) tip below the grip centre
 LG = W_Z - finger_face(grip_angle_for(18.6), F_LD / 2)[1]   # wrist -> grip centre (test cube held)
@@ -1120,19 +1121,19 @@ def first_clear(cands, margin=1.0):
 WAVE = first_clear([(a1, a2, 0) for a1 in (120, 125, 130, 115, 135, 110, 140) for a2 in (45, 50, 40, 55, 35, 60, 30, 65, 70)])
 UP = first_clear([(a1, a2, 0) for a1 in (110, 115, 105, 120, 100) for a2 in (40, 35, 45, 30, 50, 25, 55, 60)])
 POSES = {
-    "riposo": dict(pan=0, tilt=0, **arm_pose(*REST, 8)),
+    "riposo": dict(pan=0, tilt=0, **arm_pose(*REST, G_HALF)),
     "presa": dict(pan=0, tilt=-35, **arm_pose(*pick[2], GRIP_CUBE)),
     "presa_ruotata": dict(pan=0, tilt=-35, **arm_pose(*pick[2], GRIP_CUBE, 90)),
     "presa_palla": dict(pan=0, tilt=-35, **arm_pose(*pick_ball[2], GRIP_BALL)),
     "sopra_palla": dict(pan=0, tilt=-35, **arm_pose(*pick_ball[3], 0.0)),
     "mostra": dict(pan=0, tilt=-10, **arm_pose(*show[2], GRIP_CUBE, 45)),
-    "saluta": dict(pan=25, tilt=12, **arm_pose(*REST, 8, 0, ("L",)), **arm_pose(*WAVE, 30, 45, ("R",))),
-    "saluta2": dict(pan=25, tilt=12, **arm_pose(*REST, 8, 0, ("L",)), **arm_pose(*WAVE, 30, -45, ("R",))),
-    "braccia_su": dict(pan=0, tilt=10, **arm_pose(*UP, 0)),
-    "braccia_aperte": dict(pan=0, tilt=10, **arm_pose(0, 0, 0, 20, 0, ("L", "R"), 85)),
-    "abbraccio": dict(pan=0, tilt=-10, **arm_pose(80, 0, 0, 10, 0, ("L", "R"), 35)),
-    "testa_su": dict(pan=90, tilt=20, **arm_pose(*REST, 8)),
-    "testa_giu": dict(pan=-90, tilt=-20, **arm_pose(*REST, 8)),
+    "saluta": dict(pan=25, tilt=12, **arm_pose(*REST, G_HALF, 0, ("L",)), **arm_pose(*WAVE, G_HALF, 45, ("R",))),
+    "saluta2": dict(pan=25, tilt=12, **arm_pose(*REST, G_HALF, 0, ("L",)), **arm_pose(*WAVE, G_HALF, -45, ("R",))),
+    "braccia_su": dict(pan=0, tilt=10, **arm_pose(*UP, G_HALF * 0.5)),
+    "braccia_aperte": dict(pan=0, tilt=10, **arm_pose(0, 0, 0, G_HALF, 0, ("L", "R"), 85)),
+    "abbraccio": dict(pan=0, tilt=-10, **arm_pose(80, 0, 0, G_HALF, 0, ("L", "R"), 35)),
+    "testa_su": dict(pan=90, tilt=20, **arm_pose(*REST, G_HALF)),
+    "testa_giu": dict(pan=-90, tilt=-20, **arm_pose(*REST, G_HALF)),
 }
 
 # ---------------------------------------------------------------- checks

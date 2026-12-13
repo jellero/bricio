@@ -30,7 +30,7 @@ Questo repository contiene il modello CAD parametrico completo (CadQuery) della 
 | `out7/*.stl` | i pezzi da stampare, uno per file (`_sx` / `_dx` = sinistro / destro) |
 | `out7/bricio.glb` | il robot completo, apribile in qualsiasi visualizzatore 3D |
 | `out7/report.json` | tutti i risultati: collisioni, stabilità, coppie, alimentazione, distinta, passi di montaggio |
-| `out7/index.html` | visualizzatore interattivo: giunti, pose, comportamenti animati (saluto, palla, balletto, noia, rabbia, tocchi), montaggio passo per passo, pezzi isolati |
+| `out7/index.html` | visualizzatore interattivo: giunti, pose, comportamenti animati (saluto, palla, balletto, noia, rabbia, tocchi) in una stanza in scala vera con ombre, montaggio passo per passo, pezzi isolati, filtri per funzione |
 | `web/index.html` | **la pagina completa in un solo file**: modello 3D e dati incorporati, si apre con un doppio clic |
 | `mkweb.py` | rigenera `web/index.html` da `out7/` (`python mkweb.py out6 web/v6/index.html` per la v6) |
 
@@ -62,7 +62,7 @@ cd out7 && python -m http.server 8765
 
 - **Collisioni:** 0 tra 340 pezzi in tutte le 11 pose (riposo, presa, presa ruotata, mostra, saluta ×2, braccia su, braccia aperte, abbraccio, testa su, testa giù), viti, squadrette, molle e scheletro della testa compresi.
 - **Coppie (braccio teso in orizzontale):** con 50 g in mano la spalla ha margine 5,3×, l'apertura 5,2×, il gomito 9,2×, il polso 20×. Oggetto massimo con margine 2× sullo stallo: circa 292 g per mano (limite: apertura spalla); in continuo, a temperatura di lavoro, circa 208 g.
-- **Stabilità:** a riposo ribalta a 24,9° avanti, 37,7° indietro, 31,8° di lato. Mostrando 50 g per mano alla camera: 19,5° avanti.
+- **Stabilità:** a riposo ribalta a 24,8° avanti, 37,6° indietro, 31,8° di lato. Mostrando 50 g per mano alla camera: 19,5° avanti.
 - **Rotazione sul posto:** con la base più lunga ogni motore deve dare circa 0,5 kg·cm sui 0,6 nominali; su moquette o gomma conviene girare con un piccolo raggio invece che sul posto.
 
 ## Da sapere prima di costruirlo
